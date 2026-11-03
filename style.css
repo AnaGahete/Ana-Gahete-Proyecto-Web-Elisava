@@ -1,14 +1,32 @@
+
 body {
-  font-family: sans-serif;
+  background-color: rgb(193, 239, 255);
+  font-family: Arial, sans-serif;
   margin: 40px;
 }
 
 h1 {
+  font-family: "Arial Black", Arial, sans-serif;
   color: #900c0c;
 }
 
+.descripcion {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  color: #000000;
+}
+
+.pregunta {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: #989696;
+}
+
 button {
+  font-family: Arial, sans-serif;
   color: #030000;
+  background-color: #f2e600;
   padding: 8px 16px;
   cursor: pointer;
 }
+
