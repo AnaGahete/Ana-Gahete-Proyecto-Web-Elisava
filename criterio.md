@@ -1,22 +1,42 @@
 # Criterios de trabajo
 
-## Contenido y diseño
-- Mantener el tema y la pregunta actual mientras no se acuerde un cambio.
-- Respetar los textos originales en catalán.
-- Priorizar legibilidad, accesibilidad, diseño adaptable y claridad narrativa.
-- Distinguir necesidades reales de ideas pendientes de validar.
+## Fidelidad conceptual
+- Tomar como base las siete pantallas de investigación de Figma compartidas el 17-11-2026, documentadas en `contexto.md`.
+- Tratar el efecto dominó como una **metáfora de conexiones posibles**, nunca como demostración de una cadena causal.
+- **No confundir correlación con causalidad.** Identificar patrones y acompañarlos con vivencias, límites y contexto.
+- Mantener como cuatro ejes: mobilitat, descans, ús digital y rutines.
+- Mantener los textos y denominaciones originales en catalán; conversar en español cuando corresponda.
+- No inventar cifras personales, registros de salud o resultados de investigación. Cuando falten, usar marcadores explícitos o contenido simulado claramente identificado.
 
-## Código
-- Preferir HTML semántico, CSS organizado y JavaScript sencillo.
-- Revisar el comportamiento antes de dar un cambio por terminado.
-- Evitar dependencias o servicios externos sin justificación.
-- No introducir credenciales, tokens ni información privada en el repositorio público.
+## Personalidad y tono de la web (desde la investigación)
+- **Valores:** empatia, claredat, sensibilització, independència.
+- **Tono:** proper, honest, reflexiu, accessible.
+- Hacer visibles cambios poco perceptibles sin sensacionalismo ni afirmaciones médicas infundadas.
 
-## Colaboración
-- Leer `personalidad.md`, `contexto.md`, `criterio.md` y `log.md` al iniciar el trabajo.
-- Documentar decisiones y cambios relevantes.
-- Al finalizar una sesión, actualizar el registro con fecha, avances, archivos modificados, decisiones y próximos pasos, cuando el acceso a GitHub lo permita.
-- No presentar propuestas como decisiones aprobadas.
+## Narrativa y experiencia
+- Seguir los cuatro momentos de la propuesta: **Descobrir → Connectar → Comparar → Comprendre**.
+- La persona visitante activa piezas/nodos para explorar relaciones, datos comparativos y fragmentos de experiencia.
+- Favorecer experiencias visuales claras por encima de cuadros de mando excesivamente estadísticos.
+- Comparar antes y después con el contexto temporal necesario, sin presentar automáticamente diferencias como efectos de la operación.
+
+## Dirección visual de referencia
+- Como punto de partida, respetar el lenguaje de las pantallas de investigación: crema claro, gris, negro, rojo y amarillo; tipografía expresiva, tarjetas redondeadas y metáfora del dominó.
+- Referentes documentados: Bruises, Dear Data, Feltron Annual Reports, Exist, Gyroscope y My 2020 in Data (So Far).
+- Tomar ideas de visualización y narración, **no copiar** composiciones completas ni adoptar un estilo enteramente manual, técnico o abstracto.
+- La investigación muestra una dirección visual, pero su implementación final sigue abierta.
+
+## Accesibilidad y código
+- Priorizar legibilidad, buen contraste, navegación con teclado, HTML semántico y diseño adaptable a móvil.
+- Preferir CSS organizado y JavaScript sencillo cuando sea suficiente.
+- Comprobar interacciones y cambios antes de considerarlos terminados.
+- Evitar servicios, dependencias o autenticación sin necesidad justificada.
+- No guardar secretos, contraseñas, tokens ni datos privados en el repositorio público.
+
+## Colaboración y continuidad
+- Al iniciar el trabajo, leer `personalidad.md`, `contexto.md`, `criterio.md` y `log.md`.
+- Separar observaciones verificadas, propuestas y decisiones confirmadas.
+- Registrar cambios, decisiones y pendientes en `log.md` al cierre de sesiones con acceso a GitHub.
+- No sustituir las definiciones de la investigación por interpretaciones propias sin acordarlo.
 
 ## Pendientes
-Criterios de evaluación del curso, dirección visual, necesidades técnicas y formato de entrega.
+Definir requisitos de evaluación y entrega, datos reales disponibles, arquitectura de la interacción y título definitivo de la web.
