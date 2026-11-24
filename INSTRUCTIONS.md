@@ -47,7 +47,7 @@ Los criterios de trabajo se recogen a continuación. El propósito, los valores 
 
 ## Implementación visual
 
-La paleta y las fuentes locales se centralizan en `theme.css`, compartido por `index.html` y `joc.html`. Las variantes específicas de portada y juego están en `style.css` y `game.css`. Las ilustraciones y escenarios del juego conservan sus propias tonalidades.
+La paleta y las fuentes locales se centralizan en `theme.css`, compartido por `index.html` y `en-proces.html`. Los estilos de portada y del segundo scroll están en `style.css`. La ilustración de rehabilitación conserva sus propias tonalidades.
 
 ## Fidelidad conceptual
 

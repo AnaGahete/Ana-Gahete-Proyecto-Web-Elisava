@@ -196,3 +196,10 @@ Se incorporó una flecha de regreso con posición sticky y se actualizó la firm
 - **Archivos modificados:** `CONTEXT.md`, `INSTRUCTIONS.md`, `LOG.md`, las dos fichas del loop y `.agents/skills/continuidad-elisava/SKILL.md`.
 - **Criterio de limpieza:** conservar la documentación principal de la entrega y reunir en ella la información útil de los documentos anteriores.
 - **Comprobaciones:** referencias actuales a documentos existentes y conservación de los tres documentos principales, las dos fichas y el registro.
+
+
+### 2026-11-24 — Retirada de los archivos del prototipo de juego
+- **Objetivo:** retirar los archivos del juego anterior que han quedado fuera de la versión actual.
+- **Trabajo realizado:** eliminados `game.js`, `game.css` y `joc.html`; actualizadas las descripciones del estado actual y de los archivos en CONTEXT.md e INSTRUCTIONS.md.
+- **Decisión de Ana:** mantener los accesos de Play con la pantalla «en procés» en esta versión.
+- **Comprobaciones:** los enlaces activos y las referencias HTML y CSS apuntan a archivos existentes.

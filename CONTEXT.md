@@ -64,46 +64,34 @@ En definitiva, Efecte Dominó busca utilizar el diseño, la gamificación, la na
 
 ## Estado técnico actualizado a 24-11-2026
 
-El texto anterior recoge la definición del proyecto facilitada por Ana el 24-11-2026. Esta actualización documenta los avances de implementación realizados durante las sesiones de trabajo.
+El texto anterior recoge la definición del proyecto facilitada por Ana. La versión visible actual se compone de dos scrolls y una pantalla provisional para los futuros niveles.
 
-### Estado visible de las opciones de Play
+### Implementación disponible
 
-Por decisión de Ana el 24-11-2026, Jugar y Jugar Lesionat/da muestran actualmente una pantalla blanca con el texto «en procés» y acceso Home a la portada, mediante `en-proces.html`. Los prototipos de los niveles desarrollados durante las sesiones se conservan en los archivos de juego descritos a continuación.
-
-### Implementación desarrollada
-
-- La web local incluye una portada con el título «EFECTE DOMINÓ, Els Canvis Invisibles.», fondo pixel art de una mujer con pelo largo, rizado y marrón recogido en coleta y sudadera ancha, haciendo rehabilitación con férula y zapatillas, junto con partículas interactivas.
-- Play abre las opciones Jugar y Jugar Lesionat/da. Pulsar el fondo cierra las opciones y recupera los botones iniciales.
-- El prototipo del nivel 1, Abans de la lesió, incluye Carrer, Parc, Esport y Vida activa.
-- El prototipo del nivel 2, Durant la recuperació, incluye Hospital, Casa, Rehabilitació y Gimnàs adaptat.
-- Ambos niveles cuentan con avance automático, salto mediante espacio, clic o toque, obstáculos, colisiones, pausa, reintentos, tiempo, porcentaje de progreso y final de partida.
-- El nivel 2 tiene menor velocidad y capacidad de salto, junto con obstáculos ajustados a esas condiciones. Ambos niveles comparten la longitud del recorrido y las posiciones de los obstáculos.
-- El botón Home permite volver a la portada.
-- La paleta y las tipografías facilitadas por Ana están documentadas en `INSTRUCTIONS.md` y aplicadas mediante `theme.css`, `style.css` y `game.css`.
-- Durante las sesiones se comprobó que ambos niveles se pueden completar, junto con el funcionamiento de pausa y reintentos. También se verificaron la carga de fuentes y determinadas vistas de escritorio y móvil.
+- La portada muestra «EFECTE DOMINÓ, Els Canvis Invisibles.», una mujer con pelo largo rizado marrón recogido en coleta y sudadera ancha haciendo rehabilitación con férula y zapatillas, en pixel art, y partículas interactivas.
+- Play abre Jugar y Jugar Lesionat/da y oscurece el fondo. Pulsar una zona libre del fondo cierra el menú.
+- Ambas opciones abren `en-proces.html`, con fondo blanco, el texto «en procés» y Home para volver a la portada.
+- Una flecha inferior lleva al segundo scroll, que explica el origen, el propósito y la propuesta de los dos niveles.
+- El segundo scroll incluye el panel amarillo, la pregunta de investigación desplegable, la firma «Ana Gahete / Web» y una flecha de regreso configurada con posición sticky.
+- La paleta y la tipografía facilitadas por Ana se aplican mediante `theme.css` y `style.css`.
 
 ### Archivos y referencias disponibles
 
-- `index.html`, `style.css` y `script.js` contienen la portada y sus interacciones.
-- `joc.html`, `game.css` y `game.js` contienen las pantallas y la lógica de ambos niveles.
-- `theme.css` centraliza las fuentes locales y los cinco colores de la interfaz.
+- `index.html`, `style.css` y `script.js` contienen la portada y el segundo scroll.
+- `en-proces.html` contiene la pantalla provisional de los accesos de Play.
+- `theme.css` centraliza las fuentes y colores compartidos.
 - `assets/` contiene las imágenes, las fuentes y sus licencias.
-- `INSTRUCTIONS.md` recoge la paleta, la jerarquía tipográfica y los criterios conceptuales y de trabajo.
-- `SOUL.md` recoge el propósito, los valores, el tono y las preferencias de colaboración. `LOG.md` conserva el historial de sesiones.
-- La investigación inicial y sus referencias se recogen al final de este documento como antecedente del 17-11-2026.
-- Enlace de Figma registrado para la investigación inicial: https://www.figma.com/design/Pqn4S7CzUU6LQPeABQSXGe/Gahete_Entrega1_Investigaci%C3%B3n?node-id=0-1
-- Repositorio registrado: `AnaGahete/Ana-Gahete-Proyecto-Web-Elisava`. La versión local desarrollada en estas sesiones está pendiente de sincronización y publicación.
+- `SOUL.md`, `CONTEXT.md`, `INSTRUCTIONS.md` y `LOG.md` recogen el propósito, contexto, instrucciones e historial del proyecto.
+- Las fichas de los scrolls están en `fichas-loop/scroll-01-portada.md` y `fichas-loop/scroll-02-explicacion.md`.
+- Enlace registrado para la investigación inicial de Figma: https://www.figma.com/design/Pqn4S7CzUU6LQPeABQSXGe/Gahete_Entrega1_Investigaci%C3%B3n?node-id=0-1
+- Repositorio actualizado: https://github.com/AnaGahete/Ana-Gahete-Proyecto-Web-Elisava
 
 ### Pendientes actuales
 
-- Desarrollar la pantalla final de comparación y conservar los resultados de ambas partidas para mostrarla.
-- Continuar el desarrollo del contenido explicativo del segundo scroll. El botón empatització se retiró por decisión de Ana y su explicación se desarrolla mediante scroll.
-- Revisar las pantallas definitivas de Figma, los escenarios, las animaciones y el equilibrio de dificultad con Ana.
-- Completar las pruebas de jugabilidad, accesibilidad y usabilidad en dispositivos reales.
-- Concretar la integración de la investigación personal en el recorrido completo de la web.
-- Las fichas de los dos scrolls están en `fichas-loop/scroll-01-portada.md` y `fichas-loop/scroll-02-explicacion.md`. Se han documentado las vueltas en `LOG.md`. Queda revisar el formato frente a la plantilla de clase y completar la entrega del 25-11-2026.
-- Publicar una versión accesible mediante URL para la entrega.
-
+- Revisar los dos scrolls y el encuadre del fondo con Ana.
+- Cotejar las fichas con la plantilla de clase si se facilita.
+- Publicar la V1 y obtener la URL para la entrega del 25-11-2026.
+- Desarrollar en siguientes iteraciones los niveles y la comparación final previstos en la propuesta.
 
 ## Antecedentes de la investigación del 17-11-2026
 
