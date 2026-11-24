@@ -40,6 +40,6 @@ La evaluación recogida corresponde a la revisión de la autora y a comprobacion
 
 ## Evidencias y siguiente vuelta
 
-La implementación está en `index.html`, `style.css`, `script.js`, `theme.css` y `en-proces.html`. La imagen actual es `assets/fondo-rehabilitacio-coleta-pixel.png`. Las decisiones y comprobaciones están registradas en `log.md`.
+La implementación está en `index.html`, `style.css`, `script.js`, `theme.css` y `en-proces.html`. La imagen actual es `assets/fondo-rehabilitacio-coleta-pixel.png`. Las decisiones y comprobaciones están registradas en `LOG.md`.
 
 La siguiente vuelta debe revisar el encuadre de la ilustración en móviles y comprobar con participantes si identifican el tema del proyecto y encuentran el acceso al segundo scroll.

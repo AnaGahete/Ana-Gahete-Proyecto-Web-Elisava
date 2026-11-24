@@ -16,7 +16,7 @@ Paleta confirmada por Ana Gahete el 23-11-2026 a partir de cinco capturas de est
 
 - Respetar los códigos HEX y los nombres confirmados en las capturas.
 - Usar estos cinco estilos como base cromática para las próximas decisiones de interfaz.
-- Aplicación actual de los botones de portada: Play en Color Secundario, empatització en Gris de Apoyo, Jugar en Fondo y Jugar Lesionat/da en Acento. Bordes y sombras en Texto Principal. Estas asignaciones concretas son decisiones de implementación del 23-11-2026.
+- Aplicación actual de los botones de portada: Play en Color Secundario, Jugar en Fondo y Jugar Lesionat/da en Acento. Bordes y sombras en Texto Principal. Estas asignaciones concretas se aplicaron durante el desarrollo. El botón empatització se retiró el 24-11-2026.
 - Comprobar la legibilidad y el contraste de las combinaciones elegidas.
 
 ## Tipografías
@@ -43,8 +43,40 @@ Estilos confirmados por Ana Gahete el 23-11-2026 a partir de cinco capturas de e
 
 ## Criterios complementarios
 
-Los criterios conceptuales, narrativos, de accesibilidad, código y colaboración están recogidos en `criterio.md`.
+Los criterios de trabajo se recogen a continuación. El propósito, los valores y el tono están definidos en `SOUL.md` y la propuesta actual en `CONTEXT.md`.
 
 ## Implementación visual
 
 La paleta y las fuentes locales se centralizan en `theme.css`, compartido por `index.html` y `joc.html`. Las variantes específicas de portada y juego están en `style.css` y `game.css`. Las ilustraciones y escenarios del juego conservan sus propias tonalidades.
+
+## Fidelidad conceptual
+
+- Tomar como base las siete pantallas de investigación de Figma compartidas el 17-11-2026, documentadas en `CONTEXT.md`.
+- Tratar el efecto dominó como una **metáfora de conexiones posibles**, nunca como demostración de una cadena causal.
+- **No confundir correlación con causalidad.** Identificar patrones y acompañarlos con vivencias, límites y contexto.
+- Mantener como cuatro ejes: mobilitat, descans, ús digital y rutines.
+- Mantener los textos y denominaciones originales en catalán; conversar en español cuando corresponda.
+- No inventar cifras personales, registros de salud o resultados de investigación. Cuando falten, usar marcadores explícitos o contenido simulado claramente identificado.
+
+## Accesibilidad y código
+
+- Priorizar legibilidad, buen contraste, navegación con teclado, HTML semántico y diseño adaptable a móvil.
+- Preferir CSS organizado y JavaScript sencillo cuando sea suficiente.
+- Comprobar interacciones y cambios antes de considerarlos terminados.
+- Evitar servicios, dependencias o autenticación sin necesidad justificada.
+- No guardar secretos, contraseñas, tokens ni datos privados en el repositorio público.
+
+## Colaboración y continuidad
+
+- Al iniciar el trabajo, leer `SOUL.md`, `CONTEXT.md`, `INSTRUCTIONS.md` y `LOG.md`.
+- Separar observaciones verificadas, propuestas y decisiones confirmadas.
+- Registrar cambios, decisiones y pendientes en `LOG.md` al cierre de sesiones con acceso a GitHub.
+- No sustituir las definiciones de la investigación por interpretaciones propias sin acordarlo.
+
+## Narrativa y experiencia
+
+- Priorizar la propuesta actual de minijuego, los dos niveles y la comparación de resultados definidos en `CONTEXT.md`.
+- Favorecer experiencias visuales claras y una lectura accesible de los resultados.
+- Comparar los recorridos con el contexto necesario y explicar el sentido simbólico de las mecánicas.
+- Tomar ideas de los referentes documentados y desarrollar una identidad propia.
+- Seguir el procedimiento de continuidad de `.agents/skills/continuidad-elisava/SKILL.md` al retomar o cerrar una sesión.

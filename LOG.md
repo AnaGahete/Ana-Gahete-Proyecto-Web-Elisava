@@ -188,3 +188,11 @@ Se incorporó una flecha de regreso con posición sticky y se actualizó la firm
 - **Criterio de redacción:** estructura propia basada en el trabajo del chat y los archivos actuales. La plantilla de clase queda pendiente de cotejo si Ana la facilita.
 - **Comprobaciones:** revisadas ambas secciones de HTML, el menú, el enlace a «en procés», los estilos actuales y las comprobaciones ya realizadas en las sesiones.
 - **Pendientes:** cotejar el formato con la plantilla de clase, valorar la redacción de las fichas y publicar la web.
+
+
+### 2026-11-24 — Consolidación y limpieza de documentos
+- **Objetivo:** retirar del repositorio los documentos sobrantes y duplicados por petición de Ana.
+- **Trabajo realizado:** incorporados los criterios útiles en `INSTRUCTIONS.md` y los antecedentes de investigación en `CONTEXT.md`; retirados `personalidad.md`, `contexto.md`, `criterio.md` y el README inicial; normalizado el registro a `LOG.md` y actualizadas las referencias y la continuidad.
+- **Archivos modificados:** `CONTEXT.md`, `INSTRUCTIONS.md`, `LOG.md`, las dos fichas del loop y `.agents/skills/continuidad-elisava/SKILL.md`.
+- **Criterio de limpieza:** conservar la documentación principal de la entrega y reunir en ella la información útil de los documentos anteriores.
+- **Comprobaciones:** referencias actuales a documentos existentes y conservación de los tres documentos principales, las dos fichas y el registro.

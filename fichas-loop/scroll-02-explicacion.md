@@ -41,6 +41,6 @@ La evaluación recogida corresponde a la revisión de la autora y a comprobacion
 
 ## Evidencias y siguiente vuelta
 
-La implementación está en `index.html`, `style.css`, `script.js` y `theme.css`. El origen y el propósito se recogen en `CONTEXT.md` y `SOUL.md`. El historial se conserva en `log.md` y los comentarios de Ana están en el chat de trabajo.
+La implementación está en `index.html`, `style.css`, `script.js` y `theme.css`. El origen y el propósito se recogen en `CONTEXT.md` y `SOUL.md`. El historial se conserva en `LOG.md` y los comentarios de Ana están en el chat de trabajo.
 
 La siguiente vuelta debe revisar si la extensión de los textos resulta adecuada, comprobar la flecha durante el desplazamiento en dispositivos reales y preguntar a participantes qué han entendido del proyecto después de leer el apartado.

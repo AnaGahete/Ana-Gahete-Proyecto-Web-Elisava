@@ -10,7 +10,7 @@ description: Procedimiento para iniciar, continuar y cerrar sesiones del reposit
 
 ## Inicio
 1. Acceder a la versión actual del repositorio si la conexión GitHub está disponible.
-2. Leer `personalidad.md`, `contexto.md`, `criterio.md` y `log.md`.
+2. Leer `SOUL.md`, `CONTEXT.md`, `INSTRUCTIONS.md` y `LOG.md`.
 3. Revisar los archivos de código relevantes para la tarea.
 4. Resumir estado, decisiones vigentes y pendientes.
 5. Si falta información o acceso, explicar la limitación.
@@ -23,7 +23,7 @@ description: Procedimiento para iniciar, continuar y cerrar sesiones del reposit
 
 ## Cierre
 1. Recapitular trabajo, decisiones, archivos modificados, comprobaciones, pendientes y próximo paso.
-2. Añadir a `log.md` una entrada fechada sin borrar el historial, si hay permisos de escritura.
+2. Añadir a `LOG.md` una entrada fechada sin borrar el historial, si hay permisos de escritura.
 3. Actualizar los archivos de definición solo si han cambiado decisiones confirmadas.
 4. Confirmar si los cambios se guardaron o quedaron pendientes.
 
