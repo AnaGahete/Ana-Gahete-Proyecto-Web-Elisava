@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Krona One";
+  src: url("assets/krona-one-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inria Sans";
+  src: url("assets/inria-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inria Sans";
+  src: url("assets/inria-sans-light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inria Sans";
+  src: url("assets/inria-sans-bold-italic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inria Sans";
+  src: url("assets/inria-sans-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend Zetta";
+  src: url("assets/lexend-zetta.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --fondo: #F3F0EA;
+  --texto: #111111;
+  --acento: #D51E29;
+  --secundario: #F4D900;
+  --gris: #D9D6D2;
+}
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Inria Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+h1 {
+  font-family: "Krona One", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 4.5rem);
+  line-height: normal;
+  letter-spacing: 0;
+}
+h2 {
+  font-family: "Inria Sans", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: normal;
+  letter-spacing: 0;
+}
+button {
+  font-family: "Inria Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}

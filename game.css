@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: "Inria Sans", sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: 400 20px/1.5 "Inria Sans", sans-serif; cursor: pointer; border: 2px solid var(--texto); border-radius: 999px; background: var(--secundario); padding: 12px 24px; font-weight: 400; color: var(--texto); box-shadow: 0 3px 0 var(--texto); }
+button:hover { background: var(--gris); }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--texto); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 3px solid var(--acento); outline-offset: 5px; }
+.game-shell { max-width: 1440px; margin: auto; padding: 24px clamp(16px, 4vw, 56px); }
+.game-header, .level-heading, .game-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-family: "Krona One", sans-serif; color: var(--acento); text-decoration: none; font-size: 1.1rem; }
+.game-navigation { display: flex; align-items: center; gap: 12px; }
+.home-button { display: inline-block; border: 2px solid var(--texto); border-radius: 999px; background: var(--fondo); padding: 12px 20px; color: var(--texto); font-weight: 700; text-decoration: none; box-shadow: 0 3px 0 var(--texto); }
+.home-button:hover { background: var(--secundario); }
+.level-heading { margin: 24px 0; }
+.eyebrow { margin: 0 0 8px; font-weight: 300; color: var(--acento); font-size: 16px; }
+
+h1 { font-size: clamp(1.75rem, 5vw, 4.5rem); margin: 0; line-height: normal; }
+.level-heading > p { line-height: 1.5; }
+.stats { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; font-size: 16px; }
+#stage { font-weight: 700; }
+.stats strong { margin-left: 6px; }
+.progress-track { height: 7px; background: var(--gris); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+#progress-bar { height: 100%; width: 0; background: var(--acento); }
+.game-view { position: relative; border: 3px solid var(--texto); border-radius: 24px; overflow: hidden; background: var(--fondo); }
+canvas { display: block; width: 100%; aspect-ratio: 1000 / 560; touch-action: manipulation; }
+.game-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(17 17 17 / 40%); padding: 20px; }
+.dialog { max-width: 600px; max-height: 100%; overflow-y: auto; padding: clamp(18px, 3vw, 36px); border: 2px solid var(--texto); border-radius: 22px; background: var(--fondo); text-align: center; box-shadow: 5px 6px 0 var(--texto); }
+h2 { margin: 12px 0; font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+.dialog p { line-height: 1.5; }
+.dialog button { margin-top: 8px; background: var(--secundario); }
+.game-footer { margin: 20px 0; }
+.game-footer p { font-size: 16px; line-height: 1.8; }
+kbd { font: 400 16px "Inria Sans", sans-serif; border: 1px solid var(--texto); border-bottom-width: 3px; border-radius: 4px; padding: 5px 8px; background: var(--fondo); }
+#jump { min-width: 140px; background: var(--acento); color: var(--fondo); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 650px) {
+  .game-header { flex-wrap: wrap; }
+  .game-shell { padding: 16px 12px; }
+  .level-heading { margin: 22px 0 12px; }
+  .level-heading > p { display: none; }
+  .stats { font-size: 16px; }
+  .game-view { border-radius: 16px; }
+  canvas { height: 340px; aspect-ratio: auto; }
+  .game-footer { align-items: flex-start; }
+  .game-footer p { margin: 0; max-width: 180px; }
+  .dialog { padding: 18px; }
+}
+
+.game-header, .game-footer {
+  font-family: "Lexend Zetta", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: normal;
+}
+.brand {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.home-button {
+  font-family: "Inria Sans", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.game-footer p { font-size: inherit; line-height: 1.5; }
+@media (max-width: 650px) {
+  .game-header, .game-footer { font-size: 16px; }
+  .game-footer { flex-wrap: wrap; }
+  .game-footer p { max-width: 100%; }
+}

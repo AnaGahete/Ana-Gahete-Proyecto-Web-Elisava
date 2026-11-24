@@ -1,32 +1,336 @@
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background-color: rgb(193, 239, 255);
-  font-family: Arial, sans-serif;
-  margin: 40px;
+  margin: 0;
 }
 
-h1 {
-  font-family: "Arial Black", Arial, sans-serif;
-  color: #900c0c;
+.portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 8vh, 80px);
+  padding: clamp(24px, 6vw, 80px);
+  padding-bottom: 88px;
+  background-color: var(--fondo);
+  background-image: url("assets/fondo-rehabilitacio-coleta-pixel.png");
+  background-size: cover;
+  background-position: center;
+  color: var(--texto);
+  text-align: center;
 }
 
-.descripcion {
-  font-family: Arial, sans-serif;
+.pixels-fons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--texto);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  z-index: 0;
+}
+
+.portada.opcions-obertes::after {
+  opacity: 0.65;
+}
+
+.portada h1,
+.menu-joc {
+  position: relative;
+  z-index: 1;
+}
+
+.portada h1 {
+  margin: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: clamp(18px, 3vw, 40px);
+  background: var(--fondo);
+  border: 3px solid var(--texto);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 var(--texto);
+  font-family: "Krona One", sans-serif;
+  font-size: clamp(1.75rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: normal;
+  color: var(--acento);
+  -webkit-text-stroke: 0;
+  paint-order: stroke fill;
+  text-shadow: 2px 3px 0 var(--texto);
+}
+
+@media (max-width: 600px) {
+  .portada {
+    background-position: 78% center;
+  }
+}
+
+.portada h1 span {
+  display: block;
+  margin-top: 16px;
+  font-family: "Inria Sans", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 3px 0 var(--texto);
+}
+
+.menu-joc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.menu-joc button {
+  font-family: "Inria Sans", sans-serif;
+  min-width: 160px;
+  min-height: 56px;
+  padding: 16px 28px;
+  border: 2px solid var(--texto);
+  box-shadow: 5px 5px 0 var(--texto);
+  border-radius: 999px;
   font-size: 20px;
-  color: #000000;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: none;
+  background: var(--color-boto);
 }
 
-.pregunta {
-  font-family: Georgia, serif;
-  font-size: 15px;
-  color: #989696;
+#play {
+  --color-boto: var(--secundario);
+}
+
+
+.menu-joc .jugar {
+  --color-boto: var(--fondo);
+}
+
+.menu-joc .jugar-lesionat {
+  color: var(--fondo);
+  --color-boto: var(--acento);
+}
+
+.menu-joc button:hover {
+  background: var(--color-boto);
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+
+.menu-joc button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada::after {
+    transition: none;
+  }
+}
+
+.opcions-joc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+
+[hidden] {
+  display: none !important;
+}
+
+button:hover {
+  background: var(--gris);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 5px;
+}
+
+.introduccio {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(40px, 7vw, 100px) clamp(24px, 6vw, 80px);
+  background-color: var(--fondo);
+}
+
+.explicacio-cap,
+.explicacio-grid,
+.autora {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.etiqueta-projecte {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.introduccio h2 {
+  max-width: 760px;
+  margin: 0 0 40px;
+  color: var(--acento);
+}
+
+.explicacio-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.explicacio-text > p {
+  margin: 0 0 24px;
+}
+
+.explicacio-resum {
+  padding: clamp(24px, 3vw, 40px);
+  border: 2px solid var(--texto);
+  border-radius: 24px;
+  background: var(--secundario);
+  box-shadow: 6px 6px 0 var(--texto);
+}
+
+.explicacio-resum blockquote {
+  margin: 0 0 28px;
+  font-family: "Inria Sans", sans-serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: normal;
+}
+
+.etapa-projecte {
+  padding: 20px 0;
+  border-top: 1px solid var(--texto);
+}
+
+.etapa-projecte h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.etapa-projecte p {
+  margin: 0;
+}
+
+.nota-projecte {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.pregunta-boto {
+  border: 2px solid var(--texto);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--texto);
+  text-align: left;
+}
+
+.explicacio-text .pregunta {
+  margin: 24px 0 0;
+  padding: 20px;
+  border-left: 4px solid var(--acento);
+  background: var(--gris);
+}
+
+.autora {
+  margin-top: 48px;
+  margin-bottom: 0;
+  font-family: "Lexend Zetta", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: normal;
+}
+
+@media (max-width: 760px) {
+  .explicacio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .autora {
+    font-size: 16px;
+  }
 }
 
 button {
-  font-family: Arial, sans-serif;
-  color: #030000;
-  background-color: #f2e600;
+  color: var(--texto);
+  background-color: var(--secundario);
   padding: 8px 16px;
   cursor: pointer;
 }
 
+
+.scroll-seguent {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--texto);
+  border-radius: 50%;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.scroll-seguent:hover {
+  background: var(--secundario);
+}
+
+.scroll-seguent:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.scroll-inici {
+  position: sticky;
+  top: 24px;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  margin: 0 auto 28px;
+}
+
+.introduccio {
+  padding-top: 24px;
+}

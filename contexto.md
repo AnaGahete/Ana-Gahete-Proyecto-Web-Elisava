@@ -1,4 +1,6 @@
-# Contexto del proyecto
+# Contexto inicial del proyecto
+
+La definición actual del proyecto y su estado de implementación se recogen en `CONTEXT.md`. Este archivo conserva la investigación y el contexto registrados el 17-11-2026.
 
 ## Identidad y fuente
 - Proyecto de Elisava: **Efecte Dominó: Més enllà del moviment**.

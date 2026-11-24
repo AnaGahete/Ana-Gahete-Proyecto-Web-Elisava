@@ -20,6 +20,7 @@
 - Comparar antes y después con el contexto temporal necesario, sin presentar automáticamente diferencias como efectos de la operación.
 
 ## Dirección visual de referencia
+- La paleta principal y los estilos tipográficos confirmados el 23-11-2026, con sus valores y usos, se recogen en `INSTRUCTIONS.md`.
 - Como punto de partida, respetar el lenguaje de las pantallas de investigación: crema claro, gris, negro, rojo y amarillo; tipografía expresiva, tarjetas redondeadas y metáfora del dominó.
 - Referentes documentados: Bruises, Dear Data, Feltron Annual Reports, Exist, Gyroscope y My 2020 in Data (So Far).
 - Tomar ideas de visualización y narración, **no copiar** composiciones completas ni adoptar un estilo enteramente manual, técnico o abstracto.
