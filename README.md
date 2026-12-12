@@ -1,6 +1,6 @@
 # Efecte Dominó
 
-Projecte d’Ana Gahete Aguilar. **Estat actual revisat el 12 de desembre de 2026.**
+Projecte d’Ana Gahete Aguilar. **Versió revisada i autoritzada per publicar el 12 de desembre de 2026.**
 
 > El repte és el mateix. Les condicions, no.
 
@@ -18,16 +18,16 @@ Aquest README reuneix el context actual i els criteris que abans estaven reparti
 
 | Pantalla | Funcionament vigent |
 | --- | --- |
-| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. |
+| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura, accessible amb teclat i microzoom del retrat. |
 | [Sortir de casa](experiencia.html) | Comparació simultània Normalitat / Lesió, amb una crossa i cinc punts. L’avanç es fa amb botons i requereix completar la interacció de cada punt. |
 | Preparar-me | Sis objectes seleccionables, claus obligatòries a la butxaca i conseqüències sobre les mans lliures. Els objectes apareixen amb les figures. |
 | Escales | Un clic inicia l’emplenament dels tres graons i els comptadors: 3 segons i 12 segons dins la simulació. |
-| Porta | Acció inicial compartida; la recuperació requereix coordinar tres passos. Progrés i descripció independents per a cada condició. |
-| Canvis | Sis cartes reversibles amb punts de dominó. Cal descobrir-les totes per continuar. |
-| Empatitza | Títol final, subtítol «Empatitza jugant!» i botó «Juga» al nivell sense lesió. |
-| [Joc sense lesió](joc.html?mode=normalitat) | Carrer, Parc, Esport i Vida activa. Moviment automàtic, salt, pausa, reinici i punts de control. En acabar, accés a jugar amb lesió. |
-| [Joc amb lesió](joc.html?mode=lesio) | Hospital, Casa, Rehabilitació i Gimnàs adaptat. Menys velocitat i salt; escenaris i obstacles propis. |
-| Comparació | Disponible després de completar tots dos nivells. Temps, intents i progrés, reflexió final, retorn a l’experiència i «Torna a jugar» al nivell sense lesió. |
+| Porta | Acció inicial compartida; la recuperació requereix coordinar tres passos. Progrés al botó i a les barres; nota al costat de la fletxa bloquejada. Les figures travessen la porta en completar el procés. |
+| Canvis | Sis cartes reversibles amb punts de dominó. Cada carta descoberta deixa una marca vermella sobre la figura. Cal descobrir-les totes per continuar. |
+| Empatitza | Resum de mans lliures, temps de les escales, intents de porta i cartes descobertes, seguit de «Juga» al nivell sense lesió. |
+| [Joc sense lesió](joc.html?mode=normalitat) | Carrer, Parc, Esport i Vida activa. Pràctica prèvia amb dos obstacles sense temps ni intents registrats. Moviment automàtic, salt, pausa, reinici i punts de control. En acabar, accés a jugar amb lesió. |
+| [Joc amb lesió](joc.html?mode=lesio) | Hospital, Casa, Rehabilitació i Gimnàs adaptat. Mateixes posicions i mides de tots els obstacles, buits i graons. Canvien l’estètica, la velocitat, el salt i la resposta immediata al botó. |
+| Comparació | Disponible després de completar tots dos nivells. Taula i barres de temps i intents, progrés i reflexió final. «Inici» porta a index.html; «Torna a jugar» al nivell sense lesió. |
 
 Els resultats es desen només al navegador amb localStorage. El temps de joc acumula els intents fallits i exclou les pauses. Si l’emmagatzematge no està disponible, no s’ha d’interrompre la partida.
 
@@ -61,7 +61,7 @@ La primera investigació de Figma conté Inici, Pregunta, Dades, Referents, Narr
 
 Referents documentats: *Bruises — The Data We Don’t See* (Giorgia Lupi i Kaki King), *Dear Data* (Lupi i Stefanie Posavec), *Feltron Annual Reports* (Nicholas Felton), Exist, Gyroscope i *My 2020 in Data (So Far)* (Lupi). Geometry Dash orienta les mecàniques de salt i progressió; els referents de narrativa interactiva han ajudat a evolucionar cap a accions breus i comparació visual. Són antecedents conceptuals, no proves de l’eficàcia del web.
 
-El dominó és una metàfora de connexions possibles. No confondre correlació i causalitat ni inventar registres personals o resultats de recerca. Els temps de les escales són paràmetres narratius, no mesures clíniques. Els nivells comparteixen distància però canvien també el traçat i els obstacles: les dades de les partides no aïllen l’efecte d’una lesió.
+El dominó és una metàfora de connexions possibles. No confondre correlació i causalitat ni inventar registres personals o resultats de recerca. Els temps de les escales són paràmetres narratius, no mesures clíniques. Els nivells comparteixen exactament el traçat, els obstacles i els controls, però les condicions alterades continuen sent una metàfora dissenyada, no un model clínic. Els intents depenen també de la pràctica i de com es juga; no es manipulen per imposar un resultat.
 
 ## Estructura del repositori
 
@@ -72,7 +72,7 @@ joc.html               Dos nivells i comparació
 README.md              Context i criteris vigents
 css/                   Estils de cada pàgina i tema compartit
 js/                    Controladors i figura compartida
-assets/                Anton, Jost i les seves llicències
+assets/                Anton, Jost, les llicències i el favicon SVG
 docs/                  SOUL, fitxes del loop i registre
 .agents/               Procediment de continuïtat del projecte
 ```
@@ -81,7 +81,7 @@ Els controladors de les tres pàgines es mantenen separats perquè cadascun gest
 
 ## Adaptació mòbil
 
-La portada s’organitza verticalment en pantalles estretes, amb subtítol llegible, figura centrada i accés «Descobreix el projecte». A l’experiència, els cinc passos es mostren a dalt, la comparació es compacta i la zona d’interacció ocupa l’espai restant. El desplaçament del contingut no canvia de punt; es mantenen els botons i els desbloquejos. Les cartes es distribueixen en dues columnes i els controls principals tenen una alçada tàctil mínima de 44 px. La comparació de resultats pot desplaçar-se verticalment en mòbil per conservar la mida del text.
+La portada s’organitza verticalment en pantalles estretes, amb subtítol llegible, figura centrada i accés des de la mateixa figura. A l’experiència, els cinc passos es mostren a dalt, la comparació es compacta i la zona d’interacció ocupa l’espai restant. El desplaçament del contingut no canvia de punt; es mantenen els botons i els desbloquejos. Les cartes es distribueixen en dues columnes i els controls principals tenen una alçada tàctil mínima de 44 px. La comparació de resultats pot desplaçar-se verticalment en mòbil per conservar la mida del text.
 
 ## Validació i següents passos
 
@@ -95,4 +95,20 @@ Pendents: proves amb participants, comprensió del missatge, dificultat i frustr
 
 Llegir aquest README, [SOUL](docs/SOUL.md) i les darreres entrades del [LOG](docs/LOG.md) abans de reprendre el projecte. Registrar canvis significatius sense reescriure el passat. Actualitzar les fitxes quan canviï una pantalla i el README quan canviï l’estat vigent; revisar SOUL quan evolucioni l’abast o els criteris, sense canviar-ne artificialment els valors.
 
-Repositori: [AnaGahete/Ana-Gahete-Proyecto-Web-Elisava](https://github.com/AnaGahete/Ana-Gahete-Proyecto-Web-Elisava). Ana ha autoritzat la publicació de la versió local i la neteja documental d’aquesta sessió. Les versions anteriors es conserven a l’historial de GitHub; aquesta autorització no substitueix les instruccions que doni en sessions futures.
+Repositori: [AnaGahete/Ana-Gahete-Proyecto-Web-Elisava](https://github.com/AnaGahete/Ana-Gahete-Proyecto-Web-Elisava). Ana ha autoritzat expressament publicar tots els canvis locals revisats el 12/12/2026. Aquesta autorització correspon a aquesta versió; respectar les indicacions que doni en sessions futures. Les versions ja publicades es conserven a l’historial de GitHub.
+
+## Joc: nova física local i comprovació
+
+| Condició | Velocitat | Impuls de salt | Gravetat | Retard d’entrada |
+| --- | --- | --- | --- | --- |
+| Normalitat | 250 px/s | 520 px/s | 1500 px/s² | 0 ms |
+| Lesió | 125 px/s | 480 px/s | 1500 px/s² | 0 ms |
+
+Amb `h = v² / (2g)` i `d = (2v/g) × velocitat`, el salt de Normalitat arriba a 90,13 px d’alçada i 173,33 px d’abast; el de Lesió, a 76,8 px i 80 px. La geometria única limita obstacles a 26 px, esglaons a 24 px i buits a 48 px. Les col·lisions també consideren les dimensions del personatge.
+
+Prova amb la mateixa física i passos de 1/120 s: tots dos nivells es completen sense fallar, en 25,37 s i 50,72 s (relació aproximada 2:1). La pràctica plana amb dos obstacles es completa sense sumar temps i els seus reintents no es desen. La revisió posterior elimina el retard: l’impuls s’aplica en prémer, sense espera afegida. Espai permet començar, repetir o reprendre, i saltar durant la partida. Aquests valors són verificacions del joc, no dades de recuperació de persones.
+
+Els resultats utilitzen `efecte-domino-joc-v3`: no es barregen amb partides de la geometria anterior. Les dues navegacions de l’experiència tenen els mateixos cinc noms. S’eliminen els hashes de passos per mantenir els bloquejos i evitar enllaços profunds que no es puguin complir.
+
+### Ajustos locals posteriors
+Ana demana mantenir el salt immediat també amb Lesió, sense alterar-ne la velocitat ni l’alçada. La navegació anomena el primer mode «Joc sense lesió». El peu de Preparar-me parla de triar diversos objectes. La crossa queda al lateral i dibuixada darrere del cos. Els números dels graons perden el requadre; les sis marques de les cartes passen a etiquetes de mida mínima llegible independent de l’escala del llenç. El recorregut dret es desplaça avall per evitar contacte amb la capçalera. Ajustos inclosos en la versió autoritzada per publicar el 12/12/2026.

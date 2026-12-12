@@ -1,6 +1,6 @@
 # Fitxes del loop — Efecte Dominó
 
-**Autora:** Ana Gahete Aguilar. **Versió documentada:** web actual, revisada el 12/12/2026. Iteracions del redisseny: del 9 al 12 de desembre.
+**Autora:** Ana Gahete Aguilar. **Versió documentada:** web local actual, revisada el 12/12/2026; proposta nova pendent de valoració i sense publicar. Iteracions del redisseny: del 9 al 12 de desembre.
 
 Aquest document substitueix les dues fitxes de novembre, que descrivien una portada i una explicació retirades. Les fitxes anteriors continuen disponibles a l’historial de GitHub. Les pantalles inicials ara segueixen una transició horitzontal; els cinc punts de l’experiència avancen amb botons, no amb scroll. Per això les fitxes s’organitzen per pantalla o interacció, i no anomenen scroll vertical allò que ja no ho és.
 
@@ -26,7 +26,7 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 - **Objectiu:** presentar el projecte i donar accés a l’experiència des de la figura d’Ana.
 - **Proposta:** «Efecte Dominó» a l’esquerra i figura de píxels a la dreta. Subtítol: «Una operació pot ser la primera peça d’una cadena de canvis.»
 - **Observacions:** Ana demana títol més gran, figura més petita, subtítol alineat amb el títol i cama dreta amb fèrula en vermell. El zoom només ha d’activar-se damunt la silueta.
-- **Ajustos:** Anton condensada i Jost lleugera; fons crema; ombra al terra; detecció del píxel visible per al microzoom i el clic. La figura conserva el moviment de píxels i la rotació de portada.
+- **Ajustos:** Anton condensada i Jost lleugera; fons crema; ombra al terra; detecció del píxel visible per al microzoom i el clic. La revisió actual conserva el focus real a la figura i el microzoom; Ana demana retirar el CTA explícit, el botó de pausa i l’aura vermella en escriptori i mòbil. La figura conserva el moviment de píxels i la rotació de portada.
 - **Prova i resultat:** càrrega del títol, subtítol, fonts i figura en escriptori i mòbil. L’enllaç va a `experiencia.html`. La reorganització dels fitxers es contrasta amb els estils i dimensions previs.
 - **Aprenentatge i següent volta:** la figura dona continuïtat a l’origen personal. Comprovar si el públic identifica que és un accés clicable i revisar-lo manualment amb teclat i dispositius tàctils.
 
@@ -46,7 +46,7 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 - **Objectiu:** mostrar que el mateix tram pot requerir més coordinació, atenció i temps.
 - **Proposta:** un clic inicia dos emplenaments sobre tres graons: Normalitat en 3 segons i Lesió en 12 segons dins la simulació.
 - **Observacions:** Ana demana graons junts, números alineats i llegibles, comptadors que sumin durant l’emplenament, un botó més petit i una composició estable. El text ha d’explicar l’esforç, no repetir els temps ni anomenar les condicions pel color.
-- **Ajustos:** comptadors a l’esquerra, números negres amb contorn blanc i espai entre dígits; resposta explicativa fixa. Es retira el desplegable redundant i el còmput repetit sota les figures. El següent punt s’activa en completar el procés més lent.
+- **Ajustos:** comptadors a l’esquerra, números sense requadre, amb contorn crema i espai entre dígits; resposta explicativa completa, sense retallar-ne el text. Es retira el desplegable redundant i el còmput repetit sota les figures. El següent punt s’activa en completar el procés més lent.
 - **Prova i resultat:** un clic inicia totes dues condicions; al final els comptadors arriben a 3,0 i 12,0 segons i s’activa la fletxa. Estats inicial i final comprovats en escriptori i mòbil amb temporització reproduïble a la còpia de prova.
 - **Aprenentatge i següent volta:** posar el ritme en moviment comunica més que un valor aïllat. Els temps són paràmetres narratius, no mitjanes clíniques. Comprovar que no s’interpreten com una cursa ni com una predicció personal.
 
@@ -55,7 +55,7 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 - **Pantalla i evidència:** `experiencia.html#canvi`; `js/experiencia.js` i `css/experiencia.css`.
 - **Objectiu:** representar la dificultat de travessar una porta quan cal mantenir un suport i gestionar la càrrega.
 - **Proposta:** primer clic compartit. Normalitat pot completar l’obertura en una acció; Lesió requereix tres passos. Portar objectes pot exigir deixar les mans lliures o demanar ajuda.
-- **Observacions:** Ana assenyala que les portes eren massa petites, tapaven objectes i que un únic missatge no permetia entendre l’avanç de cada condició. També demana que el botó no canviï de lloc.
+- **Observacions:** Ana assenyala que les portes eren massa petites, tapaven objectes i que un únic missatge no permetia entendre l’avanç de cada condició. La nova volta afegeix el recompte al botó, la nota de desbloqueig i el pas de la figura a través de la porta. També demana que el botó no canviï de lloc.
 - **Ajustos:** portes més altes, figura i crossa reposicionades; dues barres amb els seus missatges independents. Accions exclusivament des del botó de l’esquerra; botó de continuació vermell i reinici en acabar. Es retiren les franges redundants sota les figures.
 - **Prova i resultat:** sense càrrega a les mans, tres clics completen Lesió; Normalitat es completa al primer. Els dos progressos arriben al final i s’activa la fletxa a Canvis. Comprovat en les dues amplades. La branca amb ajuda i totes les càrregues queda per ampliar en la revisió manual.
 - **Aprenentatge i següent volta:** el progrés independent permet comparar gestos. Revisar amb participants si les instruccions i les solucions expressen bé l’esforç de coordinar-se sense prescriure una tècnica de rehabilitació.
@@ -66,7 +66,7 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 - **Objectiu:** relacionar les accions anteriors amb preparació, autonomia, temps i esforç que no sempre es veuen.
 - **Proposta:** sis cartes grogues amb fitxes de dominó que es giren per descobrir un missatge.
 - **Observacions:** Ana rebutja una revelació massa senzilla, demana més de tres cartes, punts de dominó coherents amb el número, alçada constant i absència de scroll innecessari. No vol els missatges també a la dreta ni un botó de barrejar.
-- **Ajustos:** sis cartes en dues files; punts d’1 a 6, repartits entre les dues meitats. Text de resposta en espai reservat; gir individual reversible i recompte de cartes descobertes. Les cartes no afegeixen notes sobre la figura. El botó de barrejar s’elimina.
+- **Ajustos:** sis cartes en dues files; punts d’1 a 6, repartits entre les dues meitats. Text de resposta en espai reservat; gir individual reversible i recompte de cartes descobertes. Cada carta afegeix una marca vermella numerada a la figura, sense repetir la consigna. La crossa queda dibuixada en el mateix llenç que el cos. El botó de barrejar s’elimina.
 - **Prova i resultat:** es giren les sis cartes, el comptador arriba a 6/6 i es desbloqueja Empatitza. Composició contrastada abans i després de l’organització dels fitxers. La prioritat de no afegir scroll correspon a escriptori; en pantalles petites preval la llegibilitat.
 - **Aprenentatge i següent volta:** cada carta converteix la reflexió en descoberta. Provar si es comprenen i es diferencien els sis missatges, i revisar ordre de focus i lectura amb tecnologies d’assistència.
 
@@ -94,11 +94,11 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 
 - **Pantalla i evidència:** `joc.html?mode=lesio`; `js/joc.js` i `css/joc.css`.
 - **Objectiu:** oferir una segona experiència amb unes condicions de moviment diferents.
-- **Proposta:** Hospital, Casa, Rehabilitació i Gimnàs adaptat. Menys velocitat i capacitat de salt, mateixa distància total i obstacles diferents.
+- **Proposta:** Hospital, Casa, Rehabilitació i Gimnàs adaptat. Menys velocitat i capacitat de salt, resposta immediata al botó i exactament la mateixa geometria que a Normalitat.
 - **Observacions:** Ana vol que el nivell es diferenciï visualment del primer i que els espais tinguin una identitat recognoscible. No vol un altre botó de Lesió a la part inferior que repeteixi la capçalera.
 - **Ajustos:** fons gris, terra clar i accent vermell; recorreguts propis. Retirat l’accés duplicat. La comparació queda condicionada a completar tots dos nivells.
 - **Prova i resultat:** càrrega de mode i etapa Hospital, fonts i recursos sense errors en les dues amplades. Revisió del guardat de resultat i de la condició de desbloqueig al codi; la pantalla final es prova amb dades de mostra separades.
-- **Aprenentatge i següent volta:** canviar també els obstacles impedeix interpretar el temps com l’efecte aïllat d’una lesió. Valorar dificultat i missatge amb participants sense assumir que totes les persones tindran un resultat més lent.
+- **Aprenentatge i següent volta:** la nova volta substitueix els obstacles diferents per un únic recorregut, sense convertir-ne el resultat en una mesura clínica. Valorar dificultat i missatge amb participants sense assumir que totes les persones tindran un resultat més lent.
 
 ## 10 / Comparació i reflexió final
 
@@ -127,3 +127,31 @@ El propòsit es recull a [SOUL](SOUL.md), l’estat vigent a [README](../README.
 - **Prova:** emulació tàctil amb viewport de 320 × 667, 390 × 844, 430 × 932 i 844 × 390. Cap desbordament horitzontal de pàgina en les pantalles provades. Flux complet a 390 px: seleccionar motxilla, esperar l’emplenament de les escales, obrir les portes en tres passos i girar les sis cartes; desbloqueig correcte. Joc: inici, salt, pausa i bloqueig de comparació fins a disposar dels dos resultats. Resultats de mostra només al perfil de prova. Revisió visual de portada, escales, portes, cartes, joc i comparació; revisió d’escriptori a 1388 × 781.
 - **Resultat:** contingut i controls llegibles en les composicions revisades; figures visibles també en horitzontal. Aquesta comprovació d’emulació no substitueix dispositius físics ni proves amb públic.
 - **Següent iteració:** valoració d’Ana des del seu telèfon i proves amb participants abans de considerar validada l’experiència mòbil.
+
+## Nova volta del loop — Prioritats de coherència, 12/12/2026 (només local)
+
+- **Observació:** Ana detecta que els obstacles més fàcils de Lesió i l’aprenentatge del primer nivell contradiuen la formulació literal del repte. També demana resoldre descobriment d’accions, accessibilitat i solapaments.
+- **Proposta aplicada:** una geometria compartida, Lesió a mitja velocitat amb salt més curt i retard de 120 ms; pràctica prèvia sense registre; gràfics amb dades reals, sense forçar els intents. CTA, pausa, focus i metadades; cinc passos coherents; porta amb progrés i nota, cartes amb marques i resum final dels quatre punts.
+- **Prova física:** nivells complets sense fallades amb el motor real en una còpia temporal: 25,37 s i 50,72 s. Geometria comparada exactament; pràctica de dos obstacles plana, sense temps ni intents afegits als resultats. Entrada retardada entre 116,7 i 125 ms amb pas de 8,33 ms.
+- **Prova d’interfície:** flux complet a 1388 × 900 i 375 × 812 amb càrrega que bloqueja la porta, resolució, 3 passos, 6 cartes i resum. Comprovats pausa/represa, moviment reduït i Tab fins a CTA, pausa i figura. Captures amb temps i intents d’exemple separats de les dades de l’usuari; també es comprova que un recompte de Lesió inferior es representa sense manipular-lo.
+- **Resultat:** els 19 canvis queden implementats en local; la valoració visual d’Ana i les proves amb participants continuen pendents. No s’ha fet commit ni push. La versió publicada de GitHub es manté com estava.
+
+## Nova volta del loop — Resposta immediata i claredat visual (només local)
+
+- **Observacions:** Ana troba massa difícil el retard del salt i no vol l’expressió «Joc normal». Demana plural al peu de Preparar-me, crossa al lateral, graons sense requadre, marques més visibles i recorregut dret separat de la capçalera.
+- **Ajustos:** salt immediat en tots dos modes amb la velocitat i el salt curt conservats; Espai inicia, repeteix o reprèn el joc. Primer mode «Joc sense lesió». Crossa lateral en la capa del darrere; marques DOM de 30 px (25 px en mòbil) que no s’encongeixen amb el dibuix. Recorregut desplaçat 12 px avall i números de graó sense requadre.
+- **Proves:** partides completes amb el motor real després de retirar el retard: 25,37 s i 50,72 s, sense fallar. Tecla Espai comprovada per iniciar, saltar i reprendre en els dos modes; l’impuls vertical és immediat abans del pas de física. Comprovació visual a 1388 × 781 i 375 × 812: sis marques visibles amb mida mínima, números sense fons ni vora i nodes per sota de la capçalera.
+- **Resultat:** canvis locals pendents de valoració. Cap publicació a GitHub.
+
+
+### 2026-12-12 · Marge del salt i ajustos de la comparació (local)
+
+Salt amb lesió immediat de 480 px/s: més marge davant els obstacles, amb velocitat de 125 px/s i menys alçada i abast que sense lesió. Geometria compartida conservada. Mans lliures i claus amb la mateixa disposició als tres primers punts. Eliminada la nota sota les cartes i ampliat el marge superior del comptador. Canvis pendents d’aprovació, sense publicar a GitHub.
+
+
+### 2026-12-12 · Navegació i alineació superior (local)
+El logotip d’Interacció i dels jocs torna a index.html sense fragment, per reiniciar el dominó. Eliminada la fletxa del menú Joc. Claus amb cercle de 30 px en escriptori i 24 px en mòbil. El separador del recorregut dret pren l’alçada real dels passos de l’esquerra, sense mínim afegit. Sense publicació.
+
+
+### 2026-12-12 · Publicació autoritzada de la versió revisada
+Ana autoritza pujar totes les modificacions locals a GitHub. Inclou física i pràctica dels jocs, comparació gràfica, recorregut de cinc punts, porta, cartes amb apunts, navegació al dominó inicial, disposició de les claus i ajustos visuals en mòbil i escriptori. Documentació vigent actualitzada; entrades anteriors de treball local conservades com a historial. Comprovacions: càrrega sense errors, recorreguts complets sense fallades en 25,37 s i 50,72 s, pràctica sense cronòmetre, salt immediat i inici amb espai, marques amb apunts al punt 4 i ocultes al punt 5 en 1388 i 375 px.

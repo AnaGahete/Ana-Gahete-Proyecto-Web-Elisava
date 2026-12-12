@@ -7,12 +7,12 @@
   <title>Sortir de casa · Efecte Dominó</title>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/experiencia.css">
-</head>
+<meta name="description" content="Compara accions quotidianes abans i durant una recuperació: preparar-te, baixar escales, obrir una porta i descobrir què no es veu."><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head>
 <body data-condition="comparacio" class="comparacio-directa">
   <header class="capcalera">
     <a class="marca" href="index.html" aria-label="Torna a Efecte Dominó">EFECTE DOMINÓ<span class="marca-punt" aria-hidden="true"></span></a>
     <span class="comparacio-lema">UNA ACCIÓ · DUES REALITATS</span>
-    <nav class="modes-capcalera" aria-label="Tria l’experiència"><a href="experiencia.html#comencem" aria-current="page">Interacció</a><a href="joc.html?mode=normalitat">Joc ↗</a></nav>
+    <nav class="modes-capcalera" aria-label="Tria l’experiència"><a href="experiencia.html" aria-current="page">Interacció</a><a href="joc.html?mode=normalitat">Joc</a></nav>
     <div class="barra-lectura" aria-hidden="true"><span id="barra-lectura-activa"></span></div>
   </header>
   <main id="el-meu-proces" class="retrat-preparat">
@@ -40,7 +40,6 @@
           <div class="inventari-impacte" aria-label="Conseqüències de la teva tria">
             <span id="mans-estat">2 mans lliures</span><span id="claus-estat">Sense claus</span><span id="carrega-estat" hidden></span>
           </div>
-          <a class="pas-seguent" id="continua-preparacio" href="#recorregut" hidden>Ja ho tinc. Sortim <span aria-hidden="true">→</span></a>
         </section>
         <section class="pas" id="recorregut" data-step="1" aria-labelledby="titol-primer">
           <p class="sobre-titol">02 / LES ESCALES</p>
@@ -50,60 +49,53 @@
           <div class="temps-comparats" aria-label="Temps il·lustratius de la simulació"><div><span>Normalitat</span><strong id="temps-normalitat">0 s</strong><small>Ritme continu</small></div><div><span>Lesió</span><strong id="temps-lesio">0 s</strong><small id="temps-suport">Amb crosses</small></div></div>
           <div class="graons-prova" role="img" aria-label="Tres graons per recórrer"><span data-stair="1"><b class="numero-grao">01</b></span><span data-stair="2"><b class="numero-grao">02</b></span><span data-stair="3"><b class="numero-grao">03</b></span></div>
           <div class="accions-fila"><button type="button" class="boto-accio" id="fer-pas">Baixar les escales <span aria-hidden="true">↓</span></button><span class="comptador-pas" id="graons-comptador" aria-live="polite">0 / 3</span></div>
-          <a class="pas-seguent" id="continua-escales" href="#canvi">Continuar a la porta <span aria-hidden="true">→</span></a>
         </section>
         <section class="pas" id="canvi" data-step="2" aria-labelledby="titol-canvi">
           <p class="sobre-titol">03 / LA PORTA</p>
           <h2 id="titol-canvi">La porta és aquí.<br>Com l’obres?</h2>
-          <p class="instruccio-curta">Prem «Obrir les portes». Després, continua amb el botó vermell.</p>
-          <p id="porta-resposta" class="resposta-accio" aria-live="polite">Prem la porta per continuar.</p>
-          <button class="boto-accio" id="obrir-porta" type="button"><span id="porta-boto-text">Obrir la porta ↗</span></button>
+          <p class="instruccio-curta">Prem «Obrir les portes» i completa els passos de cada condició.</p>
           <div class="avanc-portes" aria-label="Avanç de l’obertura de les portes"><div class="casella-porta"><span>Normalitat</span><strong id="porta-pas-normalitat">0 / 1</strong><progress id="porta-progres-normalitat" max="1" value="0" aria-label="Avanç amb normalitat"></progress><p class="pas-porta-detall" id="porta-gest-normalitat" aria-live="polite"></p></div><div class="casella-porta casella-lesio"><span>Lesió</span><strong id="porta-pas-lesio">0 / 3</strong><progress id="porta-progres-lesio" max="3" value="0" aria-label="Avanç amb lesió"></progress><p class="pas-porta-detall" id="porta-gest-lesio" aria-live="polite"></p></div></div>
-          <ol class="sequencia-porta" id="sequencia-porta" aria-label="Gestos de la porta en Lesió"></ol>
-          <div class="solucions-porta" id="solucions-porta" hidden>
-            <button type="button" data-solution="claus" hidden>Tornar a buscar les claus</button>
+          <div class="porta-accions"><button class="boto-accio" id="obrir-porta" type="button"><span id="porta-boto-text">Obrir la porta ↗</span></button><div class="solucions-porta" id="solucions-porta" hidden>
             <button type="button" data-solution="motxilla">Deixar les mans lliures</button>
             <button type="button" data-solution="ajuda">Demanar que sostinguin la porta</button>
-          </div>
-          <a class="pas-seguent" id="continua-porta" href="#invisible" hidden>Sortir al carrer <span aria-hidden="true">→</span></a>
+          </div></div>
         </section>
         <section class="pas" id="invisible" data-step="3" aria-labelledby="titol-invisible">
           <p class="sobre-titol">04 / EL QUE NO ES VEU</p>
           <h2 id="titol-invisible">El que no es veu.</h2>
-          <p class="instruccio-curta">Gira les sis cartes. Què hi ha darrere de sortir de casa?</p>
+          <p class="instruccio-curta">Gira les sis cartes per fer visible què hi ha darrere de sortir de casa.</p>
           <p id="tema-text" class="tema-text" aria-live="polite">Des de fora, només es veu algú que surt de casa.</p>
-          <p class="invisible-invitacio">Descobreix els canvis, un a un.</p>
+
           <div class="cartes-canvis" role="group" aria-label="Sis canvis per descobrir"><button type="button" class="carta-canvi" data-card="0" aria-pressed="false" aria-label="Girar la carta 1"><span class="carta-interior"><span class="carta-cara carta-tapada"><span class="carta-numero">01</span><span class="carta-domino" aria-hidden="true"><span class="domino-meitat"></span><span class="domino-meitat"><i class="punt-domino lloc-5"></i></span></span><span class="carta-pista">Gira’m ↗</span></span><span class="carta-cara carta-revelada"><span class="carta-categoria">CANVI 01</span><span class="carta-titol"></span><span class="carta-pista">Torna’m a girar ↶</span></span></span></button><button type="button" class="carta-canvi" data-card="1" aria-pressed="false" aria-label="Girar la carta 2"><span class="carta-interior"><span class="carta-cara carta-tapada"><span class="carta-numero">02</span><span class="carta-domino" aria-hidden="true"><span class="domino-meitat"><i class="punt-domino lloc-5"></i></span><span class="domino-meitat"><i class="punt-domino lloc-5"></i></span></span><span class="carta-pista">Gira’m ↗</span></span><span class="carta-cara carta-revelada"><span class="carta-categoria">CANVI 02</span><span class="carta-titol"></span><span class="carta-pista">Torna’m a girar ↶</span></span></span></button><button type="button" class="carta-canvi" data-card="2" aria-pressed="false" aria-label="Girar la carta 3"><span class="carta-interior"><span class="carta-cara carta-tapada"><span class="carta-numero">03</span><span class="carta-domino" aria-hidden="true"><span class="domino-meitat"><i class="punt-domino lloc-5"></i></span><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-9"></i></span></span><span class="carta-pista">Gira’m ↗</span></span><span class="carta-cara carta-revelada"><span class="carta-categoria">CANVI 03</span><span class="carta-titol"></span><span class="carta-pista">Torna’m a girar ↶</span></span></span></button><button type="button" class="carta-canvi" data-card="3" aria-pressed="false" aria-label="Girar la carta 4"><span class="carta-interior"><span class="carta-cara carta-tapada"><span class="carta-numero">04</span><span class="carta-domino" aria-hidden="true"><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-9"></i></span><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-9"></i></span></span><span class="carta-pista">Gira’m ↗</span></span><span class="carta-cara carta-revelada"><span class="carta-categoria">CANVI 04</span><span class="carta-titol"></span><span class="carta-pista">Torna’m a girar ↶</span></span></span></button><button type="button" class="carta-canvi" data-card="4" aria-pressed="false" aria-label="Girar la carta 5"><span class="carta-interior"><span class="carta-cara carta-tapada"><span class="carta-numero">05</span><span class="carta-domino" aria-hidden="true"><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-9"></i></span><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-5"></i><i class="punt-domino lloc-9"></i></span></span><span class="carta-pista">Gira’m ↗</span></span><span class="carta-cara carta-revelada"><span class="carta-categoria">CANVI 05</span><span class="carta-titol"></span><span class="carta-pista">Torna’m a girar ↶</span></span></span></button><button type="button" class="carta-canvi" data-card="5" aria-pressed="false" aria-label="Girar la carta 6"><span class="carta-interior"><span class="carta-cara carta-tapada"><span class="carta-numero">06</span><span class="carta-domino" aria-hidden="true"><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-5"></i><i class="punt-domino lloc-9"></i></span><span class="domino-meitat"><i class="punt-domino lloc-1"></i><i class="punt-domino lloc-5"></i><i class="punt-domino lloc-9"></i></span></span><span class="carta-pista">Gira’m ↗</span></span><span class="carta-cara carta-revelada"><span class="carta-categoria">CANVI 06</span><span class="carta-titol"></span><span class="carta-pista">Torna’m a girar ↶</span></span></span></button></div>
           <p class="invisible-comptador" id="canvis-comptador" aria-live="polite">0 / 6 cartes descobertes</p>
-          <p class="nota-petita">Cada recuperació és diferent.</p>
-          <a class="pas-seguent" href="#empatitza">Empatitza jugant <span aria-hidden="true">→</span></a>
         </section>
         <section class="pas" id="empatitza" data-step="4" aria-labelledby="titol-empatitza">
           <p class="sobre-titol">05 / EMPATITZA</p>
           <div class="jocs-finals">
             <h2 id="titol-empatitza">El repte és el mateix.<br>Les condicions, no.</h2>
-            <p>Empatitza jugant!</p>
-            <div class="jocs-opcions"><a class="joc-normal" href="joc.html?mode=normalitat">Juga <span aria-hidden="true">↗</span></a></div>
+            <p>Empatitza jugant!</p><div id="resum-recorregut" class="resum-recorregut" aria-label="Resum del teu recorregut"></div>
+            <div class="jocs-opcions"><a class="joc-normal" href="joc.html?mode=normalitat">Juga <span aria-hidden="true">→</span></a></div>
           </div>
         </section>
-        <nav class="fletxes-passos" aria-label="Avança o torna enrere"><button id="pas-anterior" type="button" aria-label="Anterior" title="Anterior"><span aria-hidden="true">←</span><span class="fletxa-etiqueta">Anterior</span></button><span id="estat-navegacio" class="ajuda-navegacio" aria-live="polite"></span><button id="pas-seguent" type="button" aria-label="Següent" title="Següent"><span aria-hidden="true">→</span><span class="fletxa-etiqueta">Següent</span></button></nav>
-        
+        <nav class="fletxes-passos" aria-label="Avança o torna enrere"><button id="pas-anterior" type="button" aria-label="Anterior" title="Anterior"><span aria-hidden="true">←</span><span class="fletxa-etiqueta">Anterior</span></button><span id="estat-navegacio" class="ajuda-navegacio" aria-live="polite"></span><button id="pas-seguent" type="button" aria-label="Següent" title="Següent"><span aria-hidden="true">→</span><span class="fletxa-etiqueta">Següent</span></button><a id="juga-final" class="juga-mobil" href="joc.html?mode=normalitat" hidden>Juga <span aria-hidden="true">→</span></a></nav>
+
       </div>
       <aside class="escena-relat" aria-label="La figura i el recorregut de sortir de casa">
         <div class="escena-cap"><span id="escena-numero">01 / 05</span><span id="escena-estat">COMPARACIÓ EN DIRECTE</span></div>
         <div class="figura-escena comparacio-figures"><section class="condicio-escena normalitat" aria-label="Normalitat"><div class="condicio-cap"><strong>Normalitat</strong><span>Sense limitació de moviment</span></div><div class="cos-comparat"><span class="claus-cercle" role="img" aria-label="Claus de casa guardades a la butxaca"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="23" cy="22" r="11"/><path d="M31 30L49 48M39 38L45 32M45 44L51 38"/></svg></span><div class="guia-horitzontal" aria-hidden="true"></div><div id="vista-normalitat" class="capa-figura"><canvas data-portrait data-view="front" data-leg="black" width="600" height="800" role="img" aria-label="Ana, normalitat, amb píxels en moviment"></canvas></div><span class="mans-escena" data-hands="normalitat"></span><button class="porta-escena porta-prova" data-door="normalitat" type="button" disabled aria-label="Provar la porta en les dues condicions"><span class="porta-marc"><span class="porta-fulla"><span class="porta-pom"></span></span></span></button></div><div class="entorn-dibuix" aria-hidden="true"></div><p class="resultat-condicio" data-result="normalitat" aria-live="polite"></p></section><section class="condicio-escena lesio" aria-label="Lesió"><div class="condicio-cap"><strong>Lesió</strong><span>Durant la recuperació · <span id="suport-etiqueta">1 crossa</span></span></div><div class="cos-comparat"><span class="claus-cercle" role="img" aria-label="Claus de casa guardades a la butxaca"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="23" cy="22" r="11"/><path d="M31 30L49 48M39 38L45 32M45 44L51 38"/></svg></span><div class="guia-horitzontal" aria-hidden="true"></div><div id="vista-lesio" class="capa-figura"><canvas data-portrait data-view="front" id="retrat-canvas" width="600" height="800" role="img" aria-label="Ana, lesió, amb píxels en moviment"></canvas></div><span class="mans-escena" data-hands="lesio"></span><div class="canvis-figura" id="canvis-figura" aria-live="polite"></div><div class="suport-dibuix" aria-hidden="true"><span></span></div><div class="suport-dibuix suport-segon" aria-hidden="true"><span></span></div><button class="porta-escena porta-prova" data-door="lesio" type="button" disabled aria-label="Provar la porta en les dues condicions"><span class="porta-marc"><span class="porta-fulla"><span class="porta-pom"></span></span></span></button></div><div class="entorn-dibuix" aria-hidden="true"></div><p class="resultat-condicio" data-result="lesio" aria-live="polite"></p></section></div>
-        <div class="recorregut" aria-label="Quatre punts del recorregut">
+        <div class="recorregut" aria-label="Cinc punts del recorregut">
           <div class="lectura-recorregut"><span class="pols-lectura" aria-hidden="true"></span><span id="lectura-actual">Ara: Preparar-me</span><span class="indicacio-scroll">TRIA UN PAS · PREM ELS NÚMEROS</span></div>
-          <svg class="linia-recorregut" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
-            
-            <path class="cami-actiu" pathLength="100" d="M45 45H192V36H218V27H244V18H270H420V45H555"/>
+          <svg class="linia-recorregut" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+
+            <path class="cami-actiu" pathLength="100" d="M40 24H132V12H170H272V24H300H392V12H430H522V24H560"/>
             <circle class="cursor-halo" id="cursor-halo" cx="45" cy="70" r="11"/>
             <circle class="cursor-recorregut" id="cursor-recorregut" cx="45" cy="70" r="5"/>
           </svg>
           <button class="punt punt-0" type="button" data-stop="0" aria-pressed="true"><span class="node">01</span><span>Preparar-me</span></button>
-          <button class="punt punt-1" type="button" data-stop="1" aria-pressed="false"><span class="node">02</span><span>Les escales</span></button>
-          <button class="punt punt-2" type="button" data-stop="2" aria-pressed="false"><span class="node">03</span><span>La porta</span></button>
+          <button class="punt punt-1" type="button" data-stop="1" aria-pressed="false"><span class="node">02</span><span>Escales</span></button>
+          <button class="punt punt-2" type="button" data-stop="2" aria-pressed="false"><span class="node">03</span><span>Porta</span></button>
           <button class="punt punt-3" type="button" data-stop="3" aria-pressed="false"><span class="node">04</span><span>Canvis</span></button>
+          <button class="punt punt-4" type="button" data-stop="4" aria-pressed="false"><span class="node">05</span><span>Empatitza</span></button>
         </div>
         <div class="detall-gest"><span class="detall-etiqueta">MATEIX GEST</span><p id="gest-text">Tria què portes i compara les dues respostes.</p></div>
       </aside>

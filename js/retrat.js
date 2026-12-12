@@ -22,12 +22,11 @@ document.querySelectorAll('#retrat-canvas, canvas[data-portrait]').forEach(canva
     canvas.addEventListener('pointermove', event => { pointerPosition = {x:event.clientX,y:event.clientY}; updateHover(); });
     canvas.addEventListener('pointerleave', () => { pointerPosition = null; updateHover(); });
     portraitLink.addEventListener('click', event => {
-      if (event.detail > 0 && !event.target.closest('.retrat-crida') && !isBodyAt(event.clientX,event.clientY)) event.preventDefault();
+      if (event.detail > 0 && !isBodyAt(event.clientX,event.clientY)) event.preventDefault();
     });
   }
   const fixedFront = canvas.dataset.view === 'front';
   const interactiveParts = canvas.dataset.interaction === 'parts';
-  const pauseButton = document.querySelector('#aturar-retrat');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const model = efecteDominoPortrait;
   const style = getComputedStyle(document.documentElement);
@@ -94,6 +93,12 @@ document.querySelectorAll('#retrat-canvas, canvas[data-portrait]').forEach(canva
     function line(x,y,z,w){shape(()=>{context.moveTo(x,y);context.lineTo(z,w);},null);}
     function box(x,y,w,h,r=8,fill='#F4D900'){shape(()=>context.roundRect(x,y,w,h,r),fill);}
     function oval(x,y,rx,ry,fill='#F4D900'){shape(()=>context.ellipse(x,y,rx,ry,0,0,Math.PI*2),fill);}
+    if(back&&canvas.dataset.crossa==='true'){
+      context.strokeStyle='#D51E29';context.lineWidth=7;
+      shape(()=>context.roundRect(454,381,32,43,9),null);
+      line(469,424,450,733);line(407,444,472,448);
+      context.strokeStyle='#111111';box(441,726,19,13,3,'#111111');
+    }
     if(!back){
       if(items.has('motxilla')){
         shape(()=>{context.moveTo(117,587);context.bezierCurveTo(117,565,149,565,149,587);},null);
@@ -231,8 +236,6 @@ document.querySelectorAll('#retrat-canvas, canvas[data-portrait]').forEach(canva
     cancelAnimationFrame(frame);
     previousTime = 0;
     lastPaint = 0;
-    if (pauseButton) pauseButton.textContent = paused ? 'Reprèn l’animació' : 'Atura l’animació';
-    pauseButton?.setAttribute('aria-pressed', String(paused));
     render();
     if (!paused && !document.hidden && visible && enabled) frame = requestAnimationFrame(loop);
   }
@@ -252,10 +255,6 @@ document.querySelectorAll('#retrat-canvas, canvas[data-portrait]').forEach(canva
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleParts(); }
     });
   }
-  pauseButton?.addEventListener('click', () => {
-    paused = !paused;
-    syncAnimation();
-  });
   document.addEventListener('visibilitychange', syncAnimation);
   document.addEventListener('portrait-inventory', syncAnimation);
   document.addEventListener('portrait-ready', () => { enabled = true; document.querySelector('#retrat-enllac')?.removeAttribute('tabindex'); syncAnimation(); });

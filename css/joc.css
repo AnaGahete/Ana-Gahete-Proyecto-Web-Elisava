@@ -115,3 +115,22 @@ main{grid-template-rows:auto auto minmax(0,1fr) auto}
  main{padding-top:8px;gap:8px}.joc-titols h1{font-size:30px}
  .joc-capa .condicions{display:none}
 }
+
+/* Pràctica sense registre i comparació amb dades reals de les partides. */
+.en-practica .joc-etapes{grid-template-columns:1fr}
+.en-practica .joc-etapes [data-stage]:not(:first-child){display:none}
+.grafics-comparacio{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:20px 0}
+.grafics-comparacio h3{font:400 23px/1.2 Anton,sans-serif;margin:0 0 12px}
+.barra-resultat{display:grid;grid-template-columns:85px minmax(0,1fr) 75px;align-items:center;gap:12px;margin:10px 0;font-size:15px}
+.barra-resultat strong{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.barra-pista{height:16px;background:var(--gris)}
+.barra-pista>span{display:block;height:100%;background:var(--texto)}
+.barra-resultat.lesio .barra-pista>span{background:var(--acento)}
+.nota-resultats{font-size:14px!important;max-width:70ch}
+body.mostra-resultats main{overflow-y:auto}
+@media(max-width:650px){
+ .joc-navegacio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .joc-navegacio a{font-size:12px;padding:8px 4px;white-space:normal;display:flex;align-items:center;justify-content:center;min-height:44px}
+ .grafics-comparacio{grid-template-columns:1fr;gap:12px}
+ .barra-resultat{grid-template-columns:75px minmax(0,1fr) 70px;gap:8px;font-size:14px}
+}

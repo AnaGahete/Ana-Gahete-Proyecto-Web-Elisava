@@ -100,7 +100,7 @@
     const ink = mask.getContext('2d');
     ink.fillStyle = '#111'; ink.textBaseline = 'alphabetic';
     const titleRect = title.getBoundingClientRect();
-    for (const element of title.children) {
+    for (const element of title.querySelectorAll('h1, p')) {
       const css = getComputedStyle(element);
       ink.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
       const rect = element.getBoundingClientRect();
@@ -180,13 +180,14 @@
     const progress = motion.matches ? 1 : clamp((time-start)/bodyDuration);
     const portrait = document.querySelector('#retrat-canvas');
     const arrival = 1 - Math.pow(1 - progress, 3);
-    portrait.style.opacity='1';
     portrait.style.transform=`translateX(${(second.clientWidth + portrait.clientWidth)*(1-arrival)}px)`;
-    if(progress===1) {
-      second.classList.add('retrat-preparat');
-      if(!portraitStarted) { portraitStarted=true; document.dispatchEvent(new Event('portrait-ready')); }
-    }
-    second.dataset.phase=progress===1?'retrat':'caiguda-3d';
+    portrait.style.opacity='1';
+    second.classList.add('retrat-entrant');
+    if(!portraitStarted) { portraitStarted=true; document.dispatchEvent(new Event('portrait-ready')); }
+    const link=document.querySelector('#retrat-enllac');
+    link.inert=progress<1;
+    if(progress===1) second.classList.add('retrat-preparat');
+    second.dataset.phase=progress===1?'retrat':'entrada-3d';
   }
   function drawWind(time) {
     const {width, height} = metrics;

@@ -949,3 +949,60 @@ Ana solicita retirar todos los archivos innecesarios y unificar al máximo. Elim
 
 ### 2026-12-12 — Composició mòbil revisada després del comentari d’Ana
 Ana indica que no li agrada la versió mòbil. Es reconeix que les comprovacions anteriors de càrrega i geometria no havien validat bé la composició. Adaptació de portada, comparador i controls per a pantalles estretes: títol i figura apilats, subtítol llegible, crida «Descobreix el projecte», passos al capdamunt, comparació compacta, controls de 44 px, cartes en dues columnes, resultats desplaçables i vista horitzontal revisada. Es manté el disseny d’escriptori, la paleta i les mecàniques. Verificació amb emulació tàctil a 320/390/430 px i horitzontal de 844 px, flux complet, salt/pausa, bloqueig de comparació, captura dels estats i revisió d’escriptori. Actualitzats README i fitxes. Pendent valoració al telèfon d’Ana i dispositius físics.
+
+### 2026-12-12 — Nova proposta de prioritats 1–3, només local
+Ana estableix explícitament que els canvis no es publiquin. Implementats els 19 punts: geometria comuna, velocitats 250/125, salts 520/420, retard de 120 ms, pràctica plana de dos obstacles sense registre, barres de temps/intents, navegació de modes activa i Inici a index. Portada amb CTA, enllaç de figura accessible amb Tab, pausa, CSS consolidat, descripcions i favicon. Experiència amb cinc punts i noms coherents, etiquetes fora del traçat, contrast alt, text complet d’escales i navegació sense hashes. Porta amb progrés explícit, nota, resolució única, pas visible de figures i frase segons càrrega. Cartes amb marques numerades i crossa vinculada al llenç. Resum final generat amb les mans de la preparació, els segons, els intents de porta i les cartes.
+Proves: motor complet amb geometria idèntica, sense fallar, 25,37/50,72 s; pràctica sense temps ni guardat, resposta retardada; recorregut complet en escriptori i 375 px, càrrega bloquejada/resolta, marques i resum; focus amb Tab, moviment reduït i pausa. Comparació de mostra respecta els intents encara que Lesió en tingui menys. Pendent valoració d’Ana. Cap commit, push ni publicació.
+
+### 2026-12-12 — Retirada del CTA de portada, només local
+Ana demana eliminar «Comença l’experiència» tant en escriptori com en mòbil. Retirats l’enllaç i els estils associats. Es conserva l’accés a través de la figura amb ratolí i teclat, i el control de pausa. Sense commit ni push.
+
+### 2026-12-12 — Retrat sense aura ni botó de pausa, només local
+Ana demana retirar l’aura vermella del hover i «Atura l’animació». Eliminats el filtre, el botó, els estils i el controlador de pausa manual. Es manté el microzoom, el focus amb teclat i el respecte a la preferència de moviment reduït. Sense commit ni push.
+
+### 2026-12-12 — Salt immediat i ajustos visuals, només local
+Ana demana eliminar el retard del salt, el text de 120 ms i el nom «Joc normal». S’aplica l’impuls immediat en els dos modes i es permet iniciar/repetir/reprendre amb Espai. Es manté Lesió a 125 px/s i salt de 420 px/s; geometria comuna intacta. Navegació «Joc sense lesió». Peu de Preparar-me en plural, crossa lateral darrere del cos, números de graons sense requadre, marques de cartes més grans i de mida independent del canvas; recorregut dret 12 px més avall. Proves de física completes, tecla Espai i revisió visual en escriptori i 375 px superades. README i fitxes actualitzats. Sense commit ni push.
+
+### 2026-12-12 — Entrada del retrat des de la dreta, només local
+Ana demana que la figura s’incorpori lliscant des de la dreta, sense aparèixer de cop. Corregida la visibilitat del contenidor i activat el dibuix des de l’inici del desplaçament, en lloc d’esperar al final. L’enllaç es manté inert fins que acaba d’entrar i es respecta moviment reduït. Sense commit ni push.
+
+
+### 2026-12-12 · Marge del salt i ajustos de la comparació (local)
+
+Salt amb lesió immediat de 480 px/s: més marge davant els obstacles, amb velocitat de 125 px/s i menys alçada i abast que sense lesió. Geometria compartida conservada. Mans lliures i claus amb la mateixa disposició als tres primers punts. Eliminada la nota sota les cartes i ampliat el marge superior del comptador. Canvis pendents d’aprovació, sense publicar a GitHub.
+
+
+### 2026-12-12 · Navegació i alineació superior (local)
+El logotip d’Interacció i dels jocs torna a index.html sense fragment, per reiniciar el dominó. Eliminada la fletxa del menú Joc. Claus amb cercle de 30 px en escriptori i 24 px en mòbil. El separador del recorregut dret pren l’alçada real dels passos de l’esquerra, sense mínim afegit. Sense publicació.
+
+
+### 2026-12-12 · Claus i porta, textos locals
+Afegida la necessitat de treure les claus i obrir la porta amb una mà lliure a l’explicació del recorregut. La seqüència de la porta explicita les claus i el pany. Eliminada la nota sobre pràctica i intents de la comparació final. Sense commit ni push.
+
+
+### 2026-12-12 · Posició de les claus de l’esquerra (local)
+Pujades 12 px les claus al costat de la figura de Normalitat, conservant mida i posició horitzontal. Sense publicar.
+
+
+### 2026-12-12 · Text de les escales (local)
+Retirada la menció a treure les claus i obrir la porta del text de les escales. Aquesta explicació es conserva al pas de la porta. Sense publicar.
+
+
+### 2026-12-12 · Claus alineades (local)
+Aplicat el mateix desplaçament vertical de −12 px a les claus de les dues figures, prenent com a referència l’esquerra. Sense publicar.
+
+
+### 2026-12-12 · Botó de la porta sota el progrés (local)
+Mogut el bloc d’acció de la porta sota els dos requadres de progrés, mantenint també les alternatives d’ajuda en aquesta posició. Sense publicar.
+
+
+### 2026-12-12 · Apunts de les cartes (local)
+Les marques numerades del punt Canvis incorporen un apunt breu i es distribueixen en dues bandes de la figura. S’oculten al punt Empatitza, també a la descripció accessible. Sense publicar.
+
+
+### 2026-12-12 · Fons del requadre de Canvis (local)
+Aplicat al text explicatiu de les cartes el mateix fons grisós dels punts 1 i 2, conservant la franja vermella i la mida del bloc. Sense publicar.
+
+
+### 2026-12-12 · Publicació autoritzada de la versió revisada
+Ana autoritza pujar totes les modificacions locals a GitHub. Inclou física i pràctica dels jocs, comparació gràfica, recorregut de cinc punts, porta, cartes amb apunts, navegació al dominó inicial, disposició de les claus i ajustos visuals en mòbil i escriptori. Documentació vigent actualitzada; entrades anteriors de treball local conservades com a historial. Comprovacions: càrrega sense errors, recorreguts complets sense fallades en 25,37 s i 50,72 s, pràctica sense cronòmetre, salt immediat i inici amb espai, marques amb apunts al punt 4 i ocultes al punt 5 en 1388 i 375 px.
