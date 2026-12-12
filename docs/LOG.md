@@ -1006,3 +1006,7 @@ Aplicat al text explicatiu de les cartes el mateix fons grisós dels punts 1 i 2
 
 ### 2026-12-12 · Publicació autoritzada de la versió revisada
 Ana autoritza pujar totes les modificacions locals a GitHub. Inclou física i pràctica dels jocs, comparació gràfica, recorregut de cinc punts, porta, cartes amb apunts, navegació al dominó inicial, disposició de les claus i ajustos visuals en mòbil i escriptori. Documentació vigent actualitzada; entrades anteriors de treball local conservades com a historial. Comprovacions: càrrega sense errors, recorreguts complets sense fallades en 25,37 s i 50,72 s, pràctica sense cronòmetre, salt immediat i inici amb espai, marques amb apunts al punt 4 i ocultes al punt 5 en 1388 i 375 px.
+
+
+### 2026-12-12 · Nou cicle de joc després de comparar
+En veure la comparació es marca el cicle com a consultat. Si es torna a qualsevol joc, s’esborren els resultats dels dos modes i es torna a bloquejar la comparació. Recarregar la comparació conserva els resultats; passar del primer joc al segon abans de comparar també. Ajust autoritzat per publicar per Ana. Verificat en navegador: conserva els resultats abans de comparar i en recarregar la comparació; en tornar a jugar esborra els dos marcadors i bloqueja de nou la comparació.

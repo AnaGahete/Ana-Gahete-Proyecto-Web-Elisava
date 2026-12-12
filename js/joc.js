@@ -10,6 +10,9 @@
  let practicing=!injured,length=courseLength;
  let W=1200,state='ready',x=60,y=422,vy=0,grounded=true,coyote=.08,buffer=0,elapsed=0,attempts=1,checkpoint=0,stage=0,last=0,phase=0;
  let results={};try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');results=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};}catch{}
+ // Una nova partida després de veure la comparació comença un cicle nou.
+ if(results.comparisonSeen===true&&new URLSearchParams(location.search).get('view')!=='comparacio'){results={};try{localStorage.removeItem(storageKey);}catch{}}
+ function markComparisonSeen(){results.comparisonSeen=true;try{localStorage.setItem(storageKey,JSON.stringify(results));}catch{}}
  // h=v²/(2g), abast=(2v/g)·velocitat: Normalitat 90,13/173,33 px; Lesió 76,8/80 px.
  // Obstacles de fins a 26 px, esglaons de 24 px i buits de fins a 48 px.
  // Una sola geometria per als dos modes, també per a les col·lisions.
@@ -143,13 +146,13 @@
   ctx.save();ctx.translate(x,y);const spin=grounded?0:Math.min(.25,vy/1800);ctx.rotate(spin);ctx.scale(1+Math.sin(phase*8)*.025,1-Math.sin(phase*8)*.025);ctx.beginPath();ctx.moveTo(-17,5);ctx.bezierCurveTo(-31,-7,-13,-23,5,-21);ctx.bezierCurveTo(32,-24,30,4,13,9);ctx.bezierCurveTo(1,12,-2,25,-14,18);ctx.bezierCurveTo(-23,17,-23,10,-17,5);ctx.closePath();ctx.fillStyle=injured?colors.red:colors.yellow;ctx.fill();ctx.strokeStyle=colors.black;ctx.lineWidth=3;ctx.stroke();line(9,-13,9,-4,colors.black,3);line(16,-13,16,-4,colors.black,3);if(injured){line(-7,1,6,9,colors.cream,6);line(-4,3,-2,8,colors.black,1);}ctx.restore();ctx.restore();
  }
  function resize(){if(canvas.clientHeight<=0||canvas.clientWidth<=0)return;W=Math.max(500,Math.round(canvas.clientWidth/canvas.clientHeight*600));canvas.width=W;canvas.height=600;draw();}
- function activate(){if(state==='practice-finished'){practicing=false;buildCourse();reset();play();}else if(state==='ready'||state==='paused')play();else if(state==='dead')retry();else if(state==='finished'){if(!injured||!bothCompleted()){location.assign('joc.html?mode='+(injured?'normalitat':'lesio'));return;}document.body.classList.add('mostra-resultats');$('#resultats').hidden=false;$('#resultats-titol').tabIndex=-1;$('#resultats-titol').focus({preventScroll:true});}}
+ function activate(){if(state==='practice-finished'){practicing=false;buildCourse();reset();play();}else if(state==='ready'||state==='paused')play();else if(state==='dead')retry();else if(state==='finished'){if(!injured||!bothCompleted()){location.assign('joc.html?mode='+(injured?'normalitat':'lesio'));return;}markComparisonSeen();document.body.classList.add('mostra-resultats');$('#resultats').hidden=false;$('#resultats-titol').tabIndex=-1;$('#resultats-titol').focus({preventScroll:true});}}
  $('#accio').addEventListener('click',activate);
  $('#saltar').addEventListener('pointerdown',e=>{e.preventDefault();jump();});$('#saltar').addEventListener('click',e=>{if(e.detail===0)jump();});canvas.addEventListener('pointerdown',e=>{if(state==='playing'){e.preventDefault();jump();}});
  document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&['ready','paused','dead','practice-finished'].includes(state)&&!e.target.isContentEditable&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();activate();return;}if(e.key.toLowerCase()==='p'&&['playing','paused'].includes(state)){e.preventDefault();pause();return;}if(['Space','ArrowUp','KeyW'].includes(e.code)&&state==='playing'&&!e.repeat){if(e.target instanceof HTMLButtonElement&&e.target.id!=='saltar')return;e.preventDefault();jump();}});
  $('#pausa').addEventListener('click',pause);$('#reiniciar').addEventListener('click',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause();});window.addEventListener('blur',()=>{if(state==='playing')pause();});window.addEventListener('resize',resize);
  function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(state==='playing'){phase+=dt;let remaining=dt;while(remaining>0&&state==='playing'){const chunk=Math.min(remaining,1/120);update(chunk);remaining-=chunk;}hud();}draw();requestAnimationFrame(frame);}
  reset();resize();
- if(new URLSearchParams(location.search).get('view')==='comparacio'&&bothCompleted()){showResults();setState('finished');document.body.classList.add('mostra-resultats');$('#resultats').hidden=false;}
+ if(new URLSearchParams(location.search).get('view')==='comparacio'&&bothCompleted()){showResults();setState('finished');markComparisonSeen();document.body.classList.add('mostra-resultats');$('#resultats').hidden=false;}
  requestAnimationFrame(frame);
 })();
