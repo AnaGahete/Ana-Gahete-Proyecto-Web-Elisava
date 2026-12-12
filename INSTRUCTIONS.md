@@ -91,3 +91,6 @@ Viento adelantado a 600 ms, impacto a 1.050 ms y propagación de caída cada 45 
 
 ### 2026-12-12 — Sistema visual vigente
 La interfaz actual usa Anton para títulos y marca, y Jost para textos y controles; Jost 200 para el subtítulo de portada. Estas elecciones sustituyen los estilos tipográficos iniciales en las pantallas rediseñadas. Se conserva la paleta de cinco colores. Las páginas activas son index.html, experiencia.html y joc.html; en-proces.html mantiene compatibilidad mediante redirección. Ana autoriza publicar esta versión local en GitHub.
+
+### 2026-12-12 — Recursos activos tras la limpieza
+La página provisional en-proces.html se elimina al no tener enlaces internos activos. retrat.js contiene tanto el modelo como su dibujo y se comparte entre index.html y experiencia.html. Los únicos recursos de assets son Anton, Jost y sus licencias. Evitar volver a añadir archivos de versiones antiguas que no utilice la web actual.
