@@ -79,9 +79,15 @@ docs/                  SOUL, fitxes del loop i registre
 
 Els controladors de les tres pàgines es mantenen separats perquè cadascun gestiona interaccions diferents. La figura i el seu model estan unificats a `js/retrat.js`, compartit entre portada i experiència. No cal instal·lar paquets ni fer una compilació: el web és estàtic. Obrir `index.html` o servir la carpeta amb un servidor estàtic; publicar a GitHub Pages des de la carpeta arrel de main si aquesta és la configuració del repositori.
 
+## Adaptació mòbil
+
+La portada s’organitza verticalment en pantalles estretes, amb subtítol llegible, figura centrada i accés «Descobreix el projecte». A l’experiència, els cinc passos es mostren a dalt, la comparació es compacta i la zona d’interacció ocupa l’espai restant. El desplaçament del contingut no canvia de punt; es mantenen els botons i els desbloquejos. Les cartes es distribueixen en dues columnes i els controls principals tenen una alçada tàctil mínima de 44 px. La comparació de resultats pot desplaçar-se verticalment en mòbil per conservar la mida del text.
+
 ## Validació i següents passos
 
 El 12/12/2026 s’ha comprovat en navegador automatitzat la càrrega de portada, experiència, tots dos modes i comparació, les referències locals i el recorregut de cinc punts en finestres de referència de 1388 × 781 i 390 × 844. Les proves de comparació utilitzen dades de mostra separades de les partides reals. Les fitxes especifiquen què s’ha comprovat i què continua pendent.
+
+Després de la valoració negativa d’Ana sobre el mòbil, s’ha revisat la composició amb emulació tàctil i viewport real de 320 × 667, 390 × 844, 430 × 932 i 844 × 390. S’han comprovat amplades, flux complet, desbloqueig dels passos, botons, inici/salt/pausa del joc i comparació amb dades de mostra. Les comprovacions anteriors de càrrega no eren suficients per validar la qualitat visual mòbil.
 
 Pendents: proves amb participants, comprensió del missatge, dificultat i frustració dels jocs, revisió manual amb teclat i tecnologies d’assistència, dispositius físics i contrast dels lliurables amb la plantilla de classe si es facilita.
 

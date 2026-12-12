@@ -66,7 +66,7 @@
     const titleMeasure = document.createElement('canvas').getContext('2d');
     titleMeasure.font = `${headingStyle.fontWeight} 100px ${headingStyle.fontFamily}`;
     const widestWord = Math.max(...heading.textContent.split(' ').map(word => titleMeasure.measureText(word.toUpperCase()).width));
-    const titleSize = Math.min(title.clientWidth / widestWord * 98, height * .38);
+    const titleSize = Math.min(title.clientWidth / widestWord * 98, height * (matchMedia("(max-width: 650px)").matches ? .14 : .38));
     heading.style.fontSize = `${titleSize}px`;
     const headingWidth = heading.getBoundingClientRect().width;
     const measure = document.createElement('canvas').getContext('2d');

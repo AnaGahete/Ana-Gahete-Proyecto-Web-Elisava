@@ -22,7 +22,7 @@ document.querySelectorAll('#retrat-canvas, canvas[data-portrait]').forEach(canva
     canvas.addEventListener('pointermove', event => { pointerPosition = {x:event.clientX,y:event.clientY}; updateHover(); });
     canvas.addEventListener('pointerleave', () => { pointerPosition = null; updateHover(); });
     portraitLink.addEventListener('click', event => {
-      if (event.detail > 0 && !isBodyAt(event.clientX,event.clientY)) event.preventDefault();
+      if (event.detail > 0 && !event.target.closest('.retrat-crida') && !isBodyAt(event.clientX,event.clientY)) event.preventDefault();
     });
   }
   const fixedFront = canvas.dataset.view === 'front';

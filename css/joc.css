@@ -79,3 +79,39 @@ main{grid-template-rows:auto auto minmax(0,1fr) auto}
 #repetir:hover{background:var(--texto);color:var(--fondo)}
 @media(max-height:600px){.reflexio-final{margin:12px 0}.reflexio-final h3{font-size:21px;margin-bottom:6px}.reflexio-final p{font-size:14px;margin:5px 0}}
 @media(max-width:650px){.reflexio-final{margin:16px 0;padding-left:12px}.reflexio-final h3{font-size:22px}.reflexio-final p{font-size:15px}}
+
+/* Controls tàctils i jerarquia pròpia en pantalla estreta. */
+@media(max-width:650px){
+ body{height:100svh;height:100dvh;min-width:0}
+ .joc-cap{padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap}
+ .joc-marca{font-size:20px}
+ .joc-navegacio{display:flex;gap:6px;margin:0;width:100%;justify-content:space-between;flex-wrap:nowrap}
+ .joc-navegacio a{font-size:13px;padding:9px 10px;min-height:38px;flex:1;text-align:center}
+ main{min-width:0;padding:12px 16px max(12px,env(safe-area-inset-bottom));gap:10px;grid-template-rows:auto auto minmax(0,1fr) auto}
+ .joc-titols{min-width:0}.joc-titols h1{font-size:36px;line-height:1.05}.joc-frase{display:none}
+ .joc-titols .etiqueta{font-size:10px}
+ .hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;padding:0}
+ .hud small{font-size:9px;letter-spacing:0}.hud strong{font-size:15px}.hud button{padding:8px 10px;min-height:40px}
+ .joc-marc{min-width:0;--etapes-alcada:48px}
+ .joc-marc .joc-etapes{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .joc-marc .joc-etapes span{font-size:12px;line-height:1.2;padding:6px 4px;overflow-wrap:anywhere;min-width:0}
+ .joc-capa{padding:18px 14px}
+ .joc-capa h2{font-size:34px;line-height:1.1;margin-bottom:12px}
+ .joc-capa p:not(.etiqueta){font-size:15px;line-height:1.4;margin-bottom:12px}
+ .joc-capa .condicions{font-size:13px!important}
+ .joc-capa button{font-size:16px;padding:12px 20px;min-height:48px}
+ .joc-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .joc-controls p{display:none}
+ .joc-controls button{min-height:48px;font-size:16px;padding:10px}
+ body.mostra-resultats main{overflow-y:auto;overscroll-behavior:contain}
+ #resultats{height:auto;min-height:100%;padding:4px 0 12px}
+ #resultats h2{font-size:36px;line-height:1.1;margin-bottom:18px}
+ #resultats td,#resultats th{padding:10px 5px;font-size:13px;letter-spacing:0}
+ #resultats th{font-size:11px}.reflexio-final p{font-size:16px}
+ .altre-mode,#repetir{min-height:44px;padding:11px 16px;font-size:15px}
+}
+@media(max-width:650px) and (max-height:720px){
+ .joc-cap{padding-top:8px;padding-bottom:8px;gap:7px}
+ main{padding-top:8px;gap:8px}.joc-titols h1{font-size:30px}
+ .joc-capa .condicions{display:none}
+}

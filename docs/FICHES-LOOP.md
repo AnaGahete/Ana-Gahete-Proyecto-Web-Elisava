@@ -118,3 +118,12 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 4. Fer revisió manual d’accessibilitat, dispositius físics i llegibilitat abans de presentar el conjunt com a validat amb públic.
 
 El propòsit es recull a [SOUL](SOUL.md), l’estat vigent a [README](../README.md) i el registre de canvis a [LOG](LOG.md).
+
+## Nova volta del loop — Adaptació mòbil, 12/12/2026
+
+- **Observació d’Ana:** la versió mòbil no resulta satisfactòria, tot i les comprovacions prèvies de càrrega. La revisió mostra massa espai buit a la portada, subtítol diminut i un comparador que ocupa gairebé tota la pantalla abans dels controls.
+- **Proposta:** composició pròpia per a mòbil, conservant fonts, paleta, contingut i mecàniques.
+- **Ajustos:** portada vertical amb figura centrada i accés visible; passos al capdamunt; comparador compacte; zona d’accions amb desplaçament intern quan cal, sense saltar de punt; cartes en dues columnes; botons tàctils més còmodes i comparació final desplaçable. Les escales prioritzen botó, comptadors i graons en el mateix camp visual. També es revisa l’orientació horitzontal.
+- **Prova:** emulació tàctil amb viewport de 320 × 667, 390 × 844, 430 × 932 i 844 × 390. Cap desbordament horitzontal de pàgina en les pantalles provades. Flux complet a 390 px: seleccionar motxilla, esperar l’emplenament de les escales, obrir les portes en tres passos i girar les sis cartes; desbloqueig correcte. Joc: inici, salt, pausa i bloqueig de comparació fins a disposar dels dos resultats. Resultats de mostra només al perfil de prova. Revisió visual de portada, escales, portes, cartes, joc i comparació; revisió d’escriptori a 1388 × 781.
+- **Resultat:** contingut i controls llegibles en les composicions revisades; figures visibles també en horitzontal. Aquesta comprovació d’emulació no substitueix dispositius físics ni proves amb públic.
+- **Següent iteració:** valoració d’Ana des del seu telèfon i proves amb participants abans de considerar validada l’experiència mòbil.
