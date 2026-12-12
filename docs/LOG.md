@@ -1010,3 +1010,31 @@ Ana autoritza pujar totes les modificacions locals a GitHub. Inclou física i pr
 
 ### 2026-12-12 · Nou cicle de joc després de comparar
 En veure la comparació es marca el cicle com a consultat. Si es torna a qualsevol joc, s’esborren els resultats dels dos modes i es torna a bloquejar la comparació. Recarregar la comparació conserva els resultats; passar del primer joc al segon abans de comparar també. Ajust autoritzat per publicar per Ana. Verificat en navegador: conserva els resultats abans de comparar i en recarregar la comparació; en tornar a jugar esborra els dos marcadors i bloqueja de nou la comparació.
+
+
+### 2026-12-12 · Reorganització mòbil en revisió local
+Ana demana més llegibilitat, figures més grans i evitar scroll prescindint d’informació secundària. Figures ampliades i etiquetes separades en els punts 1–3. Ocultades explicacions repetides i compactats els controls sense reduir les zones tàctils. Al punt 4, sis cartes en una sola pantalla, amb explicació dinàmica; al 5, resum sense repetir el 3D. A la comparació del joc, gràfics en lloc de duplicar taula i gràfics; textos del marcador més grans. Cinc passos comprovats sense scroll a 375 × 667, 375 × 812 i 390 × 844. Canvis restringits a mòbil, pendents de valoració; sense commit ni publicació.
+
+
+### 2026-12-12 · Aire i explicació en mòbil
+Més marge vertical a la navegació dels cinc punts. Figures amb zona superior reservada per evitar solapes amb les mans lliures. Al punt de la porta, figura desplaçada a una zona pròpia i porta lateral més estreta, conservant una alçada coherent amb el cos. Explicació breu de suport, equilibri i passa al punt Escales. Ajustos només locals, sense publicar.
+
+
+### 2026-12-12 · Ritme de marges i navegació del joc
+Unificats els espais mòbils: marge lateral de 12 px, separació de blocs de 8 px i espai intern de 4 px, amb variant compacta per a pantalles baixes. Navegació superior del joc amb totes les opcions de 52 px d’alçada en mòbil i alineació compartida en escriptori. Verificats els cinc punts sense scroll als tres formats de referència i igualtat d’alçada dels quatre enllaços. Canvis locals, sense publicar.
+
+
+### 2026-12-12 · Espais heretats en mòbil
+Eliminat l’espaiador buit del punt Escales que quedava entre el títol i l’explicació per l’ordre flex. Separació de 8 px entre blocs. Eliminat el marge addicional del subtítol de Canvis. Marc i fulla de la porta amb traç d’1 px i pom més fi en mòbil. Ajust local.
+
+
+### 2026-12-12 · Retrat de portada més proper al text en mòbil
+Títol, subtítol i retrat disposats en una mateixa columna amb 8 px de separació, en lloc de fixar el retrat al peu de la pantalla. Mida de la figura i entrada horitzontal conservades. Canvi local.
+
+
+### 2026-12-12 · Textos dels objectes alineats
+Noms i informació secundària dels sis objectes alineats a l’esquerra, incloses les etiquetes de diverses línies. Ajust local.
+
+
+### 2026-12-12 · Publicació autoritzada dels ajustos mòbils
+Ana autoritza pujar tots els canvis mòbils: reorganització sense scroll, espais coherents, retrat de portada més proper al text, figures i porta separades, explicació breu de les escales, cartes i resum simplificats, navegació del joc amb alçades iguals i objectes alineats a l’esquerra. Es conserven les entrades locals anteriors com a historial.

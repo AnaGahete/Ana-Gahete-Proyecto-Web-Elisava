@@ -1,6 +1,6 @@
 # Efecte Dominó
 
-Projecte d’Ana Gahete Aguilar. **Versió revisada i autoritzada per publicar el 12 de desembre de 2026.**
+Projecte d’Ana Gahete Aguilar. **Versió mòbil revisada i autoritzada per publicar el 12 de desembre de 2026.**
 
 > El repte és el mateix. Les condicions, no.
 
@@ -112,3 +112,7 @@ Els resultats utilitzen `efecte-domino-joc-v3`: no es barregen amb partides de l
 
 ### Ajustos locals posteriors
 Ana demana mantenir el salt immediat també amb Lesió, sense alterar-ne la velocitat ni l’alçada. La navegació anomena el primer mode «Joc sense lesió». El peu de Preparar-me parla de triar diversos objectes. La crossa queda al lateral i dibuixada darrere del cos. Els números dels graons perden el requadre; les sis marques de les cartes passen a etiquetes de mida mínima llegible independent de l’escala del llenç. El recorregut dret es desplaça avall per evitar contacte amb la capçalera. Ajustos inclosos en la versió autoritzada per publicar el 12/12/2026.
+
+
+## Revisió mòbil posterior a la publicació
+Versió mòbil aprovada: passos 1–3 amb figures ampliades i controls essencials, sense explicacions duplicades; cartes del punt 4 i resum del 5 ocupen tota l’àrea de contingut sense repetir la figura. Cinc passos sense scroll en 375 × 667, 375 × 812 i 390 × 844. La comparació dels jocs prioritza els gràfics amb les mateixes dades i omet la taula duplicada en mòbil. Escriptori conservat. Ana autoritza publicar aquests ajustos mòbils el 12/12/2026.

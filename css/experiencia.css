@@ -1100,3 +1100,141 @@ body[data-step="3"] .canvis-figura{display:none}
 
 /* Mateix fons explicatiu als punts Preparar-me, Escales i Canvis. */
 .comparacio-directa #invisible #tema-text{background:color-mix(in srgb,var(--gris) 30%,var(--fondo));padding-left:12px;padding-right:12px}
+
+/* Mòbil: una tasca per pantalla, amb figures més presents i sense text duplicat. */
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{padding:0 12px;grid-template-rows:52px clamp(190px,29dvh,250px) minmax(0,1fr) 56px}
+ .comparacio-directa .passos-lectura{gap:4px;padding:2px 0}
+ .comparacio-directa .passos-lectura button{min-height:44px;font-size:12px;padding:2px 0}
+ .comparacio-directa .passos-lectura button>span{font-size:16px;margin-bottom:2px}
+ .comparacio-directa[data-step] .escena-relat{padding:6px 0}
+ .comparacio-directa[data-step] .condicio-escena:is(.normalitat,.lesio){padding:0 5px;grid-template-rows:25px minmax(0,1fr)}
+ .comparacio-directa .condicio-cap strong{font-size:18px}
+ .comparacio-directa .condicio-cap>span,.comparacio-directa .resultat-condicio{display:none!important}
+ .comparacio-directa .cos-comparat{overflow:hidden}
+ .comparacio-directa .cos-comparat .capa-figura{top:24px;bottom:0;transform:scale(1.22);transform-origin:50% 100%}
+ .comparacio-directa .condicio-escena.ha-travessat .capa-figura{transform:translateX(24%) scale(1.05)}
+ .comparacio-directa .mans-escena{font-size:12px;line-height:16px}
+ .comparacio-directa[data-step] .claus-cercle{top:33px;transform:none;width:22px;height:22px}
+ .comparacio-directa .claus-cercle svg{width:16px;height:16px}
+ .comparacio-directa .pas,.comparacio-directa #invisible{padding:10px 0 6px;gap:8px;overflow-y:auto;overscroll-behavior:contain}
+ .comparacio-directa .pas:is(#comencem,#recorregut,#canvi,#invisible,#empatitza) :is(h1,h2){font-size:28px;line-height:1.04;margin:0!important}
+ .comparacio-directa .pas :is(.entradeta,.instruccio-curta){font-size:15px!important;line-height:1.25;margin:0!important}
+ .comparacio-directa #comencem .instruccio-curta,.comparacio-directa #recorregut .instruccio-curta,.comparacio-directa #canvi .instruccio-curta{display:none}
+ .comparacio-directa #comencem .resposta-accio{display:none}
+ .comparacio-directa .objectes-tria{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0!important;flex-shrink:0}
+ .comparacio-directa .objectes-tria button:not([data-carry="claus"]){height:78px;min-height:78px;padding:7px;gap:2px;border-width:1px}
+ .comparacio-directa .objectes-tria button span{font-size:14px;line-height:1.12}
+ .comparacio-directa .objectes-tria button small{font-size:12px;line-height:1.1}
+ .comparacio-directa .objectes-tria button svg{width:19px;height:19px}
+ .comparacio-directa #comencem .crossa-fixa{font-size:14px!important;line-height:1.25;margin:0!important}
+ .comparacio-directa #recorregut #escales-resposta{padding:8px 10px;margin:0!important;font-size:14px!important;line-height:1.3}
+ .comparacio-directa #recorregut .temps-comparats{order:3;margin:0!important;padding:5px 0;gap:12px;flex-shrink:0}
+ .comparacio-directa #recorregut .temps-comparats strong{font-size:25px}
+ .comparacio-directa #recorregut .temps-comparats small{display:none}
+ .comparacio-directa #recorregut .graons-prova{order:4;height:54px;min-height:54px;margin:0!important}
+ .comparacio-directa #recorregut .accions-fila{order:5;margin:0!important}
+ .comparacio-directa .boto-accio,.comparacio-directa #recorregut #fer-pas{min-height:44px;padding:9px 13px;font-size:15px}
+ .comparacio-directa #canvi .avanc-portes{margin:0!important;gap:8px;flex-shrink:0}
+ .comparacio-directa #canvi .casella-porta{padding:8px;font-size:14px;min-height:112px}
+ .comparacio-directa #canvi .pas-porta-detall{font-size:14px!important;line-height:1.25;min-height:52px}
+ .comparacio-directa .porta-accions{min-height:44px;margin:0;flex-shrink:0}
+ .comparacio-directa .porta-accions .solucions-porta{display:flex;flex-direction:column;gap:6px;width:100%}
+ .comparacio-directa .porta-accions .solucions-porta[hidden]{display:none}
+ .comparacio-directa .porta-accions .solucions-porta button{text-align:left;font-size:14px;min-height:44px}
+ .comparacio-directa .fletxes-passos{padding:6px 0;align-items:center}
+ .comparacio-directa .fletxes-passos .ajuda-navegacio{display:none!important}
+ .comparacio-directa[data-step="3"] .historia,.comparacio-directa[data-step="4"] .historia{grid-template-rows:52px 0 minmax(0,1fr) 56px}
+ .comparacio-directa[data-step="3"] .escena-relat,.comparacio-directa[data-step="4"] .escena-relat{display:none!important}
+ .comparacio-directa #invisible{display:flex;gap:10px}
+ .comparacio-directa #invisible>.instruccio-curta{font-size:15px!important}
+ .comparacio-directa #invisible #tema-text{height:96px;min-height:96px;max-height:96px;overflow-y:auto;margin:0!important;padding:10px 12px;font-size:15px!important;line-height:1.3;flex-shrink:0}
+ .comparacio-directa #invisible .cartes-canvis{flex:1;min-height:220px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:8px;margin:0!important}
+ .comparacio-directa #invisible .carta-canvi{height:100%;min-height:0}
+ .comparacio-directa #invisible .carta-cara{padding:9px}
+ .comparacio-directa #invisible .carta-titol{font-size:19px;line-height:1.1}
+ .comparacio-directa #invisible .carta-categoria{font-size:11px}
+ .comparacio-directa #invisible .carta-pista{font-size:12px}
+ .comparacio-directa #invisible #canvis-comptador{margin:0!important;line-height:20px;font-size:14px!important}
+ .comparacio-directa #empatitza .resum-recorregut{margin:16px 0 0}
+ .comparacio-directa #empatitza .resum-recorregut caption{font-size:16px;text-align:left;margin-bottom:14px}
+ .comparacio-directa #empatitza .resum-recorregut table{font-size:16px}
+ .comparacio-directa #empatitza .resum-recorregut th,.comparacio-directa #empatitza .resum-recorregut td{padding:13px 5px;font-size:15px}
+ .comparacio-directa #empatitza .jocs-finals>p{font-size:17px;margin:12px 0}
+}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{grid-template-rows:52px clamp(210px,32dvh,270px) minmax(0,1fr) 56px}
+ .comparacio-directa[data-step="3"] .historia,.comparacio-directa[data-step="4"] .historia{grid-template-rows:52px 0 minmax(0,1fr) 56px}
+ .comparacio-directa #comencem #inventari-resposta,.comparacio-directa #comencem>.entradeta,.comparacio-directa #recorregut #escales-resposta{display:none!important}
+ .comparacio-directa #recorregut h2 br{display:none}
+ .comparacio-directa #recorregut #titol-primer{font-size:26px}
+ .comparacio-directa .cos-comparat .capa-figura{top:32px;transform:scale(1.12)}
+ .comparacio-directa[data-step="2"] .condicio-escena.ha-travessat .capa-figura{transform:translateX(24%) scale(.98)}
+ .comparacio-directa #recorregut .temps-comparats{padding:3px 0}
+ .comparacio-directa .pas .inventari-impacte{display:none!important}
+}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{grid-template-rows:52px clamp(220px,34dvh,280px) minmax(0,1fr) 56px}
+ .comparacio-directa[data-step="3"] .historia,.comparacio-directa[data-step="4"] .historia{grid-template-rows:52px 0 minmax(0,1fr) 56px}
+ .comparacio-directa .cos-comparat .capa-figura{top:36px;transform:scale(1.25)}
+ .comparacio-directa .porta-accions .solucions-porta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .comparacio-directa .porta-accions .solucions-porta button{padding:7px;line-height:1.2}
+}
+
+/* Ajustos mòbils: aire a la navegació i espai propi per a figura i porta. */
+.escales-explicacio-mobil{display:none}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{grid-template-rows:64px clamp(220px,34dvh,280px) minmax(0,1fr) 56px}
+ .comparacio-directa[data-step="3"] .historia,.comparacio-directa[data-step="4"] .historia{grid-template-rows:64px 0 minmax(0,1fr) 56px}
+ .comparacio-directa .passos-lectura{padding:8px 0;align-items:center}
+ .comparacio-directa .passos-lectura button{padding:3px 0;min-height:44px}
+ .comparacio-directa .cos-comparat .capa-figura{top:48px;transform:scale(1.12)}
+ .comparacio-directa[data-step="2"] .cos-comparat .capa-figura{left:0;right:18%;top:44px;transform:scale(1.12)}
+ .comparacio-directa[data-step="2"] .condicio-escena.ha-travessat .capa-figura{transform:translateX(33%) scale(.96)}
+ .comparacio-directa[data-step="2"] .figura-escena .porta-escena{width:23%;right:0;top:26px;bottom:5%}
+ .comparacio-directa #recorregut{gap:6px}
+ .comparacio-directa #recorregut .escales-explicacio-mobil{display:block;order:2;flex-shrink:0;margin:0!important;padding:6px 9px;border-left:2px solid var(--acento);background:color-mix(in srgb,var(--gris) 30%,var(--fondo));font-size:14px!important;line-height:1.25}
+ .comparacio-directa #recorregut .temps-comparats{padding:0}
+ .comparacio-directa #recorregut .temps-comparats strong{font-size:24px}
+ .comparacio-directa #recorregut .graons-prova{height:48px;min-height:48px}
+}
+@media(max-width:650px){
+ .comparacio-directa #recorregut{padding:8px 0 4px!important;gap:4px}
+ .comparacio-directa #comencem{gap:6px;padding-bottom:4px}
+ .comparacio-directa #recorregut .escales-explicacio-mobil{padding:5px 9px}
+ .comparacio-directa #recorregut .graons-prova{height:44px;min-height:44px}
+}
+
+/* Ritme mòbil: 12 px als marges, 8 px entre blocs i 4 px dins dels grups. */
+@media(max-width:650px){
+ .comparacio-directa{--marge-mobil:12px;--espai-bloc:8px;--espai-intern:4px}
+ .comparacio-directa[data-step] .historia{padding-inline:var(--marge-mobil)}
+ .comparacio-directa .passos-lectura{padding-block:8px;gap:4px}
+ .comparacio-directa[data-step] .escena-relat{padding-block:8px}
+ .comparacio-directa .pas,.comparacio-directa #invisible,.comparacio-directa #comencem{padding:8px 0!important;gap:var(--espai-bloc)}
+ .comparacio-directa #recorregut{padding:8px 0!important;gap:var(--espai-intern)}
+ .comparacio-directa .fletxes-passos{padding-block:6px}
+ .comparacio-directa .objectes-tria{gap:8px}
+ .comparacio-directa #canvi .avanc-portes{gap:8px}
+ .comparacio-directa #invisible .cartes-canvis{gap:8px}
+ .comparacio-directa #invisible #tema-text{padding:8px 12px}
+}
+@media(max-width:650px) and (max-height:720px){
+ .comparacio-directa #comencem{gap:4px;padding-block:6px!important}
+ .comparacio-directa .objectes-tria{gap:6px}
+ .comparacio-directa #recorregut{padding-block:6px!important}
+}
+
+/* Sense espaiadors heretats entre el títol, l’explicació i la interacció. */
+@media(max-width:650px){
+ .comparacio-directa #recorregut::after{content:none;display:none}
+ .comparacio-directa #recorregut{gap:8px}
+ .comparacio-directa #invisible>.instruccio-curta{margin:0!important}
+ .comparacio-directa[data-step="2"] .figura-escena .porta-marc{border-width:1px}
+ .comparacio-directa[data-step="2"] .figura-escena .porta-fulla{border-width:1px}
+ .comparacio-directa[data-step="2"] .figura-escena .porta-pom{height:2px}
+}
+
+/* Tots els objectes comparteixen alineació de text a l’esquerra. */
+.comparacio-directa #comencem .objectes-tria button{text-align:left;align-items:flex-start}
+.comparacio-directa #comencem .objectes-tria button>span:not(.tria-marca),.comparacio-directa #comencem .objectes-tria button>small{width:100%;text-align:left}

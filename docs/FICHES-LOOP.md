@@ -155,3 +155,19 @@ El logotip d’Interacció i dels jocs torna a index.html sense fragment, per re
 
 ### 2026-12-12 · Publicació autoritzada de la versió revisada
 Ana autoritza pujar totes les modificacions locals a GitHub. Inclou física i pràctica dels jocs, comparació gràfica, recorregut de cinc punts, porta, cartes amb apunts, navegació al dominó inicial, disposició de les claus i ajustos visuals en mòbil i escriptori. Documentació vigent actualitzada; entrades anteriors de treball local conservades com a historial. Comprovacions: càrrega sense errors, recorreguts complets sense fallades en 25,37 s i 50,72 s, pràctica sense cronòmetre, salt immediat i inici amb espai, marques amb apunts al punt 4 i ocultes al punt 5 en 1388 i 375 px.
+
+
+### 2026-12-12 · Reorganització mòbil en revisió local
+Ana demana més llegibilitat, figures més grans i evitar scroll prescindint d’informació secundària. Figures ampliades i etiquetes separades en els punts 1–3. Ocultades explicacions repetides i compactats els controls sense reduir les zones tàctils. Al punt 4, sis cartes en una sola pantalla, amb explicació dinàmica; al 5, resum sense repetir el 3D. A la comparació del joc, gràfics en lloc de duplicar taula i gràfics; textos del marcador més grans. Cinc passos comprovats sense scroll a 375 × 667, 375 × 812 i 390 × 844. Canvis restringits a mòbil, pendents de valoració; sense commit ni publicació.
+
+
+### 2026-12-12 · Aire i explicació en mòbil
+Més marge vertical a la navegació dels cinc punts. Figures amb zona superior reservada per evitar solapes amb les mans lliures. Al punt de la porta, figura desplaçada a una zona pròpia i porta lateral més estreta, conservant una alçada coherent amb el cos. Explicació breu de suport, equilibri i passa al punt Escales. Ajustos només locals, sense publicar.
+
+
+### 2026-12-12 · Ritme de marges i navegació del joc
+Unificats els espais mòbils: marge lateral de 12 px, separació de blocs de 8 px i espai intern de 4 px, amb variant compacta per a pantalles baixes. Navegació superior del joc amb totes les opcions de 52 px d’alçada en mòbil i alineació compartida en escriptori. Verificats els cinc punts sense scroll als tres formats de referència i igualtat d’alçada dels quatre enllaços. Canvis locals, sense publicar.
+
+
+### 2026-12-12 · Publicació autoritzada dels ajustos mòbils
+Ana autoritza pujar tots els canvis mòbils: reorganització sense scroll, espais coherents, retrat de portada més proper al text, figures i porta separades, explicació breu de les escales, cartes i resum simplificats, navegació del joc amb alçades iguals i objectes alineats a l’esquerra. Es conserven les entrades locals anteriors com a historial.
