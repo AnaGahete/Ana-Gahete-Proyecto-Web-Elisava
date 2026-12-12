@@ -1,336 +1,129 @@
-html {
-  scroll-behavior: smooth;
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; background: var(--fondo); }
+body { overflow-x: hidden; }
+.escena { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: var(--fondo); }
+#vent { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fila { position: absolute; left: 0; width: 100%; top: 58%; height: clamp(72px, 12vw, 138px); transform: translateY(-100%); }
+.entrada-peces { position: relative; width: 100%; height: 100%; animation: entrar-des-de-la-dreta 2.4s cubic-bezier(.22,.65,.25,1) .15s both; }
+.peça { position: absolute; bottom: 0; display: block; width: var(--amplada); height: 100%; background: #000; transform-origin: bottom right; will-change: transform; }
+@keyframes entrar-des-de-la-dreta { from { transform: translateX(110vw); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .entrada-peces { animation: none; } }
+
+.titol-final { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1100px, calc(100% - 48px)); text-align: center; opacity: 0; pointer-events: none; }
+.titol-final h1 { margin: 0 0 28px; font-family: "Arial Black", "Arial", sans-serif; font-size: clamp(30px, 5.6vw, 72px); font-weight: 900; line-height: 1.2; }
+.titol-final p { margin: 0 auto; max-width: 820px; font-family: "Arial Black", "Arial", sans-serif; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.4; font-weight: 900; }
+
+.retrat-seccio { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 64px 24px 24px; background: var(--fondo); }
+#retrat-canvas { display: block; width: min(54svh, 76vw, 480px); height: auto; aspect-ratio: 3 / 4; image-rendering: pixelated; }
+#aturar-retrat { position: absolute; top: 24px; right: 24px; font-family: "Arial Black", "Arial", sans-serif; font-size: 16px; padding: 8px 14px; border: 1px solid #111; color: #111; background: var(--fondo); cursor: pointer; }
+#aturar-retrat:focus-visible { outline: 3px solid #D51E29; outline-offset: 4px; }
+
+.retrat-seccio { height: 100svh; overflow: hidden; }
+#transformacio { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#retrat-canvas, #aturar-retrat { opacity: 0; }
+.retrat-seccio.retrat-preparat #retrat-canvas, .retrat-seccio.retrat-preparat #aturar-retrat { opacity: 1; }
+.retrat-seccio:not(.retrat-preparat) #aturar-retrat { visibility: hidden; }
+
+/* Les peces ja són presents en recarregar i viatgen amb el desplaçament. */
+.entrada-peces { animation: none; }
+#transformacio { position: fixed; z-index: 4; width: 100vw; height: 100svh; }
+.titol-final { left: clamp(24px, 5vw, 72px); top: clamp(32px, 7vh, 80px); transform: none; width: min(62%, 800px); text-align: left; }
+.titol-final h1 { font-size: clamp(30px, 4.5vw, 60px); margin-bottom: 20px; }
+.titol-final p { margin: 0; max-width: 530px; font-size: clamp(20px, 2.2vw, 28px); }
+#retrat-canvas { position: absolute; right: 7%; bottom: 5%; width: min(49svh, 42vw, 460px); }
+#aturar-retrat { z-index: 5; }
+@media (max-width: 650px) {
+ .titol-final { width: calc(100% - 48px); top: 28px; left: 24px; }
+ .titol-final h1 { font-size: 30px; margin-bottom: 14px; }
+ .titol-final p { max-width: 100%; font-size: 20px; }
+ #retrat-canvas { right: 50%; margin-right: calc(min(36svh, 66vw) / -2); bottom: 2%; width: min(36svh, 66vw); }
+ #aturar-retrat { top: auto; bottom: 14px; right: 14px; }
 }
 
-body {
-  margin: 0;
+body, button { font-family: "Arial Black", "Arial", sans-serif; font-weight: 900; }
+.titol-final h1 { letter-spacing: -0.035em; }
+#aturar-retrat { font-weight: 900; }
+
+/* Un cop arriba la segona pantalla, la introducció queda fora del recorregut. */
+body.segona-pantalla .escena { position: absolute; top: -100svh; left: 0; visibility: hidden; pointer-events: none; }
+body.segona-pantalla { overscroll-behavior-y: none; }
+.titol-final h1 { font-family: "Anton", "Impact", "Arial Narrow", sans-serif; font-weight: 400; font-size: clamp(52px, 7.5vw, 112px); text-transform: uppercase; letter-spacing: -0.015em; line-height: 1.03; }
+#retrat-canvas { left: 6%; right: auto; margin-right: 0; }
+@media (max-width: 650px) {
+ .titol-final h1 { font-size: clamp(42px, 11vw, 64px); }
+ #retrat-canvas { left: 6%; right: auto; margin-right: 0; }
 }
 
-.portada {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(40px, 8vh, 80px);
-  padding: clamp(24px, 6vw, 80px);
-  padding-bottom: 88px;
-  background-color: var(--fondo);
-  background-image: url("assets/fondo-rehabilitacio-coleta-pixel.png");
-  background-size: cover;
-  background-position: center;
-  color: var(--texto);
-  text-align: center;
+.titol-final { width: max-content; max-width: calc(100% - 48px); }
+.titol-final h1 { width: max-content; max-width: 100%; }
+.titol-final p { max-width: none; width: var(--amplada-titol, 100%); white-space: nowrap; font-size: var(--mida-subtitol, 12px); line-height: 1.4; }
+
+.titol-final h1 { margin-bottom: 4px; }
+.titol-final p { font-family: "Jost", "Futura", "Avenir Next", sans-serif; font-weight: 200; line-height: 1.15; }
+
+#retrat-canvas { left: auto; right: 7%; bottom: 14%; margin-right: 0; }
+.escena { cursor: pointer; }
+.escena:focus-visible { outline: 3px solid var(--acento); outline-offset: -6px; }
+@media (max-width: 650px) {
+ #retrat-canvas { left: auto; right: 5%; bottom: 10%; margin-right: 0; }
 }
 
-.pixels-fons {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
+#retrat-canvas { left: 7%; right: auto; }
+@media (max-width: 650px) { #retrat-canvas { left: 5%; right: auto; } }
+
+/* El borde del brazo, dentro del lienzo, coincide con el inicio del texto. */
+#retrat-canvas { left: calc(clamp(24px, 5vw, 72px) - min(49svh, 42vw, 460px) * 0.26); }
+@media (max-width: 650px) { #retrat-canvas { left: calc(24px - min(36svh, 66vw) * 0.26); } }
+
+/* Composició en dues meitats: text a l’esquerra i figura a la dreta. */
+.titol-final { left: 5vw; top: clamp(32px, 7vh, 80px); width: 40vw; max-width: 40vw; }
+.titol-final h1 { width: 100%; max-width: 100%; font-size: clamp(34px, 6.7vw, 100px); white-space: nowrap; }
+#retrat-canvas { left: calc(75% - min(49svh, 42vw, 460px) / 2); right: auto; bottom: 14%; margin-right: 0; }
+@media (max-width: 650px) {
+ .titol-final { left: 4vw; top: 36px; width: 42vw; max-width: 42vw; }
+ .titol-final h1 { font-size: 6.7vw; }
+ #retrat-canvas { left: calc(75% - min(36svh, 46vw) / 2); right: auto; width: min(36svh, 46vw); bottom: 14%; }
 }
 
-.portada::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--texto);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 240ms ease;
-  z-index: 0;
+/* Escala de portada: cada mitad aprovecha el alto y el ancho disponibles. */
+.titol-final { left: 2vw; top: 50%; transform: translateY(-50%); width: 46vw; max-width: 46vw; }
+.titol-final h1 { width: 100%; white-space: normal; font-size: 19vw; line-height: .96; margin-bottom: 12px; letter-spacing: -.015em; }
+#retrat-canvas { width: min(86svh, 94vw); left: calc(75% - min(86svh, 94vw) / 2); bottom: -7svh; right: auto; }
+@media (max-width: 650px) {
+ .titol-final { left: 2vw; top: 50%; width: 46vw; max-width: 46vw; }
+ .titol-final h1 { font-size: 19vw; }
+ #retrat-canvas { width: min(86svh, 94vw); left: calc(75% - min(86svh, 94vw) / 2); bottom: -4svh; }
 }
 
-.portada.opcions-obertes::after {
-  opacity: 0.65;
+.titol-final { left: 2vw; width: 52vw; max-width: 52vw; }
+#retrat-canvas { width: min(64svh, 76vw); left: calc(77% - min(64svh, 76vw) / 2); bottom: 6svh; }
+@media (max-width: 650px) {
+ .titol-final { left: 2vw; width: 52vw; max-width: 52vw; }
+ #retrat-canvas { width: min(64svh, 76vw); left: calc(77% - min(64svh, 76vw) / 2); bottom: 8svh; }
 }
 
-.portada h1,
-.menu-joc {
-  position: relative;
-  z-index: 1;
-}
+.titol-final h1, .titol-final p { margin-left: 0; padding-left: 0; text-align: left; text-indent: 0; }
+.titol-final p { display: block; position: relative; left: 0; }
 
-.portada h1 {
-  margin: 0;
-  box-sizing: border-box;
-  max-width: 100%;
-  padding: clamp(18px, 3vw, 40px);
-  background: var(--fondo);
-  border: 3px solid var(--texto);
-  border-radius: 8px;
-  box-shadow: 6px 6px 0 var(--texto);
-  font-family: "Krona One", sans-serif;
-  font-size: clamp(1.75rem, 5vw, 4.5rem);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: normal;
-  color: var(--acento);
-  -webkit-text-stroke: 0;
-  paint-order: stroke fill;
-  text-shadow: 2px 3px 0 var(--texto);
-}
+#retrat-enllac { display: contents; }
+#retrat-canvas { pointer-events: none; transform-origin: 50% 70%; scale: 1; transition: scale 200ms ease; }
+.retrat-preparat #retrat-canvas { pointer-events: auto; cursor: pointer; }
+.retrat-preparat #retrat-canvas.sobre-figura, #retrat-enllac:focus-visible #retrat-canvas { scale: 1.045; }
+#retrat-enllac:focus-visible #retrat-canvas { outline: 2px solid var(--acento); outline-offset: -10px; }
+@media (prefers-reduced-motion: reduce) { #retrat-canvas { transition: none; } }
 
-@media (max-width: 600px) {
-  .portada {
-    background-position: 78% center;
-  }
-}
+/* El recorregut segueix el sentit horitzontal de la caiguda. */
+html, body { height: 100%; overflow: hidden; }
+body > main { position: relative; display: flex; width: 200vw; height: 100svh; will-change: transform; }
+.escena, .retrat-seccio { flex: 0 0 100vw; width: 100vw; min-width: 100vw; height: 100svh; }
+body.segona-pantalla > main { width: 100vw; }
+body.segona-pantalla .escena { position: absolute; top: 0; left: -100vw; }
 
-.portada h1 span {
-  display: block;
-  margin-top: 16px;
-  font-family: "Inria Sans", sans-serif;
-  font-weight: 700;
-  font-style: italic;
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  letter-spacing: 0;
-  -webkit-text-stroke: 0;
-  text-shadow: 2px 3px 0 var(--texto);
-}
+/* La ràfega travessa els dos panells i empeny visualment la transició. */
+#vent { position: fixed; inset: 0; width: 100vw; height: 100svh; z-index: 3; pointer-events: none; }
 
-.menu-joc {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
+/* El vent es mou i queda retallat dins del primer panell. */
+.escena #vent { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
-.menu-joc button {
-  font-family: "Inria Sans", sans-serif;
-  min-width: 160px;
-  min-height: 56px;
-  padding: 16px 28px;
-  border: 2px solid var(--texto);
-  box-shadow: 5px 5px 0 var(--texto);
-  border-radius: 999px;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-shadow: none;
-  background: var(--color-boto);
-}
-
-#play {
-  --color-boto: var(--secundario);
-}
-
-
-.menu-joc .jugar {
-  --color-boto: var(--fondo);
-}
-
-.menu-joc .jugar-lesionat {
-  color: var(--fondo);
-  --color-boto: var(--acento);
-}
-
-.menu-joc button:hover {
-  background: var(--color-boto);
-  outline: 2px solid var(--texto);
-  outline-offset: 3px;
-}
-
-.menu-joc button:active {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--texto);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portada::after {
-    transition: none;
-  }
-}
-
-.opcions-joc {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-}
-
-
-[hidden] {
-  display: none !important;
-}
-
-button:hover {
-  background: var(--gris);
-}
-
-button:focus-visible {
-  outline: 3px solid var(--acento);
-  outline-offset: 5px;
-}
-
-.introduccio {
-  position: relative;
-  box-sizing: border-box;
-  min-height: 100svh;
-  padding: clamp(40px, 7vw, 100px) clamp(24px, 6vw, 80px);
-  background-color: var(--fondo);
-}
-
-.explicacio-cap,
-.explicacio-grid,
-.autora {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.etiqueta-projecte {
-  margin: 0 0 16px;
-  font-size: 16px;
-  font-weight: 300;
-}
-
-.introduccio h2 {
-  max-width: 760px;
-  margin: 0 0 40px;
-  color: var(--acento);
-}
-
-.explicacio-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-
-.explicacio-text > p {
-  margin: 0 0 24px;
-}
-
-.explicacio-resum {
-  padding: clamp(24px, 3vw, 40px);
-  border: 2px solid var(--texto);
-  border-radius: 24px;
-  background: var(--secundario);
-  box-shadow: 6px 6px 0 var(--texto);
-}
-
-.explicacio-resum blockquote {
-  margin: 0 0 28px;
-  font-family: "Inria Sans", sans-serif;
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 700;
-  font-style: italic;
-  line-height: normal;
-}
-
-.etapa-projecte {
-  padding: 20px 0;
-  border-top: 1px solid var(--texto);
-}
-
-.etapa-projecte h3 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.etapa-projecte p {
-  margin: 0;
-}
-
-.nota-projecte {
-  margin: 12px 0 0;
-  font-size: 16px;
-  font-weight: 300;
-}
-
-.pregunta-boto {
-  border: 2px solid var(--texto);
-  border-radius: 999px;
-  box-shadow: 4px 4px 0 var(--texto);
-  text-align: left;
-}
-
-.explicacio-text .pregunta {
-  margin: 24px 0 0;
-  padding: 20px;
-  border-left: 4px solid var(--acento);
-  background: var(--gris);
-}
-
-.autora {
-  margin-top: 48px;
-  margin-bottom: 0;
-  font-family: "Lexend Zetta", sans-serif;
-  font-size: 20px;
-  font-weight: 900;
-  line-height: normal;
-}
-
-@media (max-width: 760px) {
-  .explicacio-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .autora {
-    font-size: 16px;
-  }
-}
-
-button {
-  color: var(--texto);
-  background-color: var(--secundario);
-  padding: 8px 16px;
-  cursor: pointer;
-}
-
-
-.scroll-seguent {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 3px solid var(--texto);
-  border-radius: 50%;
-  background: var(--fondo);
-  color: var(--texto);
-  font-size: 24px;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.scroll-seguent:hover {
-  background: var(--secundario);
-}
-
-.scroll-seguent:focus-visible {
-  outline: 3px solid var(--acento);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-.scroll-inici {
-  position: sticky;
-  top: 24px;
-  bottom: auto;
-  left: auto;
-  transform: none;
-  margin: 0 auto 28px;
-}
-
-.introduccio {
-  padding-top: 24px;
-}
+.retrat-preparat #retrat-canvas { cursor: default; }
+.retrat-preparat #retrat-canvas.sobre-figura { cursor: pointer; }

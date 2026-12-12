@@ -76,3 +76,7 @@ button {
   line-height: 1.5;
   letter-spacing: 0;
 }
+
+@font-face { font-family: "Anton"; src: url("assets/anton-regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+@font-face { font-family: "Jost"; src: url("assets/jost-variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }

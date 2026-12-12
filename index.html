@@ -3,66 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EFECTE DOMINÓ,
-     Els Canvis Invisibles.</title>
-  <!-- El nombre tiene que coincidir con el del archivo: style.css -->
+  <meta name="theme-color" content="#F3F0EA">
+  <title>Efecte Dominó</title>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main>
+  <section class="escena" role="button" tabindex="0" aria-label="Prem per anar directament a la segona pantalla. Una fila de peces negres ocupa tot l’ample de la pantalla. Una ràfega de vent les fa caure en cadena i les peces es recol·loquen per formar el títol del projecte.">
 
-<main>
-  <section class="portada" id="efecte-domino" aria-labelledby="titol-projecte">
-    <h1 id="titol-projecte">EFECTE DOMINÓ,<span>Els Canvis Invisibles.</span></h1>
-    <div class="menu-joc">
-      <button id="play" type="button" aria-expanded="false" aria-controls="opcions-joc">Play</button>
-      <div id="opcions-joc" class="opcions-joc" hidden>
-        <button class="jugar" type="button">Jugar</button>
-        <button class="jugar-lesionat" type="button">Jugar Lesionat/da</button>
-      </div>
-    </div>
-    <a class="scroll-seguent" href="#sobre-el-projecte" aria-label="Ves al segon apartat">
-      <span aria-hidden="true">↓</span>
+    <canvas id="vent" aria-hidden="true"></canvas>
+    <div class="fila" aria-hidden="true"><div class="entrada-peces" id="peces"></div></div>
+  </section>
+  <section class="retrat-seccio" id="el-meu-proces" tabindex="-1" aria-label="El meu procés">
+    <header class="titol-final" id="titol-final">
+      <h1>Efecte Dominó</h1>
+      <p>Una operació pot ser la primera peça d’una cadena de canvis.</p>
+    </header>
+    <canvas id="transformacio" aria-hidden="true"></canvas>
+    <a id="retrat-enllac" href="experiencia.html" tabindex="-1" aria-label="Obre la pàgina de la meva experiència">
+    <canvas id="retrat-canvas" width="600" height="800" role="img" aria-label="Figura d’Ana amb la cama dreta amb fèrula destacada en vermell, amb el rostre simplificat i girant en tres dimensions."></canvas>
     </a>
   </section>
-
-  <section class="introduccio" id="sobre-el-projecte" aria-labelledby="sobre-titol">
-    <a class="scroll-seguent scroll-inici" href="#efecte-domino" aria-label="Torna a la pantalla inicial">
-      <span aria-hidden="true">↑</span>
-    </a>
-    <div class="explicacio-cap">
-      <p class="etiqueta-projecte">Sobre el projecte</p>
-      <h2 id="sobre-titol">Una lesió pot canviar molt més que el moviment.</h2>
-    </div>
-
-    <div class="explicacio-grid">
-      <div class="explicacio-text">
-        <p>Efecte Dominó neix de la meva experiència després d’una operació de genoll. Durant la recuperació, vaig començar a observar canvis en la meva mobilitat, les rutines, el descans i l’autonomia.</p>
-        <p>Aquest projecte convida a explorar aquestes dificultats a través d’un minijoc de plataformes. Amb un personatge i un control senzill, viuràs dos recorreguts equivalents amb condicions diferents.</p>
-        <p>Cada salt és una metàfora de l’esforç que poden requerir les accions quotidianes. Una invitació a comprendre les dificultats que sovint passen desapercebudes durant una recuperació.</p>
-
-        <button id="boton" class="pregunta-boto" type="button" aria-expanded="false" aria-controls="texto">La pregunta que ho va iniciar</button>
-        <p id="texto" class="pregunta" hidden>Com es relacionen els canvis en la meva mobilitat amb els meus hàbits quotidians i digitals després d’una operació de genoll?</p>
-      </div>
-
-      <aside class="explicacio-resum" aria-label="La proposta del joc">
-        <blockquote>El repte és el mateix.<br>Les condicions, no.</blockquote>
-        <div class="etapa-projecte">
-          <h3>Abans de la lesió</h3>
-          <p>Més velocitat i capacitat de salt. El carrer, el parc, l’esport i una vida activa.</p>
-        </div>
-        <div class="etapa-projecte">
-          <h3>Durant la recuperació</h3>
-          <p>Un ritme més lent i un salt més limitat. L’hospital, casa, la rehabilitació i el gimnàs adaptat.</p>
-        </div>
-        <p class="nota-projecte">Una experiència simbòlica per generar empatia. Els resultats del joc són part del relat.</p>
-      </aside>
-    </div>
-    <p class="autora">Ana Gahete / Web</p>
-  </section>
-</main>
-
-  <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js"></script>
+  </main>
+  <script src="assets/ana-body-model.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="retrat.js" defer></script>
 </body>
 </html>

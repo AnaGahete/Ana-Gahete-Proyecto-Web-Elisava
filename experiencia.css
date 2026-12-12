@@ -1,0 +1,889 @@
+*{box-sizing:border-box}
+:root{--ratlla:rgba(17,17,17,.19)}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Jost",sans-serif;font-weight:400;line-height:1.45}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;font-weight:400;cursor:pointer}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acento);outline-offset:6px}
+.capcalera{position:sticky;top:0;z-index:10;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4vw;background:var(--fondo);border-bottom:1px solid var(--ratlla)}
+.marca{display:flex;align-items:center;gap:9px;font:400 23px/1 "Anton",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.marca-punt{width:7px;height:7px;background:var(--acento);display:block}
+.capitol{font-size:11px;letter-spacing:.13em}
+.selector-versio{display:flex;gap:24px;align-items:center}
+.selector-versio button{padding:5px 0 7px;border:0;border-bottom:2px solid transparent;background:transparent;color:inherit;font:400 18px/1.2 "Jost",sans-serif}
+.selector-versio button[aria-selected="true"]{border-bottom-color:currentColor}
+#opcio-lesio[aria-selected="true"]{color:var(--acento)}
+.historia{display:grid;grid-template-columns:46% 54%;max-width:1600px;margin:auto;padding:0 4vw;align-items:start}
+.relat{min-width:0;padding-right:6vw}
+.pas{min-height:85svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.pas-portada{min-height:calc(100svh - 84px);padding-top:46px}
+.sobre-titol{display:flex;gap:10px;align-items:center;margin:0 0 25px;font:500 11px/1.5 "Jost",sans-serif;letter-spacing:.12em}
+.petita-peca{display:inline-block;width:5px;height:15px;background:var(--texto);transform:rotate(15deg)}
+.pas h1{font:400 clamp(70px,8.6vw,150px)/.93 "Anton",sans-serif;letter-spacing:-.025em;margin:0 0 27px}
+.entradeta{font-size:clamp(23px,2.4vw,36px);line-height:1.18;margin:0 0 24px;font-weight:300}
+.pas p:not(.sobre-titol):not(.entradeta):not(.nota-petita):not(.frase-marge){font-size:clamp(18px,1.65vw,24px);margin:0 0 21px}
+.text-suau{color:#5d5a55}
+.pas h2{font:400 clamp(33px,3.8vw,60px)/1.08 "Jost",sans-serif;letter-spacing:-.035em;margin:0 0 28px}
+.continuar{display:inline-flex;align-items:center;justify-content:space-between;gap:35px;width:fit-content;padding:10px 0;border-bottom:1px solid var(--texto);font-size:18px;margin-top:8px}
+.continuar span{font-size:24px}
+.peu-pas{font-size:9px;letter-spacing:.13em;margin-top:40px;color:#77716b}
+.enllac-text{font-size:17px;text-align:left;width:fit-content;padding:9px 0;border:0;border-bottom:1px solid currentColor;background:none;color:inherit;margin:5px 0 18px}
+.nota-petita{font-size:14px;color:#77716b;max-width:290px}
+.vermell{color:var(--acento)!important}
+.frase-marge{margin:26px 0 0;border-left:3px solid var(--acento);padding-left:20px;font-size:23px;line-height:1.25}
+.escena-relat{position:sticky;top:108px;height:calc(100svh - 132px);min-height:570px;display:grid;grid-template-rows:28px minmax(200px,1fr) 126px 130px 24px;border-left:1px solid var(--ratlla);padding-left:3vw;padding-right:1vw}
+.escena-cap{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;align-items:center;border-bottom:1px solid var(--ratlla);padding-bottom:10px}
+#escena-numero{font-variant-numeric:tabular-nums}
+.figura-escena{position:relative;min-height:0;overflow:hidden}
+.capa-figura{position:absolute;inset:0;display:flex;justify-content:center;align-items:center}
+.capa-figura[hidden]{display:none}
+.capa-figura canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.guia-horitzontal{position:absolute;bottom:8%;left:10%;right:10%;border-top:1px solid rgba(17,17,17,.10)}
+.nom-persona{position:absolute;left:8%;top:19%;font-size:10px;letter-spacing:.15em}
+.peu-figura{position:absolute;right:2%;bottom:7%;font-size:9px;letter-spacing:.1em;max-width:130px;text-align:right;line-height:1.5}
+body[data-condition="lesio"] #escena-estat,body[data-condition="lesio"] .peu-figura{color:var(--acento)}
+.recorregut{position:relative;align-self:stretch}
+.linia-recorregut{position:absolute;inset:4px 0 22px;width:100%;height:100px;overflow:visible}
+.cami-base{fill:none;stroke:var(--gris);stroke-width:2}
+.cami-actiu{fill:none;stroke:var(--texto);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .6s ease,stroke .3s ease}
+body[data-condition="lesio"] .cami-actiu{stroke:var(--acento)}
+.punt{position:absolute;top:54px;display:flex;flex-direction:column;align-items:center;gap:9px;transform:translateX(-50%);padding:0;background:none;color:inherit;border:0;font:400 11px/1 "Jost",sans-serif;white-space:nowrap}
+.punt-0{left:7.5%}.punt-1{left:40.7%;top:15px}.punt-2{left:70%;top:15px}.punt-3{left:92.5%}
+.node{display:grid;place-items:center;width:25px;height:25px;background:var(--fondo);border:1px solid #aaa49a;font-size:10px;transition:background .2s,color .2s,transform .2s}
+.punt[aria-pressed="true"] .node{background:var(--texto);border-color:var(--texto);color:var(--fondo);transform:scale(1.12)}
+body[data-condition="lesio"] .punt[aria-pressed="true"] .node{background:var(--acento);border-color:var(--acento)}
+.detall-gest{display:grid;grid-template-columns:32% 1fr;gap:18px;border-top:1px solid var(--ratlla);padding-top:17px;align-content:start}
+.detall-etiqueta{font-size:9px;letter-spacing:.12em;color:#6b665f}
+.detall-gest h3{margin:5px 0 0;font:400 22px/1.1 "Jost",sans-serif}
+.detall-gest p{font-size:17px;line-height:1.38;margin:2px 0 0}
+body[data-condition="lesio"] .detall-etiqueta{color:var(--acento)}
+.peu-escena{font-size:8px;letter-spacing:.1em;color:#77716b;margin:0;align-self:end}
+.temes{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}
+.temes button{border:1px solid var(--ratlla);background:none;color:inherit;padding:8px 14px;font-size:15px}
+.temes button[aria-pressed="true"]{background:var(--secundario);border-color:var(--texto)}
+.tema-text{min-height:100px}
+.tancament{max-width:1600px;margin:0 auto;padding:90px 4vw 0;border-top:1px solid var(--ratlla)}
+.tancament h2{font:400 clamp(40px,6.6vw,100px)/1 "Anton",sans-serif;letter-spacing:-.015em;margin:0 0 28px}
+.tancament h2 span{color:var(--acento)}
+.tancament>p{font-size:clamp(19px,2vw,28px);font-weight:300;line-height:1.4;margin:0 0 20px}
+.signatura{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--ratlla);margin-top:100px;padding:20px 0;font-size:10px;letter-spacing:.1em}
+@media(min-width:1600px){.historia{grid-template-columns:45% 55%}.relat{padding-right:80px}}
+@media(max-width:900px){.capitol{display:none}.historia{grid-template-columns:44% 56%;padding:0 3vw}.relat{padding-right:4vw}.escena-relat{padding-left:2vw;grid-template-rows:28px minmax(180px,1fr) 116px 150px 24px}.detall-gest{grid-template-columns:1fr;gap:8px}.detall-gest h3{display:inline;margin-left:12px;font-size:20px}.detall-gest p{font-size:16px}.pas h1{font-size:10vw}.pas h2{font-size:34px}.pas p:not(.sobre-titol):not(.entradeta):not(.nota-petita):not(.frase-marge){font-size:19px}}
+@media(max-width:650px){html{scroll-padding-top:62svh}.capcalera{min-height:66px;padding:14px 5vw;gap:14px}.marca{font-size:19px}.selector-versio{gap:16px}.selector-versio button{font-size:16px}.historia{display:flex;flex-direction:column;padding:0}.escena-relat{order:-1;top:66px;z-index:5;width:100%;height:54svh;min-height:350px;border-left:0;border-bottom:1px solid var(--ratlla);padding:12px 5vw 10px;background:var(--fondo);grid-template-rows:22px minmax(125px,1fr) 74px 76px}.escena-cap{font-size:9px;padding-bottom:7px}.figura-escena{min-height:125px}.nom-persona{top:18%;left:14%;font-size:9px}.peu-figura{font-size:8px;right:6%;bottom:12%}.linia-recorregut{height:65px;inset:0 0 auto}.punt{top:33px;font-size:10px;gap:4px}.punt-1,.punt-2{top:8px}.node{width:22px;height:22px}.detall-gest{padding-top:10px;grid-template-columns:31% 1fr;gap:10px}.detall-gest h3{display:block;margin:4px 0 0;font-size:17px}.detall-gest p{font-size:14px;line-height:1.25}.detall-etiqueta{font-size:8px}.peu-escena{display:none}.relat{width:100%;padding:0 6vw}.pas{min-height:76svh;padding:50px 0 65px}.pas-portada{min-height:76svh;padding-top:32px}.pas h1{font-size:22vw;margin-bottom:24px}.sobre-titol{font-size:9px;margin-bottom:20px}.entradeta{font-size:25px}.pas h2{font-size:38px}.pas p:not(.sobre-titol):not(.entradeta):not(.nota-petita):not(.frase-marge){font-size:20px}.peu-pas{margin-top:24px}.tancament{padding:60px 6vw 0}.tancament h2{font-size:12vw}.signatura{font-size:8px;margin-top:60px;flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+/* Els punts coincideixen amb els canvis de nivell del traçat. */
+.punt-0,.punt-3{top:62px}
+.punt-1{top:35px}
+.punt-2{top:23px}
+@media(max-width:650px){.punt-0,.punt-3{top:33px}.punt-1{top:18px}.punt-2{top:8px}}
+
+/* El fons i la lectura canvien amb les condicions del cos. */
+body{--superficie:var(--fondo);background:var(--superficie);transition:background-color .55s ease}
+body[data-condition="lesio"]{--superficie:var(--gris)}
+.capcalera,.escena-relat{background:var(--superficie);transition:background-color .55s ease,border-color .4s ease}
+body[data-condition="lesio"] .escena-relat{border-left-color:rgba(213,30,41,.35)}
+.barra-lectura{position:absolute;bottom:-1px;left:0;width:100%;height:3px;pointer-events:none}
+.barra-lectura span{display:block;width:0;height:100%;background:var(--texto)}
+body[data-condition="lesio"] .barra-lectura span{background:var(--acento)}
+.pas{position:relative;border-left:3px solid transparent;padding-left:22px;margin-left:-25px;opacity:.38;transition:opacity .35s ease,border-color .35s ease}
+.pas.is-active{opacity:1;border-left-color:var(--texto)}
+body[data-condition="lesio"] .pas.is-active{border-left-color:var(--acento)}
+.escena-relat{grid-template-rows:28px minmax(200px,1fr) 150px 130px 24px}
+.lectura-recorregut{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.2;padding-top:5px}
+.pols-lectura{width:7px;height:7px;background:var(--texto);flex-shrink:0}
+.indicacio-scroll{font-size:8px;letter-spacing:.08em;margin-left:auto;color:#6b665f}
+.linia-recorregut{top:26px}
+.cami-base{stroke-width:3}
+.cami-actiu{stroke-width:3;transition:stroke .3s ease}
+.cursor-recorregut{fill:var(--texto)}
+.cursor-halo{fill:var(--secundario);fill-opacity:.6}
+body[data-condition="lesio"] .cursor-recorregut,body[data-condition="lesio"] .pols-lectura{fill:var(--acento);background:var(--acento)}
+body[data-condition="lesio"] .cursor-halo{fill:var(--acento);fill-opacity:.16}
+.punt-0,.punt-3{top:84px}.punt-1{top:57px}.punt-2{top:45px}
+.node{background:var(--superficie)}
+.punt[aria-pressed="true"] .node{background:var(--secundario);color:var(--texto);transform:scale(1.2)}
+.punt[aria-pressed="true"]>span:last-child{font-weight:600}
+body[data-condition="lesio"] .punt[aria-pressed="true"] .node{color:var(--fondo)}
+@media(max-width:900px) and (min-width:651px){.escena-relat{grid-template-rows:28px minmax(180px,1fr) 140px 150px 24px}.indicacio-scroll{display:none}}
+@media(max-width:650px){
+ .pas{padding-left:17px;margin-left:-20px}
+ .escena-relat{height:57svh;min-height:370px;grid-template-rows:22px minmax(125px,1fr) 96px 76px;border-left:0}
+ .lectura-recorregut{font-size:10px;padding-top:3px}.indicacio-scroll{font-size:7px}
+ .linia-recorregut{top:22px}.punt-0,.punt-3{top:55px}.punt-1{top:40px}.punt-2{top:30px}
+ .cursor-halo{r:9}.cursor-recorregut{r:5}
+}
+@media(max-width:650px){.escena-relat{grid-template-rows:22px minmax(125px,1fr) 96px 96px}}
+
+/* Petites accions substitueixen els paràgrafs llargs. */
+.pas-portada h1{font-size:clamp(64px,7vw,118px);margin-bottom:20px}
+.pas-portada .entradeta{font-size:clamp(23px,2.1vw,32px);margin-bottom:23px}
+.pas .instruccio-curta{color:#5d5a55;font-size:20px!important;margin-bottom:24px!important}
+.objectes-tria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.objectes-tria button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px 10px 12px;border:1px solid var(--ratlla);background:transparent;color:inherit;font:400 14px/1.15 "Jost",sans-serif;min-height:110px}
+.objectes-tria svg{width:42px;height:42px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.objectes-tria button[aria-pressed="true"]{background:var(--secundario);border-color:var(--texto)}
+.tria-marca{position:absolute;right:9px;top:7px;font-size:18px}
+.resposta-accio{min-height:65px;font-size:17px!important;line-height:1.35;color:#55514c;margin:12px 0 16px!important}
+.pas-seguent{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:12px 16px;background:var(--texto);color:var(--fondo);font-size:17px;width:fit-content;max-width:100%;margin-top:5px}
+.pas-seguent[hidden],.solucions-porta[hidden],.suport-opcio[hidden]{display:none}
+.pas-portada .peu-pas{margin-top:23px}
+.graons-prova{display:flex;align-items:flex-end;gap:8px;height:95px;margin:6px 0 25px;max-width:320px}
+.graons-prova span{display:grid;align-items:end;padding:10px;width:31%;height:100%;border:1px solid var(--ratlla);font-size:13px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.graons-prova span:nth-child(2){height:72%}.graons-prova span:nth-child(3){height:44%}
+.graons-prova span.fet{background:var(--texto);color:var(--fondo)}
+body[data-condition="lesio"] .graons-prova span.fet{background:var(--acento);border-color:var(--acento)}
+.accions-fila{display:flex;align-items:center;gap:20px}
+.boto-accio{background:var(--texto);color:var(--fondo);border:1px solid var(--texto);padding:11px 16px;font-size:17px}
+.boto-accio span{padding-left:16px}
+.comptador-pas{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.suport-opcio{background:none;border:0;border-bottom:1px solid currentColor;padding:5px 0;color:var(--acento);width:fit-content;margin-top:18px;font-size:16px}
+.suport-opcio[aria-pressed="true"]{color:var(--texto)}
+.porta-prova{display:flex;align-items:center;gap:26px;text-align:left;background:none;border:0;padding:0;color:inherit;font-size:19px;width:fit-content;margin:6px 0 12px}
+.porta-marc{position:relative;display:block;width:94px;height:138px;border:2px solid currentColor;border-bottom:0;perspective:400px}
+.porta-fulla{position:absolute;inset:0;background:var(--superficie);border:1px solid currentColor;transform-origin:left center;transition:transform .65s ease}
+.porta-pom{position:absolute;right:11px;top:52%;height:4px;width:17px;background:currentColor}
+.porta-prova.oberta .porta-fulla{transform:rotateY(-62deg)}
+.porta-prova.bloquejada .porta-marc{color:var(--acento)}
+.solucions-porta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.solucions-porta button{border:1px solid var(--texto);background:none;padding:9px 12px;color:inherit;font-size:15px;text-align:left}
+.solucions-porta button:hover{background:var(--secundario)}
+.estat-objectes{position:absolute;left:2%;bottom:24%;max-width:110px;display:flex;flex-direction:column;gap:5px;font-size:11px}
+.estat-objectes span{padding:3px 6px;border:1px solid var(--ratlla);background:var(--superficie)}
+.suport-dibuix{display:none;position:absolute;left:64%;top:43%;width:18px;height:46%;border-left:3px solid var(--acento);transform:rotate(7deg)}
+.suport-dibuix span{position:absolute;left:-9px;top:14%;width:17px;border-top:4px solid var(--acento)}
+body.suport-actiu[data-condition="lesio"] .suport-dibuix{display:block}
+.porta-escena{display:none;position:absolute;right:3%;bottom:9%;height:26%;width:12%;border:1px solid #7d756d;perspective:300px}
+
+body[data-step="2"] .porta-escena{display:block}
+
+.punt.is-complete .node::after{content:"";position:absolute;right:-5px;top:-5px;width:7px;height:7px;background:var(--secundario);border:1px solid var(--texto)}
+.node{position:relative}
+@media(max-width:900px) and (min-width:651px){.objectes-tria{gap:6px}.objectes-tria button{font-size:12px;padding:12px 7px}.pas-portada h1{font-size:9vw}.resposta-accio{font-size:16px!important}}
+@media(max-width:650px){.pas-portada h1{font-size:19vw}.objectes-tria{max-width:400px}.objectes-tria button{min-height:95px}.objectes-tria svg{width:35px;height:35px}.resposta-accio{font-size:17px!important}.estat-objectes{left:3%;bottom:24%;max-width:100px;font-size:9px}.pas .tema-text{font-size:20px!important}.pas-seguent{font-size:16px}}
+
+/* El camí continua visible sobre els dos fons. */
+.cami-base{stroke:rgba(17,17,17,.22)}
+
+@media(max-width:650px){
+ .escena-relat{height:48svh;min-height:370px}
+ .pas-portada h1{font-size:clamp(48px,12.5vw,70px);margin-bottom:20px}
+ html{scroll-padding-top:calc(48svh + 82px)}
+}
+
+/* Els passos només canvien amb els botons; cada panell pot llegir-se per dins. */
+html,body{height:100%;overflow:hidden;scroll-behavior:auto;scroll-padding:0}
+#el-meu-proces{height:calc(100svh - 84px)}
+.historia{height:100%;min-height:0}
+.relat{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.passos-lectura{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:20px 0 15px;border-bottom:1px solid var(--ratlla)}
+.passos-lectura button{padding:7px 3px;text-align:left;background:none;border:0;color:#6b665f;font:400 12px/1.2 "Jost",sans-serif;position:relative}
+.passos-lectura button>span{display:block;font-size:17px;margin-bottom:4px}
+.passos-lectura button[aria-current="step"]{color:var(--texto);font-weight:600}
+.passos-lectura button[aria-current="step"]::after{content:"";position:absolute;bottom:0;left:2px;right:12px;height:2px;background:var(--texto)}
+body[data-condition="lesio"] .passos-lectura button[aria-current="step"]::after{background:var(--acento)}
+.pas,.pas-portada{height:100%;min-height:0;margin:0;padding:24px 12px 24px 0;opacity:1;border:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;justify-content:flex-start}
+.pas[hidden]{display:none}
+.escena-relat{position:relative;top:auto;margin-top:24px;height:calc(100svh - 132px);min-height:0}
+.inventari-impacte{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 9px;font-size:12px;line-height:1.2}
+.inventari-impacte span{padding:5px 7px;border:1px solid var(--ratlla)}
+.inventari-impacte .sense-mans,.inventari-impacte .claus-pendents{color:var(--acento);border-color:rgba(213,30,41,.35)}
+.mans-escena{position:absolute;top:10%;right:3%;font-size:10px;letter-spacing:.07em;color:#68615a}
+.solucions-porta button[hidden]{display:none}
+.figura-escena .porta-escena{display:none;position:absolute;right:2%;top:2%;bottom:7%;width:23%;height:auto;padding:0;margin:0;border:0;background:none;z-index:2;cursor:pointer}
+body[data-step="2"] .figura-escena .porta-escena{display:block}
+.figura-escena .porta-escena .porta-marc{position:absolute;inset:0;width:100%;height:100%;border:2px solid currentColor;border-bottom:0}
+.figura-escena .porta-escena .porta-fulla{position:absolute;inset:0;border:1px solid currentColor;background:var(--superficie)}
+.figura-escena .porta-escena .porta-pom{position:absolute;inset:auto 10% auto auto;top:52%;height:4px;width:18%;background:currentColor;border:0}
+.figura-escena .porta-escena.oberta .porta-fulla{transform:rotateY(-62deg)}
+#obrir-porta{width:fit-content;margin:6px 0 12px}#obrir-porta span{padding:0}
+.jocs-finals{margin-top:24px;padding-top:23px;border-top:1px solid var(--ratlla)}
+.jocs-finals h3{margin:0 0 15px;font:400 clamp(27px,2.7vw,42px)/1.05 "Anton",sans-serif}
+.jocs-finals>p{font-size:16px!important;margin-bottom:14px!important}
+.jocs-opcions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jocs-opcions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;border:1px solid var(--texto);font-size:15px;line-height:1.2}
+.joc-normal{background:var(--secundario)}.joc-lesio{background:var(--acento);color:var(--fondo);border-color:var(--acento)!important}
+.jocs-opcions a:hover{filter:brightness(.95)}
+@media(max-width:900px){.passos-lectura button{font-size:10px}.jocs-opcions{grid-template-columns:1fr}}
+@media(max-width:650px){
+ #el-meu-proces{height:calc(100svh - 66px)}
+ .historia{display:grid;grid-template-columns:1fr;grid-template-rows:46svh minmax(0,1fr);height:100%;padding:0}
+ .escena-relat{position:relative;top:auto;order:-1;height:100%;min-height:0;margin:0;grid-template-rows:22px minmax(60px,1fr) 86px 76px;padding-bottom:8px}
+ .relat{height:100%;padding:0 5vw;grid-template-rows:50px minmax(0,1fr)}
+ .passos-lectura{padding:6px 0 4px;gap:10px}.passos-lectura button{display:flex;align-items:center;gap:7px;font-size:11px;padding:5px 0}.passos-lectura button>span{font-size:15px;margin:0}
+ .pas,.pas-portada{padding:18px 4px 24px 0;min-height:0;height:100%}
+ .pas .sobre-titol{margin-bottom:13px}.pas h2{font-size:31px;margin-bottom:18px}
+ .pas-portada h1{font-size:11vw;line-height:.93;margin-bottom:14px}
+ .pas-portada .entradeta{font-size:21px;margin-bottom:18px}
+ .objectes-tria button{min-height:87px}.objectes-tria svg{width:30px;height:30px}
+ .inventari-impacte{font-size:11px}
+ .jocs-opcions{grid-template-columns:1fr 1fr}.jocs-opcions a{font-size:13px;padding:11px 9px}
+ .figura-escena .porta-escena{right:7%;width:18%}.mans-escena{font-size:8px}
+}
+
+body[data-step="2"] .peu-figura{display:none}
+body[data-step="2"] .mans-escena{left:5%;right:auto;top:3%}
+@media(max-width:650px){.figura-escena{min-height:0}}
+
+.passos-lectura{grid-template-columns:repeat(5,minmax(0,1fr))}
+#empatitza .jocs-finals{margin:0;padding:0;border:0}
+#empatitza .jocs-finals h2{font:400 clamp(38px,4vw,62px)/1.05 "Anton",sans-serif;letter-spacing:-.015em;margin:0 0 25px}
+@media(max-width:650px){.passos-lectura button{display:block;font-size:10px}.passos-lectura button>span{display:block;margin:0 0 3px}.relat{grid-template-rows:56px minmax(0,1fr)}#empatitza .jocs-finals h2{font-size:38px}}
+
+/* Comparació simultània: una acció compartida, dues respostes visibles. */
+.comparacio-lema{font-size:10px;letter-spacing:.1em}
+.comparacio-directa .historia{grid-template-columns:41% 59%}
+.comparacio-directa .relat{padding-right:3vw}
+.comparacio-directa .escena-relat{padding-left:2vw;grid-template-rows:28px minmax(230px,1fr) 150px 65px 20px}
+.comparacio-figures{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;margin-top:12px}
+.condicio-escena{display:grid;grid-template-rows:50px minmax(0,1fr) 73px;min-width:0;min-height:0;position:relative;padding:12px 12px 0}
+.condicio-escena.lesio{background:var(--fondo);border-left:1px solid var(--ratlla)}
+.condicio-cap strong{display:block;font-size:23px;font-weight:500;line-height:1.1}
+.condicio-cap span{display:block;font-size:10px;color:#625c56;margin-top:5px}
+.lesio .condicio-cap strong{color:var(--acento)}
+.cos-comparat{position:relative;min-height:0}
+.resultat-condicio{font-size:15px;line-height:1.25;margin:6px 0 0;padding-top:8px;border-top:1px solid var(--ratlla)}
+.comparacio-directa .mans-escena{font-size:8px;top:2%;left:0;right:auto}
+.comparacio-directa .suport-dibuix{left:69%;top:43%}
+.comparacio-directa.suport-actiu .suport-dibuix{display:block}
+.comparacio-directa .detall-gest{display:flex;align-items:baseline;gap:15px;padding-top:12px}
+.comparacio-directa .detall-gest p{font-size:16px}
+.comparacio-directa .detall-etiqueta{white-space:nowrap}
+.comparacio-directa .figura-escena .porta-escena{right:0;width:25%;top:1%;bottom:6%}
+.comparacio-directa .lesio .porta-fulla{background:var(--fondo)}
+.comparacio-directa .graons-prova span.fet-lesio{box-shadow:inset 0 -7px var(--acento)}
+.comparacio-directa .accions-fila{flex-wrap:wrap;gap:10px}
+.comparacio-directa .comptador-pas{font-size:13px}
+.comparacio-directa .boto-accio{font-size:16px}
+.ruta-lesio{stroke:var(--acento)}
+[data-marker="lesio"]{fill:var(--acento)}
+.comparacio-directa .pas-portada h1{font-size:clamp(64px,6.6vw,110px)}
+@media(max-width:900px) and (min-width:651px){.comparacio-directa .historia{grid-template-columns:43% 57%}.comparacio-lema{max-width:130px;text-align:right}.condicio-cap strong{font-size:20px}.condicio-cap span{font-size:9px}.condicio-escena{padding:10px 6px 0;grid-template-rows:55px minmax(0,1fr) 85px}.resultat-condicio{font-size:13px}.comparacio-directa .escena-relat{grid-template-rows:28px minmax(200px,1fr) 140px 85px 20px}.comparacio-directa .detall-gest{display:block}}
+@media(max-width:650px){
+ .comparacio-lema{font-size:8px;max-width:105px;text-align:right}
+ .comparacio-directa .historia{grid-template-columns:1fr;grid-template-rows:51svh minmax(0,1fr)}
+ .comparacio-directa .escena-relat{padding:8px 4vw;grid-template-rows:20px minmax(125px,1fr) 80px 38px}
+ .comparacio-directa .relat{padding:0 5vw}
+ .comparacio-figures{margin-top:5px}
+ .condicio-escena{padding:6px 7px 0;grid-template-rows:35px minmax(0,1fr) 42px}
+ .condicio-cap strong{font-size:18px}.condicio-cap span{font-size:8px;margin-top:1px}
+ .resultat-condicio{font-size:11px;padding-top:4px;margin-top:2px}
+ .comparacio-directa .detall-gest{gap:8px;padding-top:5px}.comparacio-directa .detall-gest p{font-size:12px}.comparacio-directa .detall-etiqueta{font-size:7px}
+ .comparacio-directa .pas-portada h1{font-size:11vw}
+ .comparacio-directa .mans-escena{font-size:7px}
+}
+@media(max-width:650px){.comparacio-directa .escena-relat{grid-template-rows:20px minmax(125px,1fr) 92px 38px}.comparacio-directa .detall-gest{margin-top:5px}}
+
+/* Càrrega, coordinació i entorn: respostes visibles a cada decisió. */
+.objectes-tria{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.objectes-tria button{min-height:100px;gap:6px;padding:10px 8px;font-size:12px}
+.objectes-tria svg{width:32px;height:32px}.objectes-tria small{font-size:10px;color:#625c56}
+.tria-muletes{border:0;padding:0;margin:5px 0 15px;display:flex;gap:8px;flex-wrap:wrap}
+.tria-muletes legend{font-size:13px;margin-bottom:7px}.tria-muletes button{padding:7px 12px;border:1px solid var(--ratlla);background:none;font-size:14px}
+.tria-muletes button[aria-pressed="true"]{background:var(--acento);color:var(--fondo);border-color:var(--acento)}
+.comparacio-directa .condicio-cap span{display:inline}.comparacio-directa .condicio-cap>span{display:block}
+.comparacio-directa .suport-segon{left:28%;transform:rotate(-7deg);display:none!important}
+.comparacio-directa[data-crutches="2"] .suport-segon{display:block!important}
+.temps-comparats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ratlla);border-bottom:1px solid var(--ratlla);margin:18px 0 8px;padding:12px 0;gap:12px}
+.temps-comparats span,.temps-comparats small{display:block;font-size:12px}.temps-comparats strong{display:block;font:400 36px/1.2 "Anton",sans-serif}.temps-comparats>div:last-child strong{color:var(--acento)}
+.pas .nota-temps{font-size:12px!important;line-height:1.35;color:#625c56;margin:5px 0 13px!important}
+.perque-gest{font-size:15px;margin-bottom:16px}.perque-gest summary{cursor:pointer;border-bottom:1px solid var(--ratlla);padding:8px 0;font-weight:500}.pas .perque-gest p{font-size:15px!important;line-height:1.4;margin:12px 0!important}.perque-gest a{font-size:12px;text-decoration:underline}
+.sequencia-porta{list-style:none;padding:0;counter-reset:gest;display:grid;gap:7px;margin:12px 0}
+.sequencia-porta li{counter-increment:gest;display:flex;gap:9px;font-size:14px;color:#77716b;align-items:center}.sequencia-porta li::before{content:counter(gest);display:grid;place-items:center;min-width:23px;height:23px;border:1px solid var(--ratlla);font-size:12px}.sequencia-porta li.actual{color:var(--acento)}.sequencia-porta li.fet{color:var(--texto)}.sequencia-porta li.fet::before{content:'✓';background:var(--secundario)}
+.comparacio-directa .figura-escena .porta-escena.entreoberta .porta-fulla{transform:rotateY(-25deg)}
+.adaptacions{display:grid;gap:10px;margin-bottom:20px}.adaptacions button{display:flex;align-items:center;gap:15px;text-align:left;background:none;border:1px solid var(--ratlla);font-size:17px;padding:13px}.adaptacions button>span{font-size:28px;line-height:1}.adaptacions button[aria-pressed="true"]{border-color:var(--texto);background:var(--secundario)}
+.entorn-dibuix{display:none;pointer-events:none;position:absolute;left:8%;right:8%;bottom:88px;height:45px;z-index:3}
+body[data-step="3"] .entorn-dibuix{display:block}
+body[data-adapt="rampa"] .entorn-dibuix{border-bottom:5px solid var(--texto);transform:rotate(-8deg);transform-origin:right}
+body[data-adapt="porta"] .entorn-dibuix{height:65%;left:auto;right:4%;width:24%;border:2px solid currentColor;border-bottom:0;background:linear-gradient(90deg,transparent 45%,var(--gris) 45%,var(--gris) 55%,transparent 55%)}
+body[data-adapt="banc"] .entorn-dibuix{left:3%;right:auto;width:27%;border-top:7px solid currentColor;border-left:4px solid currentColor;border-right:4px solid currentColor;height:25px}
+@media(max-width:900px) and (min-width:651px){.objectes-tria{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.objectes-tria{grid-template-columns:repeat(4,minmax(0,1fr))}.objectes-tria button{font-size:11px;min-height:92px}.entorn-dibuix{bottom:51px;height:25px}.temps-comparats strong{font-size:30px}}
+
+/* L’etiqueta de la porta queda al costat del node, fora del traçat. */
+.comparacio-directa .punt-2>span:last-child{position:absolute;left:calc(100% + 10px);top:-4px;white-space:nowrap}
+.objectes-tria button[data-carry="claus"]:disabled{opacity:1;color:var(--texto);cursor:default}
+
+/* Els números caben també quan el panell té menys alçada. */
+.graons-prova{flex-shrink:0}
+.graons-prova span{display:flex;align-items:center;padding:3px 10px 9px;min-height:32px;line-height:1}
+#fer-pas.continua-lesio{background:var(--acento);border-color:var(--acento);color:var(--fondo)}
+
+/* Cabecera: marca, lema centrado y vuelta directa al título con el retrato. */
+.comparacio-directa .capcalera{display:grid;grid-template-columns:1fr auto 1fr}
+.comparacio-directa .capcalera .marca{justify-self:start}
+.comparacio-directa .comparacio-lema{max-width:none;text-align:center}
+.home-experiencia{justify-self:end;font-size:15px;padding:6px 0;border-bottom:1px solid currentColor}
+@media(max-width:650px){.comparacio-directa .capcalera{gap:10px}.comparacio-directa .capcalera .marca{font-size:16px}.comparacio-directa .comparacio-lema{font-size:8px;max-width:118px}.home-experiencia{font-size:13px}}
+
+/* Apartat 04: totes les accions i el següent pas visibles alhora. */
+#invisible{padding-top:18px;padding-bottom:14px}
+#invisible .sobre-titol{margin-bottom:12px}
+#invisible h2{font-size:clamp(28px,2.8vw,40px);margin-bottom:14px}
+#invisible .instruccio-curta{font-size:16px!important;line-height:1.3;margin-bottom:14px!important}
+#invisible .adaptacions{gap:7px;margin-bottom:13px}
+#invisible .adaptacions button{padding:9px 12px;font-size:15px;gap:12px}
+#invisible .adaptacions button>span{font-size:23px}
+#invisible .tema-text{min-height:0;font-size:16px!important;line-height:1.35;margin:0 0 12px}
+#invisible .nota-petita{font-size:12px;max-width:none;margin:0 0 10px}
+#invisible .pas-seguent{font-size:15px;padding:9px 14px;margin-top:0}
+@media(max-width:650px){
+ body[data-step="3"] .historia{grid-template-rows:30svh minmax(0,1fr)}
+ body[data-step="3"] .escena-relat{grid-template-rows:20px minmax(0,1fr) 70px 32px}
+ body[data-step="3"] .comparacio-figures{min-height:0}
+ body[data-step="3"] .condicio-escena{grid-template-rows:30px minmax(0,1fr) 36px}
+ body[data-step="3"] .resultat-condicio{font-size:10px}
+ body[data-step="3"] .detall-gest p{font-size:10px}
+ #invisible{padding-top:12px;padding-bottom:10px}
+ #invisible h2{font-size:27px;margin-bottom:9px}
+ #invisible .sobre-titol{margin-bottom:8px}
+ #invisible .instruccio-curta{font-size:14px!important;margin-bottom:10px!important}
+ #invisible .adaptacions button{padding:7px 10px;font-size:14px}
+ #invisible .adaptacions{gap:6px;margin-bottom:10px}
+ #invisible .tema-text{font-size:14px!important;margin-bottom:9px}
+ #invisible .nota-petita{font-size:11px;margin-bottom:8px}
+}
+
+/* Un sol sistema de títols i una composició compacta per als cinc passos. */
+.comparacio-directa .pas:is(#comencem,#recorregut,#canvi,#invisible,#empatitza) :is(h1,h2){font:400 clamp(30px,3vw,40px)/1.08 "Anton",sans-serif;letter-spacing:0;text-transform:uppercase;color:var(--texto);margin:0 0 12px}
+.comparacio-directa .pas{padding-top:16px;padding-bottom:12px}
+.comparacio-directa .pas .sobre-titol{color:var(--texto)!important;margin:0 0 10px;font-size:10px}
+.comparacio-directa .pas :is(.entradeta,.instruccio-curta){font-size:16px!important;line-height:1.3;margin:0 0 12px!important;font-weight:400}
+.comparacio-directa .pas .resposta-accio{min-height:0;font-size:14px!important;line-height:1.35;margin:8px 0 12px!important}
+.comparacio-directa .pas .pas-seguent{font-size:14px;padding:8px 12px;margin-top:0}
+.comparacio-directa .objectes-tria{margin-bottom:9px;gap:6px;flex-shrink:0}
+.comparacio-directa .objectes-tria button{min-height:76px;padding:8px 7px;gap:4px;font-size:11px}
+.comparacio-directa .objectes-tria svg{width:24px;height:24px;flex-shrink:0}
+.comparacio-directa .objectes-tria small{font-size:9px}
+.comparacio-directa .tria-muletes{margin:0 0 10px;gap:6px;flex-shrink:0}
+.comparacio-directa .tria-muletes legend{font-size:12px;margin-bottom:4px}
+.comparacio-directa .tria-muletes button{font-size:13px;padding:5px 10px}
+.comparacio-directa .inventari-impacte{font-size:10px;gap:5px;margin-bottom:4px}
+.comparacio-directa .inventari-impacte span{padding:4px 5px}
+.comparacio-directa .graons-prova{height:60px;margin:0 0 12px}
+.comparacio-directa .temps-comparats{margin:12px 0 6px;padding:8px 0}
+.comparacio-directa .temps-comparats strong{font-size:30px}
+.comparacio-directa .perque-gest{margin-bottom:7px}
+.comparacio-directa .perque-gest summary{font-size:13px;padding:5px 0}
+.comparacio-directa .pas .nota-temps{font-size:11px!important;margin-bottom:7px!important}
+.comparacio-directa .sequencia-porta{gap:5px;margin:8px 0}
+.comparacio-directa .sequencia-porta li{font-size:13px;line-height:1.25}
+.comparacio-directa .sequencia-porta li::before{min-width:21px;height:21px}
+.comparacio-directa .solucions-porta{margin-bottom:9px;gap:7px}
+.comparacio-directa .solucions-porta button{font-size:13px;padding:6px 9px}
+.comparacio-directa #empatitza .jocs-finals>p{font-size:16px!important}
+@media(max-width:650px){
+ .comparacio-directa .historia{grid-template-rows:30svh minmax(0,1fr)}
+ .comparacio-directa .escena-relat{grid-template-rows:20px minmax(0,1fr) 70px 32px}
+ .comparacio-directa .comparacio-figures{min-height:0}
+ .comparacio-directa .condicio-escena{grid-template-rows:30px minmax(0,1fr) 36px}
+ .comparacio-directa .resultat-condicio,.comparacio-directa .detall-gest p{font-size:10px}
+ .comparacio-directa .pas{padding-top:10px;padding-bottom:9px}
+ .comparacio-directa .pas:is(#comencem,#recorregut,#canvi,#invisible,#empatitza) :is(h1,h2){font-size:27px;margin-bottom:9px}
+ .comparacio-directa .pas :is(.entradeta,.instruccio-curta){font-size:14px!important;margin-bottom:9px!important}
+ .comparacio-directa .pas .sobre-titol{font-size:9px;margin-bottom:7px}
+}
+.comparacio-directa .graons-prova{height:48px}
+.comparacio-directa .temps-comparats{margin-top:9px;padding-top:7px;padding-bottom:7px}
+
+/* Llegibilitat abans que comprimir tota la informació en una pantalla. */
+.comparacio-directa .passos-lectura button{font-size:13px}
+.comparacio-directa .pas .sobre-titol{font-size:12px}
+.comparacio-directa .objectes-tria{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.comparacio-directa .objectes-tria button{font-size:15px;line-height:1.2;min-height:102px;padding:10px;gap:6px}
+.comparacio-directa .objectes-tria small{font-size:13px;line-height:1.25;color:#514c46}
+.comparacio-directa .objectes-tria svg{width:28px;height:28px}
+.comparacio-directa .tria-muletes legend,.comparacio-directa .tria-muletes button{font-size:15px}
+.comparacio-directa .inventari-impacte{font-size:13px;line-height:1.3}
+.comparacio-directa .pas .resposta-accio{font-size:16px!important;line-height:1.4}
+.comparacio-directa .pas .pas-seguent{font-size:16px}
+.comparacio-directa .comptador-pas{font-size:15px}
+.comparacio-directa .temps-comparats span,.comparacio-directa .temps-comparats small{font-size:15px;line-height:1.3}
+.comparacio-directa .pas .nota-temps{font-size:14px!important;line-height:1.4}
+.comparacio-directa .perque-gest summary,.comparacio-directa .perque-gest a{font-size:15px}
+.comparacio-directa .pas .perque-gest p{font-size:16px!important}
+.comparacio-directa .escena-relat{grid-template-rows:32px minmax(180px,1fr) 150px 82px 30px}
+.comparacio-directa .escena-cap{font-size:12px;letter-spacing:.06em}
+.comparacio-directa .condicio-escena{grid-template-rows:64px minmax(0,1fr) 90px}
+.comparacio-directa .condicio-cap strong{font-size:24px}
+.comparacio-directa .condicio-cap span{font-size:14px;line-height:1.25;color:#514c46}
+.comparacio-directa .mans-escena{font-size:12px;letter-spacing:0;color:#514c46}
+.comparacio-directa .resultat-condicio{font-size:16px;line-height:1.35}
+.comparacio-directa .lectura-recorregut{font-size:14px}
+.comparacio-directa .indicacio-scroll{font-size:11px;letter-spacing:0}
+.comparacio-directa .punt{font-size:14px}
+.comparacio-directa .node{font-size:12px;width:28px;height:28px}
+.comparacio-directa .detall-gest p{font-size:16px;line-height:1.35}
+.comparacio-directa .detall-etiqueta{font-size:12px;letter-spacing:.04em}
+.comparacio-directa .peu-escena{font-size:11px;letter-spacing:.03em}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{grid-template-rows:55svh minmax(0,1fr)}
+ .comparacio-directa[data-step] .escena-relat{grid-template-rows:26px minmax(150px,1fr) 100px 58px}
+ .comparacio-directa[data-step] .condicio-escena{grid-template-rows:52px minmax(0,1fr) 64px}
+ .comparacio-directa .escena-cap{font-size:11px}
+ .comparacio-directa .condicio-cap strong{font-size:21px}
+ .comparacio-directa .condicio-cap span{font-size:13px}
+ .comparacio-directa .mans-escena{font-size:11px}
+ .comparacio-directa[data-step] .resultat-condicio{font-size:14px}
+ .comparacio-directa[data-step] .detall-gest p{font-size:14px}
+ .comparacio-directa .detall-etiqueta{font-size:11px}
+ .comparacio-directa .indicacio-scroll{display:none}
+ .comparacio-directa .punt{font-size:12px}
+ .comparacio-directa .passos-lectura button{font-size:12px}
+}
+.comparacio-directa .passos-lectura button{white-space:nowrap}
+
+/* El contingut conserva la seva alçada i el botó queda després del text. */
+.comparacio-directa .pas>*{flex-shrink:0}
+.comparacio-directa #continua-preparacio{margin-top:8px;align-self:flex-start}
+
+/* Espai de lectura al final de les escales, també amb el detall desplegat. */
+.comparacio-directa #recorregut{padding-bottom:32px;scroll-padding-bottom:32px}
+.comparacio-directa #recorregut::after{content:"";display:block;flex:0 0 16px}
+.comparacio-directa #recorregut .perque-gest[open]{margin-bottom:20px}
+
+#obrir-porta.continua-lesio{background:var(--acento);border-color:var(--acento);color:var(--fondo)}
+
+/* Accions dins del pas: superfície clara. Navegació: superfície negra. */
+.comparacio-directa .boto-accio,
+.comparacio-directa .solucions-porta button,
+.comparacio-directa .tria-muletes button{background:var(--fondo);color:var(--texto);border:1px solid var(--texto)}
+.comparacio-directa .boto-accio:hover,
+.comparacio-directa .solucions-porta button:hover{background:var(--gris)}
+.comparacio-directa .tria-muletes button[aria-pressed="true"]{background:var(--secundario);color:var(--texto)}
+.comparacio-directa #fer-pas.continua-lesio,
+.comparacio-directa #obrir-porta.continua-lesio{background:var(--acento);border-color:var(--acento);color:var(--fondo)}
+.comparacio-directa .pas .pas-seguent{background:var(--texto);color:var(--fondo);border:1px solid var(--texto);box-shadow:3px 3px 0 var(--gris);margin-top:16px;gap:24px;padding:11px 16px;font-weight:500}
+.comparacio-directa .pas .pas-seguent:hover{background:#333}
+.comparacio-directa .jocs-opcions a{background:var(--texto);color:var(--fondo);border:1px solid var(--texto)!important;box-shadow:3px 3px 0 var(--gris);padding:14px;font-weight:500}
+.comparacio-directa .jocs-opcions .joc-normal{border-left:5px solid var(--secundario)!important}
+.comparacio-directa .jocs-opcions .joc-lesio{border-left:5px solid var(--acento)!important}
+.comparacio-directa .jocs-opcions a:hover{background:#333;filter:none}
+
+/* 04: les decisions apareixen al voltant del cos, sense separar-lo. */
+.canvis-figura,.descobreix-figura{display:none}
+body[data-step="3"] .entorn-dibuix{display:none}
+body[data-step="3"] .comparacio-figures{grid-template-columns:1fr}
+body[data-step="3"] .condicio-escena.normalitat{display:none}
+body[data-step="3"] .condicio-escena.lesio{border:0}
+body[data-step="3"] .mans-escena{display:none}
+body[data-step="3"] .canvis-figura{display:block;position:absolute;inset:0;pointer-events:none;z-index:4}
+.descobreix-figura{position:absolute;inset:0;border:0;background:transparent;color:var(--texto);cursor:pointer;z-index:5}
+body[data-step="3"] .descobreix-figura{display:block}
+.descobreix-figura span{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;border-bottom:1px solid currentColor;font:14px Jost,sans-serif;background:var(--fondo);padding:3px 8px}
+.canvi-nota{position:absolute;max-width:180px;padding:8px 0;border-top:2px solid var(--acento);font:500 17px/1.2 Jost,sans-serif;animation:canvi-entra .35s ease both;background:var(--fondo)}
+.canvi-0{left:2%;top:5%}.canvi-1{right:1%;top:38%}.canvi-2{left:2%;bottom:16%}
+#invisible .invisible-invitacio{font-size:17px;line-height:1.4;margin-bottom:20px}
+#invisible .invisible-comptador{font-size:14px;color:#514c46;margin:12px 0 20px}
+#invisible .tema-text{border-left:2px solid var(--acento);padding-left:15px;min-height:75px}
+@keyframes canvi-entra{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.canvi-nota{font-size:14px;max-width:135px;padding:5px 0}.canvi-0{top:0}.canvi-1{top:40%}.canvi-2{bottom:15%}.descobreix-figura span{font-size:12px}#invisible .invisible-invitacio{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.canvi-nota{animation:none}}
+@media(min-width:651px){.comparacio-directa[data-step="3"] .condicio-escena.lesio{grid-template-rows:48px minmax(0,1fr) 52px}}
+
+.comparacio-directa .figura-escena .porta-escena:disabled{cursor:default;pointer-events:none;opacity:1}
+
+/* La reflexió queda centrada verticalment al costat de la línia. */
+#invisible #tema-text{display:flex;align-items:center;padding-top:10px;padding-bottom:10px}
+
+/* Les notes ocupen els laterals i deixen lliure l’espai de les crosses. */
+.canvi-nota{width:26%;max-width:180px;padding:9px 10px;background:color-mix(in srgb,var(--gris) 45%,var(--fondo));border-radius:3px;font-size:16px;line-height:1.25}
+.canvi-0{left:0;top:3%}
+.canvi-1{right:0;top:3%}
+.canvi-2{left:0;bottom:9%}
+@media(max-width:650px){.canvi-nota{width:24%;font-size:14px;padding:7px;line-height:1.2}.canvi-0,.canvi-1{top:0}.canvi-2{bottom:0}}
+
+/* El panell dret dedica l’espai al cos i al recorregut, sense peu buit. */
+.comparacio-directa .escena-relat{margin-top:18px;height:calc(100svh - 120px);grid-template-rows:32px minmax(180px,1fr) 140px auto}
+.comparacio-directa .condicio-escena{grid-template-rows:56px minmax(0,1fr) auto}
+.comparacio-directa .resultat-condicio{min-height:64px;margin-bottom:8px}
+.comparacio-directa .detall-gest{padding-top:10px;padding-bottom:8px}
+body[data-step="1"] .detall-gest{display:none}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .escena-relat{margin-top:0;height:100%;grid-template-rows:26px minmax(150px,1fr) 100px auto}
+ .comparacio-directa[data-step] .condicio-escena{grid-template-rows:48px minmax(0,1fr) auto}
+ .comparacio-directa .resultat-condicio{min-height:52px;margin-bottom:4px}
+}
+
+/* Una instrucció, una acció i una resposta; la comparació es veu a les figures. */
+.comparacio-directa .escena-cap,
+.comparacio-directa .recorregut,
+.comparacio-directa .detall-gest,
+.comparacio-directa .mans-escena,
+.comparacio-directa .inventari-impacte,
+.comparacio-directa #graons-comptador,
+.comparacio-directa .graons-prova,
+.comparacio-directa .temps-comparats{display:none}
+.comparacio-directa .escena-relat{display:block;padding-top:0}
+.comparacio-directa .comparacio-figures{height:100%;margin-top:0}
+.comparacio-directa .condicio-escena{grid-template-rows:60px minmax(0,1fr) 64px;padding-top:12px}
+.comparacio-directa .resultat-condicio{font-size:18px;font-weight:500;min-height:0;margin:0;padding-top:12px}
+.comparacio-directa .passos-lectura{padding-top:12px;padding-bottom:12px}
+.comparacio-directa .objectes-tria button[data-carry="claus"]{grid-column:1/-1;min-height:0;display:flex;flex-direction:row;align-items:center;gap:12px;padding:8px 10px;background:var(--fondo);border:0;border-bottom:1px solid var(--ratlla)}
+.comparacio-directa .objectes-tria button[data-carry="claus"] .tria-marca{position:static;margin-left:auto}
+.comparacio-directa .objectes-tria button:not([data-carry="claus"]){min-height:94px}
+.comparacio-directa .tria-muletes{margin-top:6px;margin-bottom:12px}
+.comparacio-directa .pas .resposta-accio{padding:10px 12px;border-left:2px solid var(--acento);background:color-mix(in srgb,var(--gris) 30%,var(--fondo));margin:12px 0!important}
+.comparacio-directa .pas .sobre-titol{display:none}
+.comparacio-directa .pas:is(#comencem,#recorregut,#canvi,#invisible,#empatitza) :is(h1,h2){margin-bottom:18px}
+.comparacio-directa .boto-accio{padding:13px 18px;font-size:17px}
+.comparacio-directa .sequencia-porta{margin:8px 0 0}
+.comparacio-directa .sequencia-porta li[hidden]{display:none}
+.comparacio-directa .sequencia-porta li::before{display:none}
+.comparacio-directa .sequencia-porta li{font-size:15px}
+.comparacio-directa #invisible .invisible-invitacio{display:none}
+@media(min-width:651px){.comparacio-directa[data-step="3"] .condicio-escena.lesio{grid-template-rows:60px minmax(0,1fr) 64px}}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{grid-template-rows:43svh minmax(0,1fr)}
+ .comparacio-directa[data-step] .escena-relat{display:block;height:100%;padding-top:8px;padding-bottom:8px}
+ .comparacio-directa[data-step] .condicio-escena{grid-template-rows:52px minmax(0,1fr) 56px}
+ .comparacio-directa[data-step] .resultat-condicio{font-size:16px;min-height:0}
+ .comparacio-directa .objectes-tria button[data-carry="claus"]{flex-wrap:wrap;gap:6px;font-size:14px}
+ .comparacio-directa .objectes-tria button[data-carry="claus"] small{font-size:12px}
+}
+.comparacio-directa .mes-objectes{grid-column:1/-1;font-size:15px;margin-top:3px}
+.mes-objectes summary{cursor:pointer;padding:7px 0;width:fit-content;border-bottom:1px solid currentColor}
+.altres-objectes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.comparacio-directa .sequencia-porta{display:none}
+
+/* Recuperada la comparació anterior de la dreta i els tres graons. */
+.comparacio-directa .escena-relat{display:grid;grid-template-rows:32px minmax(180px,1fr) 140px auto;padding-top:0}
+.comparacio-directa .escena-cap{display:flex}
+.comparacio-directa .recorregut{display:block}
+.comparacio-directa .detall-gest{display:flex}
+body[data-step="1"] .detall-gest{display:none}
+.comparacio-directa .mans-escena{display:block}
+body[data-step="3"] .mans-escena{display:none}
+.comparacio-directa .comparacio-figures{height:auto;margin-top:12px}
+.comparacio-directa .condicio-escena{grid-template-rows:56px minmax(0,1fr) auto}
+.comparacio-directa .resultat-condicio{font-size:16px;font-weight:400;min-height:64px;margin-bottom:8px}
+.comparacio-directa .graons-prova{display:flex;height:64px;margin:6px 0 18px}
+.comparacio-directa #graons-comptador{display:inline}
+.comparacio-directa .temps-comparats{display:grid}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .historia{grid-template-rows:55svh minmax(0,1fr)}
+ .comparacio-directa[data-step] .escena-relat{display:grid;grid-template-rows:26px minmax(150px,1fr) 100px auto}
+ .comparacio-directa[data-step] .condicio-escena{grid-template-rows:48px minmax(0,1fr) auto}
+ .comparacio-directa[data-step] .resultat-condicio{font-size:14px;min-height:52px}
+}
+
+.comparacio-directa .objectes-tria{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.comparacio-directa .objectes-tria{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.comparacio-directa .pas .crossa-fixa{font-size:15px;margin:6px 0 12px;color:var(--texto)}
+
+.comparacio-directa .pas .crossa-fixa{font-size:13px;margin:3px 0 2px;line-height:1.25}
+.comparacio-directa #comencem #inventari-resposta{margin-top:5px!important}
+.comparacio-directa .pas .crossa-fixa{font-size:12px;margin:0;line-height:1.15}
+.comparacio-directa #comencem #inventari-resposta{margin-top:2px!important}
+
+/* La resposta amb franja vermella segueix sempre el subtítol. */
+.comparacio-directa .pas :is(.entradeta,.instruccio-curta)+:is(.resposta-accio,#tema-text){margin:0 0 16px!important}
+
+/* Mateixa escala i espai reservat a la dreta en tots els apartats. */
+.comparacio-directa[data-step] .escena-relat{grid-template-rows:32px minmax(0,1fr) 140px 68px}
+.comparacio-directa[data-step] .condicio-escena:is(.normalitat,.lesio){grid-template-rows:56px minmax(0,1fr) 76px}
+.comparacio-directa[data-step] .comparacio-figures{min-height:0}
+.comparacio-directa[data-step] .resultat-condicio{min-height:0;height:68px;overflow:auto}
+@media(max-width:650px){
+ .comparacio-directa[data-step] .escena-relat{grid-template-rows:26px minmax(0,1fr) 100px 60px}
+ .comparacio-directa[data-step] .condicio-escena:is(.normalitat,.lesio){grid-template-rows:48px minmax(0,1fr) 60px}
+ .comparacio-directa[data-step] .resultat-condicio{height:56px}
+}
+
+#empatitza .jocs-opcions{grid-template-columns:1fr;max-width:260px}
+
+/* Recorregut a la part superior, al costat de la navegació dels passos. */
+.comparacio-directa[data-step] .escena-relat{grid-template-rows:140px 32px minmax(0,1fr) 68px}
+.comparacio-directa .escena-relat>.recorregut{grid-row:1}
+.comparacio-directa .escena-relat>.escena-cap{grid-row:2}
+.comparacio-directa .escena-relat>.comparacio-figures{grid-row:3}
+.comparacio-directa .escena-relat>.detall-gest{grid-row:4}
+@media(max-width:650px){.comparacio-directa[data-step] .escena-relat{grid-template-rows:100px 26px minmax(0,1fr) 60px}}
+
+/* Recorregut superior una mica més compacte. */
+.comparacio-directa .escena-relat>.recorregut{zoom:.88}
+.comparacio-directa[data-step] .escena-relat{grid-template-rows:124px 32px minmax(0,1fr) 68px}
+@media(max-width:650px){.comparacio-directa[data-step] .escena-relat{grid-template-rows:88px 26px minmax(0,1fr) 60px}}
+
+.comparacio-directa .escena-relat>.recorregut{zoom:1;width:min(100%,var(--ample-passos,100%));justify-self:start;transform:scaleY(.88);transform-origin:top left}
+
+/* Mateixa alçada que la barra esquerra, amb el recorregut a tot l’ample dret. */
+.comparacio-directa[data-step] .escena-relat{margin-top:0;height:calc(100svh - 102px);grid-template-rows:var(--altura-passos,76px) 32px minmax(0,1fr) 68px}
+.comparacio-directa .escena-relat>.recorregut{width:100%;zoom:1;transform:none;border-bottom:1px solid var(--ratlla)}
+.comparacio-directa .recorregut .lectura-recorregut{display:none}
+.comparacio-directa .recorregut .linia-recorregut{top:0;height:48px}
+.comparacio-directa .recorregut .punt-0,.comparacio-directa .recorregut .punt-3{top:24px}
+.comparacio-directa .recorregut .punt-1{top:11px}
+.comparacio-directa .recorregut .punt-2{top:5px}
+.comparacio-directa .recorregut .punt{font-size:12px;gap:4px}
+.comparacio-directa .recorregut .node{width:24px;height:24px;font-size:11px}
+.comparacio-directa .recorregut .punt-2>span:last-child{position:static}
+@media(max-width:650px){.comparacio-directa[data-step] .escena-relat{height:100%;grid-template-rows:var(--altura-passos,56px) 26px minmax(0,1fr) 60px}.comparacio-directa .recorregut .linia-recorregut{height:34px}.comparacio-directa .recorregut .punt-0,.comparacio-directa .recorregut .punt-3{top:13px}.comparacio-directa .recorregut .punt-1{top:4px}.comparacio-directa .recorregut .punt-2{top:0}.comparacio-directa .recorregut .punt{font-size:11px;gap:2px}.comparacio-directa .recorregut .node{width:21px;height:21px}}
+
+.comparacio-directa .escena-relat>.escena-cap{display:none}
+.comparacio-directa[data-step] .escena-relat{grid-template-rows:var(--altura-passos,76px) 0 minmax(0,1fr) 68px}
+@media(max-width:650px){.comparacio-directa[data-step] .escena-relat{grid-template-rows:var(--altura-passos,56px) 0 minmax(0,1fr) 60px}}
+
+.comparacio-directa .graons-prova{gap:0}
+.comparacio-directa .graons-prova span{width:33.333%;flex:1 1 0}
+.comparacio-directa .graons-prova span+span{border-left:0}
+
+/* Un sol clic: farciment progressiu independent per a cada condició. */
+.comparacio-directa .graons-prova>[data-stair]{position:relative;isolation:isolate;overflow:hidden;background:transparent!important;box-shadow:none!important;color:var(--texto);transition:none}
+.graons-prova>[data-stair]::before,.graons-prova>[data-stair]::after{content:"";position:absolute;left:0;right:0;height:50%;z-index:0;transform-origin:left center}
+.graons-prova>[data-stair]::before{top:0;background:var(--texto);transform:scaleX(var(--fill-normalitat,0))}
+.graons-prova>[data-stair]::after{bottom:0;background:var(--acento);transform:scaleX(var(--fill-lesio,0))}
+.numero-grao{position:relative;z-index:1;display:inline-block;font:inherit;font-weight:400;background:var(--fondo);padding:3px 4px}
+#fer-pas:disabled{cursor:default;opacity:1}
+
+.comparacio-directa .graons-prova>[data-stair]{align-items:flex-end}
+
+.comparacio-directa .graons-prova .numero-grao{background:transparent;padding:0}
+
+.comparacio-directa .graons-prova .numero-grao.sobre-relleno{color:#fff}
+.comparacio-directa .graons-prova .numero-grao.sobre-relleno{text-shadow:0 0 1px var(--texto)}
+.comparacio-directa .graons-prova .numero-grao,
+.comparacio-directa .graons-prova .numero-grao.sobre-relleno{color:#888;text-shadow:none}
+
+.modes-capcalera{justify-self:end;display:flex;gap:8px;align-items:center}
+.modes-capcalera a{display:block;border:1px solid var(--texto);padding:8px 13px;font-size:14px;line-height:1.2;white-space:nowrap}
+.modes-capcalera a[aria-current="page"]{background:var(--texto);color:var(--fondo)}
+.modes-capcalera a:hover{background:var(--secundario);color:var(--texto)}
+@media(max-width:650px){.comparacio-directa .capcalera{grid-template-columns:1fr auto}.comparacio-directa .comparacio-lema{display:none}.modes-capcalera a{font-size:13px;padding:7px 10px}}
+
+body[data-step="1"] .resultat-condicio{visibility:hidden}
+
+/* Fletxes de navegació fixes al costat del contingut, separades de les accions. */
+.comparacio-directa .relat{position:relative;padding-bottom:72px}
+.comparacio-directa .pas .pas-seguent{display:none!important}
+.fletxes-passos{position:absolute;bottom:12px;left:0;right:3vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none;background:var(--fondo);padding-top:8px;z-index:6}
+.fletxes-passos button{position:relative;display:grid;place-items:center;width:48px;height:44px;background:transparent;border:0;color:var(--texto);font:32px/1 Jost,sans-serif;pointer-events:auto}
+#pas-seguent{margin-left:auto}
+.fletxes-passos button:disabled{opacity:.22;cursor:not-allowed}
+.fletxa-etiqueta{position:absolute;bottom:calc(100% + 6px);font:14px/1.2 Jost,sans-serif;padding:5px 8px;background:var(--texto);color:var(--fondo);opacity:0;visibility:hidden;white-space:nowrap;pointer-events:none}
+.fletxes-passos button:not(:disabled):is(:hover,:focus-visible) .fletxa-etiqueta{opacity:1;visibility:visible}
+.passos-lectura button:disabled,.recorregut .punt:disabled{opacity:.35;cursor:not-allowed}
+.nomes-lectors{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:650px){.comparacio-directa .relat{padding-bottom:62px}.fletxes-passos{left:5vw;right:5vw;bottom:6px}.fletxes-passos button{height:40px}}
+
+.fletxes-passos button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--texto);font-size:28px}
+#pas-seguent{background:var(--texto);color:var(--fondo)}
+#pas-anterior{background:var(--fondo);color:var(--texto)}
+.fletxes-passos button[hidden]{display:none!important}
+
+/* Círculo que se despliega suavemente en una píldora al pasar el cursor. */
+.fletxes-passos button{display:flex;justify-content:flex-start;align-items:center;width:38px;height:38px;border-radius:22px;border-width:1px;font-size:23px;padding:0;gap:0;overflow:hidden;transition:width .25s ease}
+.fletxes-passos button>span:first-child{display:grid;place-items:center;flex:0 0 36px;height:36px}
+#pas-seguent{flex-direction:row-reverse}
+.fletxes-passos .fletxa-etiqueta{position:static;bottom:auto;display:block;max-width:0;opacity:0;visibility:hidden;padding:0;background:transparent;color:inherit;font:14px/1 Jost,sans-serif;overflow:hidden;transition:max-width .25s ease,opacity .18s ease;white-space:nowrap}
+.fletxes-passos button:not(:disabled):is(:hover,:focus-visible){width:116px}
+.fletxes-passos button:not(:disabled):is(:hover,:focus-visible) .fletxa-etiqueta{max-width:78px;opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.fletxes-passos button,.fletxes-passos .fletxa-etiqueta{transition:none}}
+.fletxes-passos{bottom:24px}
+@media(max-width:650px){.fletxes-passos{bottom:18px}}
+
+.comparacio-directa .graons-prova .numero-grao,
+.comparacio-directa .graons-prova .numero-grao.sobre-relleno{color:var(--texto);-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:none}
+.comparacio-directa .graons-prova .numero-grao{letter-spacing:2px}
+
+.comparacio-directa .suport-dibuix:not(.suport-segon){left:75%}
+
+/* Crossa d’avantbraç: braçalet, empunyadura, tub i contera. */
+.comparacio-directa .suport-dibuix:not(.suport-segon){width:28px;border-left:0;transform:rotate(7deg);background:linear-gradient(var(--acento),var(--acento)) 12px 20px/4px calc(100% - 25px) no-repeat}
+.comparacio-directa .suport-dibuix:not(.suport-segon)::before{content:"";position:absolute;left:2px;top:-11px;width:23px;height:27px;border:4px solid var(--acento);border-top-width:5px;border-radius:10px 10px 7px 7px;box-sizing:border-box}
+.comparacio-directa .suport-dibuix:not(.suport-segon) span{position:absolute;left:-9px;top:24%;width:26px;height:7px;border:0;background:var(--acento);border-radius:3px}
+.comparacio-directa .suport-dibuix:not(.suport-segon)::after{content:"";position:absolute;left:8px;bottom:0;width:12px;height:10px;background:var(--texto);border-radius:3px 3px 2px 2px}
+
+.claus-cercle{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--texto);border-radius:50%;background:var(--fondo);pointer-events:none}
+.claus-cercle svg{width:28px;height:28px;fill:var(--secundario);stroke:var(--texto);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.comparacio-directa #comencem p.crossa-fixa{font-size:12px!important;line-height:1.35;margin:5px 0 0!important;color:#514c46}
+.comparacio-directa #comencem p.crossa-fixa{font-size:14px!important;line-height:1.4}
+
+.comparacio-directa .recorregut .punt .node,
+.comparacio-directa .recorregut .punt[aria-pressed="true"] .node{width:24px;height:24px;transform:none}
+@media(max-width:650px){.comparacio-directa .recorregut .punt .node,.comparacio-directa .recorregut .punt[aria-pressed="true"] .node{width:21px;height:21px}}
+
+/* Traçat redibuixat per a la franja, sense escalar-lo verticalment. */
+.comparacio-directa .recorregut .linia-recorregut{top:0;height:80px}
+.comparacio-directa .recorregut .linia-recorregut path{vector-effect:non-scaling-stroke;stroke-width:2}
+.comparacio-directa .recorregut .punt-0,.comparacio-directa .recorregut .punt-3{top:33px}
+.comparacio-directa .recorregut .punt-1,.comparacio-directa .recorregut .punt-2{top:6px}
+.comparacio-directa[data-step] .escena-relat{grid-template-rows:max(84px,var(--altura-passos,76px)) 0 minmax(0,1fr) 68px}
+@media(max-width:650px){.comparacio-directa[data-step] .escena-relat{grid-template-rows:84px 0 minmax(0,1fr) 60px}.comparacio-directa .recorregut .punt-0,.comparacio-directa .recorregut .punt-3{top:34px}.comparacio-directa .recorregut .punt-1,.comparacio-directa .recorregut .punt-2{top:7px}}
+
+.comparacio-directa #comencem #inventari-resposta{display:flex;align-items:center;gap:12px}
+.clau-resposta{width:26px;height:26px;flex:0 0 26px;fill:var(--secundario);stroke:var(--texto);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* Porta, crossa i clau en espais diferents durant el punt 03. */
+.comparacio-directa[data-step="2"] .capa-figura{transform:translateX(-8%)}
+.comparacio-directa[data-step="2"] .suport-dibuix:not(.suport-segon){left:67%}
+.comparacio-directa[data-step="2"] .figura-escena .porta-escena{right:0;width:20%}
+.comparacio-directa[data-step="2"] .claus-cercle{left:8px;right:auto;top:32px}
+
+.comparacio-directa[data-step="0"] .claus-cercle{left:5%;right:auto;top:calc(10% + 24px)}
+.comparacio-directa[data-step="0"] .claus-cercle{left:3%;top:calc(10% + 17px)}
+.comparacio-directa[data-step="0"] .claus-cercle{top:calc(10% + 5px)}
+.comparacio-directa[data-step="0"] .claus-cercle{left:0;top:calc(10% - 3px)}
+
+/* Resultats sota les figures sense una franja buida tan alta. */
+.comparacio-directa[data-step] .condicio-escena:is(.normalitat,.lesio){grid-template-rows:56px minmax(0,1fr) 48px}
+.comparacio-directa[data-step] .resultat-condicio{height:auto;min-height:0;margin:0;padding-top:6px;line-height:1.3;overflow:visible}
+@media(max-width:650px){.comparacio-directa[data-step] .condicio-escena:is(.normalitat,.lesio){grid-template-rows:48px minmax(0,1fr) 40px}.comparacio-directa[data-step] .resultat-condicio{height:auto;padding-top:5px}}
+
+.comparacio-directa[data-step] .claus-cercle{left:0;right:auto;top:calc(10% - 3px)}
+
+/* Traçat sempre complet, sense el patró de guions de l’animació antiga. */
+.comparacio-directa .recorregut .cami-actiu{stroke-dasharray:none;stroke-dashoffset:0}
+
+/* Comparació de les escales: temps, recorregut i una única acció. */
+.comparacio-directa #recorregut .temps-comparats{margin:4px 0 18px;padding:12px 0;gap:24px}
+.comparacio-directa #recorregut .temps-comparats>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 10px}
+.comparacio-directa #recorregut .temps-comparats strong{font-size:36px;grid-column:2;grid-row:1/3;line-height:1.1}
+.comparacio-directa #recorregut .temps-comparats small{font-size:14px}
+.comparacio-directa #recorregut .graons-prova{width:100%;max-width:none;height:96px;margin:0 auto 18px}
+.comparacio-directa #recorregut #graons-comptador{display:none}
+.comparacio-directa #recorregut .accions-fila{justify-content:center;margin:0 0 18px}
+.comparacio-directa #recorregut #fer-pas{min-width:220px;max-width:100%;text-align:center}
+.comparacio-directa #recorregut .perque-gest{margin-top:0;padding-top:8px;border-top:1px solid var(--ratlla)}
+.comparacio-directa #recorregut .perque-gest summary{border:0}
+@media(max-width:650px){.comparacio-directa #recorregut .temps-comparats{gap:16px}.comparacio-directa #recorregut .temps-comparats strong{font-size:30px}.comparacio-directa #recorregut .graons-prova{height:82px}}
+
+.comparacio-directa .recorregut .cami-actiu{vector-effect:none;transition:stroke-dashoffset .2s linear}
+
+/* Temps amb jerarquia senzilla i acció més discreta. */
+.comparacio-directa #recorregut .temps-comparats{padding:10px 0;margin-bottom:16px;gap:24px}
+.comparacio-directa #recorregut .temps-comparats>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.comparacio-directa #recorregut .temps-comparats strong{font-family:Jost,sans-serif;font-weight:500;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:0}
+.comparacio-directa #recorregut .temps-comparats small{font-size:13px;color:#625c56}
+.comparacio-directa #recorregut #fer-pas{min-width:0;width:auto;padding:8px 13px;font-size:15px;line-height:1.25}
+.comparacio-directa #recorregut .accions-fila{margin-bottom:12px}
+
+/* Portes amb proporció més realista respecte al cos. */
+.comparacio-directa[data-step="2"] .figura-escena .porta-escena{width:29%;right:-1%;top:0;bottom:5%}
+.comparacio-directa[data-step="2"] .capa-figura{transform:translateX(-13%)}
+.comparacio-directa[data-step="2"] .suport-dibuix:not(.suport-segon){left:59%}
+.comparacio-directa[data-step="2"] .porta-marc{border-width:3px}
+@media(max-width:650px){.comparacio-directa[data-step="2"] .figura-escena .porta-escena{width:30%;right:0}.comparacio-directa[data-step="2"] .suport-dibuix:not(.suport-segon){left:57%}}
+
+/* Accions inequívocament premibles, diferents de les fletxes de navegació. */
+.comparacio-directa .boto-accio{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--secundario);border:1.5px solid var(--texto);box-shadow:3px 3px 0 var(--texto);font-weight:500;cursor:pointer}
+.comparacio-directa .boto-accio::before{content:"";width:16px;height:20px;flex-shrink:0;background:currentColor;clip-path:polygon(5% 0,95% 58%,57% 63%,78% 96%,61% 100%,41% 68%,16% 95%)}
+.comparacio-directa .boto-accio:not(:disabled):hover{background:var(--secundario);transform:translateY(-1px);box-shadow:3px 4px 0 var(--texto)}
+.comparacio-directa .boto-accio:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--texto)}
+.comparacio-directa .boto-accio:disabled{box-shadow:none;cursor:wait}
+.comparacio-directa #fer-pas.continua-lesio,.comparacio-directa #obrir-porta.continua-lesio{background:var(--acento);color:var(--fondo)}
+.comparacio-directa .objectes-tria button{border:1.5px solid var(--texto)}
+.comparacio-directa .objectes-tria button:hover{box-shadow:2px 2px 0 var(--texto)}
+.comparacio-directa .objectes-tria .tria-marca{font-size:22px;font-weight:500}
+.ajuda-navegacio{font:13px/1.3 Jost,sans-serif;color:#514c46;max-width:65%;padding:0 10px;pointer-events:none}
+@media(max-width:650px){.ajuda-navegacio{font-size:12px;max-width:65%}}
+.ajuda-navegacio{display:none}
+
+.comparacio-directa .boto-accio,
+.comparacio-directa #recorregut #fer-pas{width:fit-content;max-width:100%;min-width:0;align-self:flex-start;padding:7px 12px;font-size:15px;line-height:1.25;gap:8px;box-shadow:2px 2px 0 var(--texto)}
+.comparacio-directa .boto-accio::before{width:12px;height:15px}
+.comparacio-directa .boto-accio:not(:disabled):hover{box-shadow:2px 3px 0 var(--texto)}
+.comparacio-directa #invisible #descobrir-gest{width:fit-content}
+
+/* El missatge de la porta no desplaça el botó quan canvia de llargada. */
+.comparacio-directa #canvi #porta-resposta{height:110px;min-height:110px;max-height:110px;display:flex;align-items:center;overflow-y:auto;box-sizing:border-box}
+@media(max-width:650px){.comparacio-directa #canvi #porta-resposta{height:126px;min-height:126px;max-height:126px}}
+
+/* 04: cartes que es poden girar lliurement i tornar a barrejar. */
+.cartes-canvis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 16px;flex-shrink:0}
+.carta-canvi{height:200px;padding:0;border:0;background:none;color:var(--texto);perspective:850px;cursor:pointer;text-align:left}
+.carta-interior{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.carta-canvi.girada .carta-interior{transform:rotateY(180deg)}
+.carta-cara{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:13px;border:1.5px solid var(--texto);border-radius:8px;backface-visibility:hidden;box-shadow:3px 4px 0 var(--gris)}
+.carta-tapada{background:var(--secundario)}
+.carta-revelada{background:var(--fondo);transform:rotateY(180deg)}
+.carta-numero{font:400 25px/1 Anton,sans-serif}
+.carta-domino{align-self:center;display:block;text-align:center;border:2px solid currentColor;border-radius:4px;padding:8px 14px;font-size:18px;line-height:1.6;position:relative}
+.carta-domino::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid currentColor}
+.carta-pista{font:12px/1.2 Jost,sans-serif}
+.carta-categoria{font:11px/1.2 Jost,sans-serif;letter-spacing:.07em;color:var(--acento)}
+.carta-titol{font:400 19px/1.15 Anton,sans-serif;text-transform:uppercase;overflow-wrap:normal}
+.carta-canvi:not(.girada):hover .carta-interior{transform:translateY(-4px) rotateZ(-2deg)}
+.carta-activa .carta-revelada{border-color:var(--acento)}
+.rebarrejar-cartes{align-self:flex-start;border:0;border-bottom:1px solid currentColor;background:none;padding:4px 0;font:14px Jost,sans-serif;color:var(--texto);cursor:pointer}
+.rebarrejar-cartes[hidden]{display:none}
+#invisible .invisible-comptador{font-size:14px;margin:10px 0 14px}
+@media(max-width:650px){.cartes-canvis{gap:7px}.carta-canvi{height:185px}.carta-cara{padding:10px}.carta-titol{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.carta-interior{transition:none}.carta-canvi:not(.girada):hover .carta-interior{transform:none}}
+.comparacio-directa .recorregut .linia-recorregut .cami-actiu{vector-effect:none}
+
+.cartes-canvis{gap:9px}.carta-canvi{height:158px}.carta-cara{padding:10px}.carta-titol{font-size:18px}.carta-domino{padding:4px 11px;font-size:15px;line-height:1.35}.carta-numero{font-size:22px}
+
+/* Punts reals: cada carta suma el seu número entre les dues meitats. */
+.carta-domino{display:grid;grid-template-rows:1fr 1fr;width:38px;height:68px;padding:0;border:2px solid currentColor;border-radius:4px}
+.carta-domino::after{display:none}
+.domino-meitat{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:4px;gap:1px}
+.domino-meitat+.domino-meitat{border-top:1px solid currentColor}
+.punt-domino{width:5px;height:5px;border-radius:50%;background:var(--texto);justify-self:center;align-self:center}
+.lloc-1{grid-area:1/1}.lloc-5{grid-area:2/2}.lloc-9{grid-area:3/3}
+body[data-step="3"] .canvis-figura{display:none}
+
+.comparacio-directa .accions-fila,
+.comparacio-directa #recorregut .accions-fila{justify-content:flex-start}
+.comparacio-directa .boto-accio,
+.comparacio-directa #recorregut #fer-pas,
+.comparacio-directa .rebarrejar-cartes{align-self:flex-start;margin-left:0;margin-right:auto}
+.comparacio-directa .solucions-porta{justify-content:flex-start}
+
+.avanc-portes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:16px 0 8px}
+.casella-porta{border:1px solid var(--ratlla);padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:15px}
+.casella-porta strong{font-weight:500;font-variant-numeric:tabular-nums}
+.casella-porta progress{grid-column:1/-1;width:100%;height:5px;border:0;background:var(--gris);appearance:none}
+.casella-porta progress::-webkit-progress-bar{background:var(--gris)}
+.casella-porta progress::-webkit-progress-value{background:var(--texto)}
+.casella-lesio progress::-webkit-progress-value{background:var(--acento)}
+.casella-porta progress::-moz-progress-bar{background:var(--texto)}
+.casella-lesio progress::-moz-progress-bar{background:var(--acento)}
+
+.comparacio-directa #canvi #porta-resposta{display:none!important}
+.comparacio-directa #canvi .pas-porta-detall{grid-column:1/-1;font-size:15px!important;line-height:1.35;margin:3px 0 0!important;min-height:44px;color:var(--texto)}
+.avanc-portes{align-items:stretch}
+.casella-porta{align-content:start}
+
+/* Composició de les escales estable en iniciar, animar i repetir. */
+.comparacio-directa #recorregut #escales-resposta{height:72px;min-height:72px;max-height:72px;display:flex;align-items:center;overflow-y:auto;box-sizing:border-box}
+.comparacio-directa #recorregut #fer-pas{width:270px;min-width:270px;max-width:100%;height:38px;min-height:38px;white-space:nowrap;box-sizing:border-box;transform:none}
+.comparacio-directa #recorregut #fer-pas:not(:disabled):hover{transform:none}
+.comparacio-directa #recorregut .temps-comparats strong{min-width:5ch;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.comparacio-directa #recorregut #escales-resposta{height:84px;min-height:84px;max-height:84px}.comparacio-directa #recorregut #fer-pas{width:260px;min-width:0}}
+
+.comparacio-directa[data-step="2"] .resultat-condicio{visibility:hidden;border:0}
+
+/* Espais fixos en les sis cartes, independentment del text revelat. */
+.comparacio-directa #invisible{scrollbar-gutter:stable}
+.comparacio-directa #invisible #tema-text{height:120px;min-height:120px;max-height:120px;box-sizing:border-box;overflow-y:auto;flex-shrink:0}
+.comparacio-directa #invisible .cartes-canvis{grid-auto-rows:158px;flex-shrink:0}
+.comparacio-directa #invisible .carta-canvi{height:158px;min-height:158px}
+.comparacio-directa #invisible #descobrir-gest{height:30px;min-height:30px;box-sizing:border-box}
+.comparacio-directa #invisible #descobrir-gest[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+
+/* Sis cartes completes dins del panell, sense espai buit reservat de més. */
+@media(min-width:651px){
+ .comparacio-directa #invisible{display:grid;grid-template-rows:auto auto 88px minmax(192px,1fr) 26px 18px 18px;gap:8px;padding-top:12px;padding-bottom:8px;scrollbar-gutter:auto}
+ .comparacio-directa #invisible[hidden]{display:none}
+ .comparacio-directa #invisible h2{margin:0!important}
+ .comparacio-directa #invisible .instruccio-curta{margin:0!important}
+ .comparacio-directa #invisible #tema-text{height:88px;min-height:88px;max-height:88px;margin:0!important;padding-top:7px;padding-bottom:7px;font-size:15px!important;line-height:1.3}
+ .comparacio-directa #invisible .cartes-canvis{height:100%;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto;margin:0;gap:8px}
+ .comparacio-directa #invisible .carta-canvi{height:100%;min-height:0}
+ .comparacio-directa #invisible .carta-cara{padding:8px}
+ .comparacio-directa #invisible .carta-titol{font-size:17px}
+ .comparacio-directa #invisible .carta-numero{font-size:20px}
+ .comparacio-directa #invisible .carta-domino{height:44px;width:28px}
+ .comparacio-directa #invisible .domino-meitat{padding:2px;gap:0}
+ .comparacio-directa #invisible .punt-domino{height:4px;width:4px}
+ .comparacio-directa #invisible .carta-revelada .carta-pista{display:none}
+ .comparacio-directa #invisible #descobrir-gest{height:26px;min-height:26px;padding:2px 0;margin:0}
+ .comparacio-directa #invisible .invisible-comptador,.comparacio-directa #invisible .nota-petita{margin:0!important;line-height:18px}
+}
+@media(min-width:651px){.comparacio-directa #invisible{grid-template-rows:auto auto 80px minmax(180px,1fr) 26px 18px 18px;gap:6px}.comparacio-directa #invisible #tema-text{height:80px;min-height:80px;max-height:80px}}
+
+@media(min-width:651px){.comparacio-directa #invisible{grid-template-rows:auto auto 80px minmax(180px,1fr) 18px 18px}}

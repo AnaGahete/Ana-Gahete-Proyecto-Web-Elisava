@@ -80,3 +80,14 @@ La paleta y las fuentes locales se centralizan en `theme.css`, compartido por `i
 - Comparar los recorridos con el contexto necesario y explicar el sentido simbólico de las mecánicas.
 - Tomar ideas de los referentes documentados y desarrollar una identidad propia.
 - Seguir el procedimiento de continuidad de `.agents/skills/continuidad-elisava/SKILL.md` al retomar o cerrar una sesión.
+
+
+### 2026-12-09 — Nueva dirección tipográfica
+Ana solicita cambiar las tipografías a un estilo Arial Black. La web activa usa ahora Arial Black con peso 900 y respaldo Arial sans-serif en título, frase y controles. Sustituye la elección anterior de Krona One e Inria Sans para estas pantallas. La animación de piezas obtiene la fuente del estilo calculado, por lo que también forma las letras con la nueva tipografía. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Viento rápido, segunda pantalla cerrada y título condensado
+Viento adelantado a 600 ms, impacto a 1.050 ms y propagación de caída cada 45 ms. Los fragmentos bajan durante el desplazamiento y forman el título. Al completar la bajada, la introducción sale del flujo de la página: no se puede volver subiendo; recargar restaura la primera pantalla. Ajustadas las coordenadas del lienzo para mantener la continuidad visual al retirar el primer scroll. Figura situada a la izquierda. Título en Anton mayúscula, una alternativa libre de aspecto alto, grueso y condensado próxima a la referencia Druk, almacenada con su licencia OFL en assets; frase y controles conservan Arial Black. Se mantiene #F3F0EA. Verificados viento temprano, piezas en tránsito, bloqueo físico por altura de página, figura izquierda, fuente cargada y ajuste móvil sin solapamiento visible ni desbordamiento. Cambios exclusivamente locales, sin GitHub.
+
+### 2026-12-12 — Sistema visual vigente
+La interfaz actual usa Anton para títulos y marca, y Jost para textos y controles; Jost 200 para el subtítulo de portada. Estas elecciones sustituyen los estilos tipográficos iniciales en las pantallas rediseñadas. Se conserva la paleta de cinco colores. Las páginas activas son index.html, experiencia.html y joc.html; en-proces.html mantiene compatibilidad mediante redirección. Ana autoriza publicar esta versión local en GitHub.

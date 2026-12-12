@@ -62,6 +62,14 @@ Por último, debo decidir cómo integrar la investigación personal inicial dent
 En definitiva, Efecte Dominó busca utilizar el diseño, la gamificación, la narrativa visual y los datos como herramientas de sensibilización. No quiero crear un videojuego únicamente para entretener, sino una experiencia que permita al usuario reflexionar sobre la movilidad, la autonomía y las dificultades invisibles de una recuperación física.
 
 
+## Nueva dirección local desde el 9-12-2026
+
+Ana ha pedido comenzar de cero la experiencia web y mantener la paleta y las tipografías. La entrada actual muestra una figura pixelada de cuerpo completo basada en la fotografía de Ana, con sudadera, pantalones cortos, zapatillas y férula. El espejo y el móvil se han eliminado de la imagen preparada y el rostro está simplificado sin rasgos definidos. La figura roja gira 360 grados con la férula destacada en oscuro, siguiendo la nueva referencia de vídeo facilitada el 9-12-2026. Las vistas laterales y trasera se han reconstruido visualmente a partir de la única fotografía suministrada.
+
+La página incluye el título del proyecto, la etiqueta «El meu procés» y un control para pausar y reanudar la animación. La preferencia de movimiento reducido inicia la composición en pausa. La nueva entrada se implementa en `index.html`, `style.css` y `script.js`, con las fuentes y colores de `theme.css`. La imagen editada de cuatro vistas está en `assets/ana-recovery-turnaround.png` y los datos del volumen pixelado en `assets/ana-body-model.js`.
+
+Por indicación expresa de Ana, este trabajo se realiza en la carpeta local. La publicación y sincronización con GitHub quedan sujetas a su próxima indicación. Se ha guardado una copia local de la portada anterior antes de sustituirla.
+
 ## Estado técnico actualizado a 24-11-2026
 
 El texto anterior recoge la definición del proyecto facilitada por Ana. La versión visible actual se compone de dos scrolls y una pantalla provisional para los futuros niveles.
@@ -157,3 +165,199 @@ Cuatro movimientos:
 - Navegación mostrada: INICI, PREGUNTA, DADES, REFERENTS, NARRATIVA, CONCLUSIONS, CONCEPTE.
 - Tarjetas redondeadas, composiciones tipográficas grandes y dominós como motivo visual.
 - Son referencias observadas en la investigación, no un diseño final técnicamente implementado.
+
+
+### Dirección vigente — 9 de diciembre, corrección del retrato
+La entrada conserva los cuatro objetos giratorios: muleta, férula, cama de hospital y reloj de arena. El retrato de Ana aparece en una segunda sección al bajar. Referente confirmado: https://www.pinterest.com/pin/835136324704106795/ . Tratamiento de silueta roja plana con píxeles grandes y huecos, sin sombreado volumétrico ni espejo o teléfono. La figura gira; sus vistas no visibles en la foto son una reconstrucción aproximada. Se mantienen los colores y tipografías establecidos. Trabajo exclusivamente local, sin publicación ni cambios en GitHub. Esta decisión sustituye la colocación anterior del retrato en la entrada.
+
+
+### 2026-12-09 — Introducción conjunta con acceso al terminar
+- Nueva petición de Ana: reunir objetos y retrato en la animación inicial y mostrar un botón cuando termine la primera muestra, manteniendo el movimiento de fondo. Sustituye la decisión anterior de mostrar el retrato únicamente en el segundo scroll.
+- Referente revisado: https://www.pinterest.com/pin/170503535889171638/ (3D 2D pixel motion).
+- Secuencia de cinco figuras: muleta, férula, cama de hospital, reloj de arena y figura de Ana. Píxeles rojos sobre fondo crema, rotación y dispersión por la pantalla entre figuras.
+- Tras 16 segundos de reproducción aparece «Entrar», que lleva a la sección «El meu procés». La animación continúa en bucle mientras la entrada siga visible. Se mantienen los controles de pausa y la opción «Saltar la introducció»; con movimiento reducido el acceso es inmediato.
+- Comprobación en navegador: botón oculto al inicio y visible al completar, figura personal incluida, giro continúa tras desbloquear, destino existente, sin desbordamiento horizontal en escritorio. Revisión visual móvil a 530 px.
+- Copia previa conservada en backup-abans-intro-unificada. Archivos cambiados: index.html, script.js y style.css. Cambios exclusivamente locales, sin GitHub.
+
+
+### 2026-12-09 — Píxeles permanentes en toda la entrada
+A petición de Ana, la pantalla mantiene un campo continuo de píxeles en movimiento durante toda la secuencia, incluidos los momentos en que las figuras están formadas y después de aparecer Entrar. Ondas y desplazamientos suaves varían la trama, conservando el rojo y el fondo aprobados. Se protege la lectura de los textos con fondo crema. Verificación visual en navegador y comprobación de unos 7.100 píxeles de fondo presentes durante la figura, botón desbloqueado y giro posterior. Cambio local en script.js y style.css; sin publicación.
+
+
+### 2026-12-09 — Figuras negras y mancuerna
+Ana solicita píxeles negros para las figuras y sustituir la cama de hospital por una mancuerna («Manuella» en catalán). Aplicado a las figuras de la introducción y al retrato del segundo scroll; el campo continuo de fondo conserva el rojo. Actualizadas las etiquetas accesibles. Revisada visualmente la mancuerna en navegador. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Píxeles negros sueltos y transformación fluida
+Añadidos 95 píxeles negros flotantes al campo rojo permanente. Sustituida la dispersión a una nube común por correspondencias estables entre partículas de figuras consecutivas. Cada transformación dura 1,3 segundos y combina desfases suaves con trayectorias curvas, onduladas, torsión o expansión, variando entre transiciones. El giro termina suavemente antes de la transformación; se conserva la posición de cada partícula al pasar al siguiente objeto. Comprobados los cinco límites de cambio en navegador: menos del 0,007 % de píxeles cambian bruscamente entre ambos lados del límite. Botón, figura personal y ajuste al ancho verificados. Cambios exclusivamente locales en script.js.
+
+
+### 2026-12-09 — Conceptos junto a las figuras
+Etiquetas solicitadas por Ana: muleta → «Dificultat de moviment»; férula → «Limitació»; mancuerna → «Rehabilitació»; reloj de arena → «Allargada de recuperació»; figura personal → «Com afecta la persona». Cada concepto aparece en una posición diferente, con ajustes móviles y fondo crema para legibilidad. Las etiquetas siguen visibles en los ciclos posteriores a la aparición de Entrar. Revisión visual en navegador; cambios exclusivamente locales.
+
+
+### 2026-12-09 — Texto de partículas y volumen en todos los objetos
+Quitado el fondo y el borde de los conceptos. Las letras se rasterizan con Inria Sans y se dibujan como partículas negras que se desplazan y reconstruyen el siguiente concepto en su nueva posición. Se conserva el párrafo como alternativa accesible. Añadidas superficies delanteras, traseras y laterales a los cuatro objetos, con perspectiva, inclinación, orden de profundidad y variación de opacidad en negro. Son volúmenes estilizados extruidos, no modelos fotorrealistas; la figura personal mantiene su volumen reconstruido. Revisado en navegador el texto sin fondo, la figura, el desbloqueo del botón y la continuidad del movimiento. Cambios locales en script.js y style.css, sin GitHub.
+
+
+### 2026-12-09 — Reinicio visual: fila de dominós
+Ana solicita descartar toda la propuesta visual anterior y dejar una web blanca. Nueva entrada: fila horizontal de piezas negras estrechas, inspiradas en su referencia adjunta, que se desliza desde la derecha y se detiene manteniendo todas las piezas de pie. Sin caída, títulos, botones ni secciones anteriores en la página activa. Implementación solo HTML/CSS con adaptación móvil y movimiento reducido. Copia anterior conservada en /Users/anagahete/.codex/visualizations/2026/11/18/01a1ee7c-e8e6-7652-83a8-fb7eeb1705ce/backup-abans-domino-115756. Trabajo local, sin GitHub.
+
+
+### 2026-12-09 — Esquiador y caída en cadena
+Piezas rectangulares negras puras, sin caras grises. Después de entrar la fila, una figura vectorial de persona esquiando baja desde arriba con una trayectoria curva hasta el extremo izquierdo. El contacto activa una caída secuencial hacia la derecha, con giro alrededor de la base. La figura continúa su descenso. Distribución adaptable al ancho y alternativa estática para movimiento reducido. Comprobados cero dominós caídos antes del contacto y las 38 piezas caídas al terminar en escritorio, sin desbordamiento horizontal. Implementación local en index.html, style.css y script.js, sin GitHub.
+
+
+### 2026-12-09 — Frenada con nieve, sin choque
+Referencia de movimiento facilitada por Ana: pin.it/33otZRLpk (silueta animada de surf sobre blanco). Adaptada a esquí: descenso con curvas sucesivas, esquís paralelos, huellas dobles y pequeños abanicos de nieve al girar. Frenada final por encima de la fila; el esquiador se detiene sin contacto. El abanico final de nieve alcanza la primera pieza 600 ms después de iniciarse y activa la caída en cadena. Comprobados cero piezas caídas antes de la llegada de nieve y 38 al final en escritorio, 260 partículas de nieve durante el impacto y una separación visual de unos 42 px entre esquiador y fila. La animación conserva pausa al ocultar la pestaña y alternativa de movimiento reducido. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Animación articulada del esquiador
+Sustituida la figura rígida y la rotación global por un esqueleto vectorial de piernas y brazos de dos segmentos. Rodillas y codos calculados con cinemática inversa de longitudes constantes; cadera y torso flexionan al cambiar de apoyo y durante la frenada, con contramovimiento de cabeza, brazos y bastones. Esquís paralelos con inclinación leve independiente. El esquiador sigue la trayectoria sin girar como una pieza entera. Verificadas 21 posturas distintas y longitudes de pierna con error menor de 0,01 unidades del dibujo; se conserva separación de la fila, nieve y caída posterior. Revisión visual en navegador y comprobación móvil. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Viento y fila de borde a borde
+Ana descarta el esquiador. Retirados figura, nieve y huellas de la página activa. La fila de piezas rectangulares negras ocupa todo el ancho, entra desde la derecha y una ráfaga dibujada con líneas curvas provoca la caída en cadena de izquierda a derecha. Fondo blanco, sin textos ni controles añadidos. Se mantienen movimiento reducido y pausa en segundo plano. Verificados ancho completo, ausencia de desbordamiento y todas las piezas caídas al terminar. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Las piezas forman el título
+Después de completar la caída por el viento y una breve pausa, las piezas se dividen visualmente en pequeños rectángulos que vuelan y se recolocan para dibujar «Efecte Dominó» y «Una operació pot ser la primera peça d’una cadena de canvis.». Transición de 2,4 segundos, seguida por texto nítido con Krona One e Inria Sans. Se mantiene fondo blanco. Movimiento reducido muestra directamente el resultado final. Verificados todas las piezas caídas antes de la transformación, más de 2.300 fragmentos en escritorio, título final visible y fila oculta, sin desbordamiento. Comprobación adicional móvil. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Pausa del título y bajada al retrato
+Tras formarse el título, permanece visible tres segundos. A continuación se realiza un único desplazamiento suave a una segunda sección blanca con la figura 3D pixelada de Ana con férula y su control de pausa. Se reutilizan el modelo y retrat.js existentes. Si el usuario navega manualmente antes, se cancela el avance automático; el contador se pausa con la pestaña oculta. Movimiento reducido usa desplazamiento instantáneo. Comprobados título visible durante la espera, avance al superar tres segundos, solicitud de desplazamiento suave, destino existente, modelo cargado y ausencia de desbordamiento. Revisión visual móvil del retrato. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Título y transformación corporal en el segundo scroll
+Nueva secuencia solicitada: termina la caída de dominós, baja automáticamente al segundo scroll, allí se forma el título, permanece dos segundos y sus rectángulos se recolocan formando la figura de Ana. Al terminar la transformación comienza el giro 3D. El título ya no se forma en la primera pantalla. La transformación comparte un lienzo en la segunda sección y se enlaza con el retrato existente mediante el evento portrait-ready, para evitar que gire antes de terminar de formarse. Verificados orden de caída y scroll, título en segunda sección, transformación con 2.474 puntos corporales y figura visible al final, sin desbordamiento. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Corrección: piezas presentes y figura que cae
+Al recargar se vuelve al inicio y las piezas ya están visibles; se elimina la entrada lateral. Tras la caída, los fragmentos se trasladan en un lienzo fijo durante la bajada a la segunda pantalla y forman el título arriba a la izquierda. Se conserva el título completo. Inmediatamente después de escribirse, la figura 3D entra cayendo desde fuera de la pantalla por arriba, aterriza con un pequeño asentamiento y comienza a girar. Se elimina la conversión del texto en el cuerpo y su espera de dos segundos. Verificados inicio arriba, piezas presentes sin animación de entrada, desplazamiento intermedio, título alineado a izquierda, figura inicialmente fuera de pantalla y después visible, título persistente y ancho sin desbordamiento. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Nueva dirección tipográfica
+Ana solicita cambiar las tipografías a un estilo Arial Black. La web activa usa ahora Arial Black con peso 900 y respaldo Arial sans-serif en título, frase y controles. Sustituye la elección anterior de Krona One e Inria Sans para estas pantallas. La animación de piezas obtiene la fuente del estilo calculado, por lo que también forma las letras con la nueva tipografía. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Viento rápido, segunda pantalla cerrada y título condensado
+Viento adelantado a 600 ms, impacto a 1.050 ms y propagación de caída cada 45 ms. Los fragmentos bajan durante el desplazamiento y forman el título. Al completar la bajada, la introducción sale del flujo de la página: no se puede volver subiendo; recargar restaura la primera pantalla. Ajustadas las coordenadas del lienzo para mantener la continuidad visual al retirar el primer scroll. Figura situada a la izquierda. Título en Anton mayúscula, una alternativa libre de aspecto alto, grueso y condensado próxima a la referencia Druk, almacenada con su licencia OFL en assets; frase y controles conservan Arial Black. Se mantiene #F3F0EA. Verificados viento temprano, piezas en tránsito, bloqueo físico por altura de página, figura izquierda, fuente cargada y ajuste móvil sin solapamiento visible ni desbordamiento. Cambios exclusivamente locales, sin GitHub.
+
+
+### 2026-12-09 — Subtítulo fino y cercano
+Subtítulo con Jost ExtraLight (200), alternativa geométrica libre próxima a la referencia Futura Thin. Reducida la separación bajo el título a 4 px. Se mantiene una línea al ancho del título y se corrige la medición para usar el nuevo peso, incluida la animación. Fuente y licencia guardadas en assets. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Figura arriba a la derecha y salto de introducción
+Recolocada la figura a la derecha y más arriba (bottom 14 % escritorio, 10 % móvil). Clic en la animación de dominó salta inmediatamente a la segunda pantalla con el título formado; después cae y gira la figura como en la secuencia normal. También funciona con Enter y Espacio. Mantiene el bloqueo de la primera pantalla y el reinicio al recargar. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Composición dividida
+Título y subtítulo dentro de la mitad izquierda; subtítulo en una línea ajustado al ancho del título. Figura centrada en la mitad derecha, conservando su entrada y giro. Ajustes equivalentes en móvil. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Sombra en el suelo
+Retirado el sombreado de la figura: cuerpo negro plano y pierna con férula #D51E29. Añadida sombra pixelada proyectada sobre el suelo, orientada hacia el frente del modelo y vinculada al ángulo del giro, más una sombra de contacto bajo los pies. Mantiene el rostro sin definir y los huecos gráficos. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Zoom y enlace del retrato
+Zoom suave del 4,5 % al pasar por el 3D y cursor de enlace; también recibe foco de teclado una vez completada su entrada. Ana indica que el clic debe abrir otra página: creado enlace nativo a experiencia.html, página de fondo #F3F0EA preparada sin contenido adicional y con enlace Tornar. La escala CSS no sustituye la transformación de caída del retrato. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Transición horizontal
+Sustituida la bajada vertical por avance horizontal hacia la derecha, siguiendo la caída de los dominós. Las dos pantallas están en un escenario lateral; los fragmentos viajan con el desplazamiento y forman el título. Lienzo de transición situado fuera del escenario para mantener coordenadas de pantalla. Se conserva el bloqueo de la primera pantalla al llegar, el salto por clic y la caída del 3D desde arriba. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Entrada suave sin rebote
+Eliminado el arco de subida y bajada de los fragmentos del título: ahora interpolan directamente a su destino con suavizado, sin rebote. La figura 3D entra desde la derecha mediante desaceleración continua, sin caída vertical ni asentamiento elástico. Se conserva el resto de la secuencia horizontal. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Dominós con volumen y cascada
+Nuevo referente revisado: pin.it/6jZgGSEIf, «Metallic Dominoes: Circular Cascade». Adaptados grosor, perspectiva, caras laterales y sombras de suelo al negro y fondo #F3F0EA de Efecte Dominó. Dominós renderizados como volúmenes con orden de profundidad; recorrido con curva de profundidad muy leve. Caída encadenada con 65 ms de desfase y 340 ms por pieza, sin rebote. Se conserva inicio inmediato del desplazamiento al terminar la última caída y fragmentos procedentes de las posiciones proyectadas de los volúmenes para construir el título. Comprobados volúmenes presentes y temporización exacta en escritorio y móvil; copia previa conservada en visualizaciones. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Deshacer dominós volumétricos
+A petición de Ana, restaurados script.js y style.css desde la copia inmediatamente anterior a la adaptación del último referente. Retirados volumen, perspectiva y cambio de tiempos añadidos en esa revisión. Se conserva la secuencia anterior con piezas planas, transición horizontal y formación del título. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Viento con ondas continuas
+Referencia revisada: pin.it/54raUUJKH, «Animation of a forward-moving wave line». Aplicado al viento: tres trazos negros sinusoidales de extremos redondeados avanzan y se cruzan de izquierda a derecha. Fondo #F3F0EA, piezas planas, tiempos de caída, transición horizontal y formación del título conservados. Revisado visualmente y comprobada temporización exacta. Copia previa guardada en visualizaciones. Cambio local en script.js, sin GitHub.
+
+
+### 2026-12-09 — Deshacer viento ondulado
+A petición de Ana, restaurado script.js desde la copia inmediatamente anterior al efecto de tres ondas negras. Recuperado el viento anterior, conservando el resto de la secuencia. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — La misma ráfaga empuja el segundo panel
+Prolongada y sincronizada la ráfaga original durante toda la transición horizontal. El lienzo del viento queda fijo fuera del escenario lateral, de modo que no desaparece con la primera pantalla al bloquearla. Los trazos siguen avanzando de izquierda a derecha, acompañan a las piezas y se desvanecen después de llegar al segundo panel. Se mantiene inicio exacto al finalizar la última caída y sincronía entre cámara y letras sin rebote. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Cuerpo interactivo por partes
+En experiencia.html, un clic sobre la figura frontal separa cabeza, torso, ambos brazos y el conjunto de piernas en 700 ms. Un segundo clic vuelve a unirla; también funciona con Enter y Espacio. Mantiene movimiento de píxeles, lateralidad derecha de la lesión, rojo y sombra. La clasificación y los desplazamientos solo actúan en la tercera pantalla, sin modificar el giro de la portada. Verificadas separación, recomposición y vista frontal; revisión visual de los cinco grupos de geometría (cuatro categorías anatómicas). Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Experiencia en cuatro columnas
+Sustituida la figura única de experiencia.html por cuatro espacios verticales iguales como en la referencia de Ana. Orden: Muleta, Fèrula, Temps (reloj de arena), El meu procés (figura personal). Separadores finos, etiquetas inferiores, fondo #F3F0EA. Recuperadas geometrías previas de muleta, férula articulada y reloj; objetos con volumen y giro lento, figura frontal con píxeles en movimiento y pierna derecha roja. Nuevos experiencia.css y objectes-experiencia.js; portada intacta. Revisión visual y cuatro lienzos renderizados, comprobación móvil de orden y ancho sin desbordamiento. Copia previa de experiencia.html guardada en visualizaciones. Cambios locales, sin GitHub.
+
+
+### 2026-12-09 — Experiencia en dos mitades
+Sustituida la composición de cuatro columnas por dos figuras frontales: izquierda completamente negra y derecha con la pierna derecha roja. Ambas mantienen movimiento de píxeles, cuerpo unido y sombra de suelo. retrat.js admite varios lienzos y una variante de color de pierna; el retrato de portada conserva su comportamiento. Eliminadas las tres ilustraciones de la página activa, sin borrar archivos. Cambio local, sin GitHub.
+
+
+### 2026-12-09 — Opciones superiores Normalitat y Lesió
+Sustituidas las frases y la vista simultánea dividida por dos opciones centradas arriba: «Normalitat» y «Lesió». Se muestra la figura normal por defecto; al elegir Lesió aparece la figura con férula roja. Se mantienen píxeles en movimiento, vista frontal y sombras. Selector accesible por clic y teclado. Cambio local, sin GitHub.
+
+
+### 2026-12-10 — Primera prueba narrativa: Sortir de casa
+Ana pide ideas inspiradas en la forma de contar de «This is a teenager» de The Pudding y acepta probar la escena recomendada «Sortir de casa». Implementada en experiencia.html, accesible mediante el 3D de la portada.
+- Narrativa progresiva en cuatro pasos: presentación, gestos antes de la lesión, condiciones durante recuperación y cambios invisibles; cierre con «El repte és el mateix. Les condicions, no.».
+- Figura persistente y recorrido simbólico de cuatro puntos interactivos: Preparar-me, Les escales, La porta y El carrer. Cada punto ofrece texto específico para Normalitat y Lesió.
+- Selector superior con teclado; si no se ha elegido una condición, el scroll activa Lesió al llegar a la operación. La elección manual persiste.
+- Bloque de reflexión explorable sobre Autonomia, Temps y Rutines. Sin cifras inventadas ni afirmaciones de que el recorrido represente registros reales de Ana.
+- Paleta existente, Anton para titulares y Jost para lectura. Figura frontal con píxeles en movimiento y pierna derecha roja en Lesió.
+- Primera prueba centrada en esta actividad; las otras escenas sugeridas siguen siendo propuestas.
+- Portada y animación de dominós conservadas. Copia previa de los tres archivos de experiencia en backup-abans-sortir-20261210-121804, dentro de visualizaciones.
+
+
+### 2026-12-10 — Mayor vínculo entre lectura, recorrido y condición
+Ana pide que sea más evidente la relación entre el texto que baja a la izquierda y el avance del recorrido derecho, y un cambio de fondo al pasar a Lesió.
+- Añadido marcador móvil que sigue continuamente el trazado según el scroll, con halo y barra de avance en la cabecera.
+- Los cuatro bloques de texto comparten numeración y nombres con los puntos del recorrido. El bloque activo tiene borde lateral y plena opacidad; los demás se atenúan.
+- Mensaje «Estàs llegint» vinculado al gesto activo; el gesto y el marcador vuelven a sincronizarse al retomar el desplazamiento después de explorar un punto manualmente.
+- Normalitat conserva #F3F0EA. Lesió cambia página, cabecera y escena a #D9D6D2, con acentos y avance rojos #D51E29. Transición suave entre condiciones, respetando movimiento reducido.
+- Eliminada la regla de Lesió que mostraba el camino completo sin tener en cuenta el avance; ahora el trazado progresa en ambas condiciones.
+- Verificación de escritorio y móvil: movimiento entre pasos, texto activo, cambio automático de condición, fondos gris y crema, figura correcta, exploración de gestos y ausencia de desbordamiento. Todas las comprobaciones pasan.
+- Archivos modificados: experiencia.html, experiencia.css y experiencia.js. Copia anterior en backup-sortir-abans-progress-20261210-122840, dentro de visualizaciones. Cambios exclusivamente locales, sin GitHub.
+
+
+### 2026-12-10 — De lectura a acciones interactivas
+Ana pide una experiencia más intuitiva, con menos texto y más participación.
+- Reemplazados los párrafos extensos de la izquierda por acciones cortas y visuales: elegir Claus/Bossa/Motxilla, probar tres graons, abrir una puerta y elegir una reflexión.
+- La elección de objetos aparece junto a la figura y tiene consecuencias posteriores. En Lesió, si se ha activado un soporte y se lleva una bolsa en la mano, la simulación ofrece dejar las manos libres o pedir ayuda antes de abrir la puerta. Sin soporte no se impone ese bloqueo.
+- Escaleras simbólicas: en Normalitat un clic resuelve el tramo; en Lesió se avanza un graó por clic y se puede activar un soporte. Estados independientes por condición para comparar y repetir.
+- Puerta con apertura visual, alternativas y continuidad al carrer. Botones «Continua» aparecen al completar la acción; el scroll sigue libre, sin encerrar al usuario.
+- Puntos del recorrido navegan a su acción y marcan qué se ha completado. Respuestas visibles en el escenario derecho y textos de confirmación accesibles.
+- Reflexión final solo se despliega al elegir una opción. Se mantienen colores por condición, figura frontal con píxeles, movimiento reducido y navegación por teclado.
+- Ajustada la composición móvil para dar más espacio a las acciones; camino visible sobre ambos fondos.
+- Validación: selección de objetos, escaleras en ambas condiciones, soporte, bloqueo de puerta solo cuando corresponde, soluciones, apertura, inventario actualizado, persistencia al alternar modos y reflexión. Todas las comprobaciones pasan; revisión visual de escritorio y móvil, sin desbordamiento.
+- Tres archivos de experiencia modificados. Copia previa en backup-sortir-abans-accions-20261210-123516. Los gestos y las condiciones son mecánicas simbólicas, no datos personales medidos ni pautas de rehabilitación. Trabajo exclusivamente local, sin GitHub.
+
+
+### 2026-12-10 — Navegación por botones, consecuencias y accesos al juego
+Peticiones de Ana implementadas:
+- Los cuatro pasos cambian únicamente mediante botones numerados a izquierda y derecha, o mediante los botones de continuar. Eliminado el avance por scroll. Cada panel tiene scroll interno si su contenido no cabe; ese desplazamiento nunca cambia el paso.
+- Estado y progreso sincronizados entre ambas navegaciones. Foco accesible al continuar o volver por llaves; URL conserva el identificador de paso para enlaces directos.
+- Consecuencias de inventario: las llaves permiten cerrar y volver; si faltan, se regresa a buscarlas. Bolsa ocupa una mano; soporte ocupa otra en Lesió; mochila deja las manos libres y muestra carga a la espalda. Indicadores visibles de manos libres, llaves y carga. Las soluciones respetan lo que se eligió: sin mochila no se crea una nueva al resolver la bolsa.
+- Puerta de la escena más alta que la silueta visible del 3D, con base a la misma altura. La propia puerta y el botón izquierdo permiten abrirla/cerrarla. Se han retirado etiquetas que quedaban bajo la puerta.
+- Al final aparecen «Jugar amb normalitat» y «Jugar amb lesió», con destinos en-proces.html?mode=normalitat y ?mode=lesio. El destino indica claramente que el minijuego sigue en proceso y permite volver a la experiencia. No se ha implementado el minijuego en esta revisión.
+- Comprobaciones de escritorio y móvil: scroll no navega, ambas botoneras funcionan, continuidad de acciones, consecuencias de los tres objetos, vuelta por llaves, manos ocupadas y soluciones, puerta pulsable y mayor que la figura, final con los dos enlaces y ancho sin desbordamiento. Todas pasan. Revisión visual de puerta y cierre.
+- Archivos modificados: experiencia.html, experiencia.css, experiencia.js y en-proces.html. Copia previa en backup-sortir-abans-passos-20261210-125046 dentro de visualizaciones. Cambios exclusivamente locales, sin GitHub.
+
+### 2026-12-10 — Primera versión jugable de los dos niveles
+Ana aporta el esquema «Mateix joc. Diferent realitat.» y pide mantener los colores guardados. Los dos accesos de Empatitza llevan ahora a joc.html, con movimiento automático, salto por espacio/flecha/toque, cuatro escenarios por condición, puntos de control, pausa y reintentos. Normalitat: Carrer, Parc, Esport y Vida activa. Lesió: Hospital, Casa, Rehabilitació y Gimnàs adaptat. Mismo trazado y obstáculos, con menor velocidad y altura de salto durante la recuperación. Arte geométrico en la paleta #F3F0EA, #111111, #D51E29, #F4D900 y #D9D6D2; Anton/Jost. Comparación de tiempo activo e intentos de las últimas partidas completadas, guardada solo en el navegador. Mecánica simbólica, no modelo clínico. Primera versión pendiente de valoración visual de Ana. en-proces.html redirige al juego conservando el modo para compatibilidad con enlaces anteriores. Cambios exclusivamente locales, sin GitHub.
+
+### 2026-12-10 — Variedad de escenarios del juego
+Actualización solicitada por Ana: cada uno de los ocho escenarios tiene ahora obstáculos, huecos y plataformas propios, además de decoración reconocible. Se mantiene la misma distancia total, pero ya no son mapas idénticos entre condiciones; la comparación lo explica. En el resumen de Normalitat, botón rojo «Jugar amb lesió» para continuar al otro modo. Paleta guardada y pantalla sin scroll conservadas. Cambio local.
+
+### 2026-12-12 — Estado actual autorizado para GitHub
+Ana autoriza subir la web local completa. La entrada usa dominó, viento y transición horizontal hacia el título y la figura de píxeles. La experiencia compara Normalitat y Lesió simultáneamente en cinco puntos, con seis objetos, escaleras temporizadas, puerta por pasos, seis cartas y acceso al juego. El avance está condicionado a completar cada interacción. Los juegos tienen escenarios y obstáculos distintos, misma distancia, controles de salto, pausa y reintentos. La comparación solo se desbloquea tras completar ambos niveles e incluye una reflexión final; «Torna a jugar» abre Normalitat. Tipografías activas: Anton y Jost. Paleta original conservada. Este estado sustituye las descripciones anteriores de elementos retirados o todavía en proceso.
