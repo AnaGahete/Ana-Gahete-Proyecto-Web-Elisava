@@ -1,6 +1,6 @@
 # Log de sesiones — Efecte Dominó
 
-Este archivo sirve como memoria operativa compartida del proyecto y se consulta al iniciar una nueva sesión.
+Registro histórico del proyecto. Las rutas y los estados de las entradas antiguas corresponden a su fecha. Para el estado vigente, consultar primero ../README.md y después las últimas entradas de este archivo.
 
 ## Plantilla por sesión
 ### AAAA-MM-DD — Título
@@ -938,3 +938,11 @@ Ana autoriza subir todos los cambios de la web local tras recibir los PDF de la 
 
 ### 2026-12-12 — Limpieza y unificación de archivos
 Ana solicita retirar todos los archivos innecesarios y unificar al máximo. Eliminados 23 archivos: fondos, imágenes y fuentes antiguas con sus licencias correspondientes, el dibujo de objetos no cargado y la página provisional en-proces.html sin enlaces activos. Los datos del modelo de píxeles quedan integrados en retrat.js, compartido por portada y experiencia. theme.css conserva únicamente Anton, Jost, la paleta y las bases comunes. Se mantienen las licencias activas y la documentación de investigación y entrega (incluidas las fichas y este registro). Proyecto reducido de 11,42 MB a unos 0,96 MB. Verificados todos los enlaces y recursos; recorrido completo de cinco puntos y carga de ambos juegos y comparación en escritorio y móvil. Estilos y geometría comparados antes/después, sin cambios de diseño; las variaciones transitorias corresponden a la animación de las puertas. Preparada actualización de GitHub autorizada por Ana.
+
+### 2026-12-12 — Organización del repositorio y fichas de la web actual
+- **Objetivo:** reducir los archivos sueltos en Code, unificar la documentación repetida y sustituir las fichas que describían la web de noviembre.
+- **Trabajo realizado:** raíz limitada a las tres páginas HTML y README; estilos agrupados en css, controladores en js, documentación en docs y fuentes/licencias en assets. CONTEXT e INSTRUCTIONS se reúnen y actualizan en README, diferenciando investigación inicial, estado vigente y pendientes. SOUL se revisa sin cambiar propósito ni valores e incorpora el recorrido interactivo junto al juego. Las dos fichas antiguas se sustituyen por un único documento con diez fichas del loop de la versión actual.
+- **Propuesta y observaciones:** Ana señala el exceso de documentos y que las fichas antiguas ya no representan la web. La fecha de SOUL no implica por sí sola que sus valores hayan cambiado; se actualiza únicamente la descripción del alcance de la experiencia.
+- **Ajustes:** actualizadas rutas HTML/CSS y procedimiento de continuidad. Se conserva íntegro el historial anterior en este registro y en GitHub.
+- **Validación:** comparación del recorrido completo en escritorio y móvil; comprobaciones de carga y referencias internas. Los resultados detallados de la revisión se recogen en las fichas; no se atribuyen pruebas con participantes que no se han realizado.
+- **Pendientes:** pruebas con participantes, revisión manual de accesibilidad y comprobación en dispositivos físicos.

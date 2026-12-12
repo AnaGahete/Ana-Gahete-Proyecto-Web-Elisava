@@ -1,0 +1,92 @@
+# Efecte Dominó
+
+Projecte d’Ana Gahete Aguilar. **Estat actual revisat el 12 de desembre de 2026.**
+
+> El repte és el mateix. Les condicions, no.
+
+Experiència de disseny i comunicació que parteix d’una operació de genoll per generar empatia envers les dificultats d’una recuperació. Combina una introducció amb peces de dominó, decisions quotidianes i dos nivells d’un joc de plataformes.
+
+## Documentació unificada
+
+Aquest README reuneix el context actual i els criteris que abans estaven repartits entre CONTEXT.md i INSTRUCTIONS.md. Les descripcions antigues es poden consultar a l’historial de GitHub.
+
+- [Propòsit, valors, to i col·laboració](docs/SOUL.md): definició d’Ana i revisió del paper del recorregut interactiu.
+- [Deu fitxes del loop de la versió actual](docs/FICHES-LOOP.md): objectiu, proposta, observacions, ajustos, proves i següent iteració de cada apartat.
+- [Registre de sessions](docs/LOG.md): historial complet; les darreres entrades descriuen els canvis recents.
+
+## Què hi ha implementat
+
+| Pantalla | Funcionament vigent |
+| --- | --- |
+| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. |
+| [Sortir de casa](experiencia.html) | Comparació simultània Normalitat / Lesió, amb una crossa i cinc punts. L’avanç es fa amb botons i requereix completar la interacció de cada punt. |
+| Preparar-me | Sis objectes seleccionables, claus obligatòries a la butxaca i conseqüències sobre les mans lliures. Els objectes apareixen amb les figures. |
+| Escales | Un clic inicia l’emplenament dels tres graons i els comptadors: 3 segons i 12 segons dins la simulació. |
+| Porta | Acció inicial compartida; la recuperació requereix coordinar tres passos. Progrés i descripció independents per a cada condició. |
+| Canvis | Sis cartes reversibles amb punts de dominó. Cal descobrir-les totes per continuar. |
+| Empatitza | Títol final, subtítol «Empatitza jugant!» i botó «Juga» al nivell sense lesió. |
+| [Joc sense lesió](joc.html?mode=normalitat) | Carrer, Parc, Esport i Vida activa. Moviment automàtic, salt, pausa, reinici i punts de control. En acabar, accés a jugar amb lesió. |
+| [Joc amb lesió](joc.html?mode=lesio) | Hospital, Casa, Rehabilitació i Gimnàs adaptat. Menys velocitat i salt; escenaris i obstacles propis. |
+| Comparació | Disponible després de completar tots dos nivells. Temps, intents i progrés, reflexió final, retorn a l’experiència i «Torna a jugar» al nivell sense lesió. |
+
+Els resultats es desen només al navegador amb localStorage. El temps de joc acumula els intents fallits i exclou les pauses. Si l’emmagatzematge no està disponible, no s’ha d’interrompre la partida.
+
+## Identitat visual i criteris
+
+| Funció | Valor actual |
+| --- | --- |
+| Fons | `#F3F0EA` |
+| Text principal | `#111111` |
+| Accent | `#D51E29` |
+| Color secundari | `#F4D900` |
+| Gris de suport | `#D9D6D2` |
+| Títols i marca | Anton Regular |
+| Textos i interfície | Jost; pes 200 al subtítol de portada |
+
+- Paleta i fonts locals centralitzades a `css/theme.css`; llicències conservades a `assets`.
+- Fons neutres, contorns nítids i color selectiu. Vermell per a la cama amb fèrula i la condició Lesió; groc per a seleccions i accions destacades.
+- Converses amb Ana en castellà; tot el contingut visible del web en català.
+- Textos breus, comprensibles i respectuosos. No dramatitzar, infantilitzar ni imposar una resposta emocional.
+- Mantenir llegibilitat, contrast, semàntica, accés amb teclat i preferència de moviment reduït. Les comprovacions pendents no s’han de presentar com a superades.
+- Conservar les decisions confirmades. No modificar elements conceptuals importants sense acord amb Ana.
+- Evitar dependències, serveis i autenticació innecessaris. No desar secrets ni dades personals sensibles al repositori públic.
+
+## Base de recerca
+
+El projecte s’adreça tant a persones que han viscut una lesió com a persones que no han experimentat una limitació de mobilitat. No exigeix coneixements mèdics ni de videojocs.
+
+La recerca inicial explorava les relacions entre **mobilitat, descans, ús digital i rutines**. La pregunta era: «Com es relacionen els canvis en la meva mobilitat amb els meus hàbits quotidians i digitals després d’una operació de genoll?». El disseny ha evolucionat de la visualització de dades personals cap a la participació, sense abandonar l’origen personal ni l’objectiu d’empatia.
+
+La primera investigació de Figma conté Inici, Pregunta, Dades, Referents, Narrativa, Conclusions i Concepte: [Gahete, entrega de recerca](https://www.figma.com/design/Pqn4S7CzUU6LQPeABQSXGe/Gahete_Entrega1_Investigaci%C3%B3n?node-id=0-1).
+
+Referents documentats: *Bruises — The Data We Don’t See* (Giorgia Lupi i Kaki King), *Dear Data* (Lupi i Stefanie Posavec), *Feltron Annual Reports* (Nicholas Felton), Exist, Gyroscope i *My 2020 in Data (So Far)* (Lupi). Geometry Dash orienta les mecàniques de salt i progressió; els referents de narrativa interactiva han ajudat a evolucionar cap a accions breus i comparació visual. Són antecedents conceptuals, no proves de l’eficàcia del web.
+
+El dominó és una metàfora de connexions possibles. No confondre correlació i causalitat ni inventar registres personals o resultats de recerca. Els temps de les escales són paràmetres narratius, no mesures clíniques. Els nivells comparteixen distància però canvien també el traçat i els obstacles: les dades de les partides no aïllen l’efecte d’una lesió.
+
+## Estructura del repositori
+
+```text
+index.html             Entrada i portada
+experiencia.html       Recorregut interactiu
+joc.html               Dos nivells i comparació
+README.md              Context i criteris vigents
+css/                   Estils de cada pàgina i tema compartit
+js/                    Controladors i figura compartida
+assets/                Anton, Jost i les seves llicències
+docs/                  SOUL, fitxes del loop i registre
+.agents/               Procediment de continuïtat del projecte
+```
+
+Els controladors de les tres pàgines es mantenen separats perquè cadascun gestiona interaccions diferents. La figura i el seu model estan unificats a `js/retrat.js`, compartit entre portada i experiència. No cal instal·lar paquets ni fer una compilació: el web és estàtic. Obrir `index.html` o servir la carpeta amb un servidor estàtic; publicar a GitHub Pages des de la carpeta arrel de main si aquesta és la configuració del repositori.
+
+## Validació i següents passos
+
+El 12/12/2026 s’ha comprovat en navegador automatitzat la càrrega de portada, experiència, tots dos modes i comparació, les referències locals i el recorregut de cinc punts en finestres de referència de 1388 × 781 i 390 × 844. Les proves de comparació utilitzen dades de mostra separades de les partides reals. Les fitxes especifiquen què s’ha comprovat i què continua pendent.
+
+Pendents: proves amb participants, comprensió del missatge, dificultat i frustració dels jocs, revisió manual amb teclat i tecnologies d’assistència, dispositius físics i contrast dels lliurables amb la plantilla de classe si es facilita.
+
+## Continuïtat i publicació
+
+Llegir aquest README, [SOUL](docs/SOUL.md) i les darreres entrades del [LOG](docs/LOG.md) abans de reprendre el projecte. Registrar canvis significatius sense reescriure el passat. Actualitzar les fitxes quan canviï una pantalla i el README quan canviï l’estat vigent; revisar SOUL quan evolucioni l’abast o els criteris, sense canviar-ne artificialment els valors.
+
+Repositori: [AnaGahete/Ana-Gahete-Proyecto-Web-Elisava](https://github.com/AnaGahete/Ana-Gahete-Proyecto-Web-Elisava). Ana ha autoritzat la publicació de la versió local i la neteja documental d’aquesta sessió. Les versions anteriors es conserven a l’historial de GitHub; aquesta autorització no substitueix les instruccions que doni en sessions futures.
