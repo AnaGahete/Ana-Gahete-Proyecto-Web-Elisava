@@ -1038,3 +1038,19 @@ Noms i informació secundària dels sis objectes alineats a l’esquerra, inclos
 
 ### 2026-12-12 · Publicació autoritzada dels ajustos mòbils
 Ana autoritza pujar tots els canvis mòbils: reorganització sense scroll, espais coherents, retrat de portada més proper al text, figures i porta separades, explicació breu de les escales, cartes i resum simplificats, navegació del joc amb alçades iguals i objectes alineats a l’esquerra. Es conserven les entrades locals anteriors com a historial.
+
+
+### 2026-12-12 · Ajustos a partir de captures del telèfon
+El peu de navegació mòbil dels punts 1–3 segueix el contingut en lloc de quedar separat per una fila flexible buida. Les cartes fan servir icones SVG de gir, sense glifs que puguin representar-se com emoji. Entrada del retrat de portada des de baix en mòbil, lateral en escriptori. Punt del logotip del joc dibuixat com a quadrat vermell independent de la font. Marca d’Interacció amb la mateixa alçada que els botons de navegació. Canvis locals pendents de publicar.
+
+
+### 2026-12-12 · Contingut adaptatiu amb fletxes al peu
+Ana corregeix la interpretació anterior: les fletxes es mantenen al marge inferior. Restaurada la fila flexible de contingut i aprofitada l’alçada disponible amb objectes més grans, tipografia i separacions ampliades i explicacions addicionals d’escales i porta en pantalles altes. En pantalles baixes es manté la versió compacta. Verificats els cinc punts sense scroll als tres formats de referència. Només local.
+
+
+### 2026-12-12 · Cabecera de escritorio unificada
+Definida en theme.css una cabecera compartida por Interacció, ambos juegos y comparación: ancho completo y márgenes de 4vw, altura de 84 px, logo y enlaces de 44 px y misma tipografía de marca. El lema central se oculta en tamaños intermedios para evitar solapes. Solo escritorio; ajuste local pendiente de publicación.
+
+
+### 2026-12-12 · Publicació d’escriptori i mòbil autoritzada
+Ana autoritza publicar la versió vigent de totes dues vistes. Consolidats els ajustos: fletxes al peu i contingut adaptatiu, icones SVG de cartes, entrada vertical del retrat en mòbil, punt de marca vermell i cabeceres coherents. Eliminades 44 declaracions duplicades dels últims ajustos mòbils i les regles de disposició descartades que acostaven les fletxes al contingut. Documents vigents actualitzats; el registre anterior és històric, no una còpia activa del web.

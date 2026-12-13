@@ -166,3 +166,6 @@ body.mostra-resultats main{overflow-y:auto}
  .joc-navegacio a{height:52px;min-height:52px;padding:6px 4px;line-height:1.2}
  main{gap:8px;padding:12px 16px}
 }
+
+/* Punt de marca sempre vermell, sense dependre del glif de la font. */
+.joc-marca span{display:inline-block;width:7px;height:7px;margin-left:6px;background:#D51E29;color:#D51E29;font-size:0;vertical-align:middle}

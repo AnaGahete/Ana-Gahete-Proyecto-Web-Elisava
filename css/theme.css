@@ -31,3 +31,14 @@ body {
 h1 { font-family: "Anton", sans-serif; font-weight: 400; }
 h2 { font-family: "Anton", sans-serif; font-weight: 400; }
 button { font-family: "Jost", sans-serif; font-size: 20px; line-height: 1.5; letter-spacing: 0; }
+
+/* Cabecera de escritorio compartida por experiencia, juegos y comparación. */
+@media(min-width:651px){
+ html body.comparacio-directa header.capcalera,html body header.joc-cap{box-sizing:border-box;width:100%;max-width:none;height:84px;min-height:84px;padding:20px 4vw;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #1113}
+ html body header:is(.capcalera,.joc-cap)>a:is(.marca,.joc-marca){display:flex;align-items:center;gap:8px;height:44px;margin:0 auto 0 0;padding:0;font:400 28px/1 Anton,sans-serif;letter-spacing:-.02em;white-space:nowrap;flex-shrink:0}
+ html body header:is(.capcalera,.joc-cap)>a:is(.marca,.joc-marca)>span{display:block;width:7px;height:7px;min-width:7px;margin:0;background:#D51E29;font-size:0}
+ html body header:is(.capcalera,.joc-cap)>nav:is(.modes-capcalera,.joc-navegacio){display:flex;align-items:stretch;gap:8px;margin:0;flex-shrink:0}
+ html body header:is(.capcalera,.joc-cap)>nav:is(.modes-capcalera,.joc-navegacio)>a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:44px;min-height:44px;padding:0 14px;font:400 14px/1.2 Jost,sans-serif;border:1px solid var(--texto);white-space:nowrap}
+ html body.comparacio-directa .capcalera .comparacio-lema{position:absolute;left:50%;transform:translateX(-50%);margin:0}
+}
+@media(min-width:651px) and (max-width:1100px){html body.comparacio-directa .capcalera .comparacio-lema{display:none}}

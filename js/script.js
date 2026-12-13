@@ -180,7 +180,8 @@
     const progress = motion.matches ? 1 : clamp((time-start)/bodyDuration);
     const portrait = document.querySelector('#retrat-canvas');
     const arrival = 1 - Math.pow(1 - progress, 3);
-    portrait.style.transform=`translateX(${(second.clientWidth + portrait.clientWidth)*(1-arrival)}px)`;
+    const mobileEntry=window.matchMedia('(max-width:650px)').matches;
+    portrait.style.transform=mobileEntry?`translateY(${(second.clientHeight + portrait.clientHeight)*(1-arrival)}px)`:`translateX(${(second.clientWidth + portrait.clientWidth)*(1-arrival)}px)`;
     portrait.style.opacity='1';
     second.classList.add('retrat-entrant');
     if(!portraitStarted) { portraitStarted=true; document.dispatchEvent(new Event('portrait-ready')); }
