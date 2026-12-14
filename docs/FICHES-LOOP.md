@@ -187,3 +187,7 @@ Definida en theme.css una cabecera compartida por Interacció, ambos juegos y co
 
 ### 2026-12-12 · Publicació d’escriptori i mòbil autoritzada
 Ana autoritza publicar la versió vigent de totes dues vistes. Consolidats els ajustos: fletxes al peu i contingut adaptatiu, icones SVG de cartes, entrada vertical del retrat en mòbil, punt de marca vermell i cabeceres coherents. Eliminades 44 declaracions duplicades dels últims ajustos mòbils i les regles de disposició descartades que acostaven les fletxes al contingut. Documents vigents actualitzats; el registre anterior és històric, no una còpia activa del web.
+
+
+### 2026-12-14 · Publicació autoritzada del batec de portada
+Ana autoritza publicar el batec del retrat. Implementat a style.css, sense duplicar el controlador de la figura. Cicle de 3,2 s amb dos impulsos suaus (màxim 1,028); en hover sobre el cos o focus de l’enllaç, animació aturada i microzoom estable d’1,045. El gir es conserva; moviment reduït desactiva el batec. Verificats en navegador repòs, hover, sortida del cursor i moviment reduït. README i fitxes actualitzats.

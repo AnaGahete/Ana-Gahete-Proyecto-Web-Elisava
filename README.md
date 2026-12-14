@@ -1,6 +1,6 @@
 # Efecte Dominó
 
-Projecte d’Ana Gahete Aguilar. **Versió d’escriptori i mòbil revisada i autoritzada per publicar el 12 de desembre de 2026.**
+Projecte d’Ana Gahete Aguilar. **Versió d’escriptori i mòbil actualitzada el 14 de desembre de 2026; publicació autoritzada per Ana.**
 
 > El repte és el mateix. Les condicions, no.
 
@@ -18,7 +18,7 @@ Aquest README reuneix el context actual i els criteris que abans estaven reparti
 
 | Pantalla | Funcionament vigent |
 | --- | --- |
-| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura, accessible amb teclat i microzoom del retrat. |
+| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura, accessible amb teclat. El retrat gira i fa un batec suau; amb el cursor sobre el cos o focus de teclat, el batec deixa pas al microzoom. Es respecta moviment reduït. |
 | [Sortir de casa](experiencia.html) | Comparació simultània Normalitat / Lesió, amb una crossa i cinc punts. L’avanç es fa amb botons i requereix completar la interacció de cada punt. |
 | Preparar-me | Sis objectes seleccionables, claus obligatòries a la butxaca i conseqüències sobre les mans lliures. Els objectes apareixen amb les figures. |
 | Escales | Un clic inicia l’emplenament dels tres graons i els comptadors: 3 segons i 12 segons dins la simulació. |
