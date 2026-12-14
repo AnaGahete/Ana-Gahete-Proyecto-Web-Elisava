@@ -191,3 +191,7 @@ Ana autoritza publicar la versió vigent de totes dues vistes. Consolidats els a
 
 ### 2026-12-14 · Publicació autoritzada del batec de portada
 Ana autoritza publicar el batec del retrat. Implementat a style.css, sense duplicar el controlador de la figura. Cicle de 3,2 s amb dos impulsos suaus (màxim 1,028); en hover sobre el cos o focus de l’enllaç, animació aturada i microzoom estable d’1,045. El gir es conserva; moviment reduït desactiva el batec. Verificats en navegador repòs, hover, sortida del cursor i moviment reduït. README i fitxes actualitzats.
+
+
+### 2026-12-14 · Publicació del botó Juga al peu
+Ana autoritza publicar el botó Juga únic al peu del punt 5. Verificada l’alineació de centres amb Anterior en escriptori i l’absència de l’enllaç duplicat; també comprovat el recorregut mòbil. README i fitxes actualitzats.

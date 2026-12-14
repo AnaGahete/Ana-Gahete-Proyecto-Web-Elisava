@@ -120,3 +120,7 @@ Versió mòbil aprovada: passos 1–3 amb figures ampliades i controls essencial
 
 ### Distribució i identitat actuals
 Les fletxes mòbils es mantenen al peu; el contingut aprofita l’alçada lliure amb objectes ampliats i més explicació en escales i porta en pantalles altes. La portada incorpora el retrat des de baix en mòbil i des de la dreta en escriptori. Les cartes utilitzen icones SVG. El punt del logotip és sempre vermell. Interacció, jocs i comparació comparteixen la cabecera d’escriptori (84 px, marges de 4vw i logo i enllaços de 44 px). No hi ha còpies de versions antigues a la carpeta publicada; es conserven a l’historial de GitHub.
+
+
+### Accés al joc des d’Empatitza
+El punt 5 utilitza un únic botó «Juga →» al peu de navegació, alineat amb «Anterior», tant en escriptori com en mòbil. El text es manté desplegat. Eliminat l’accés duplicat sota el resum. Ajust autoritzat per publicar el 14/12/2026.

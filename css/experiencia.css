@@ -1047,11 +1047,13 @@ body[data-step="3"] .canvis-figura{display:none}
 @media(prefers-reduced-motion:reduce){.comparacio-directa .capa-figura{transition:none}}
 
 .detall-gest[hidden]{display:none!important}
-.juga-mobil{display:none}
+.juga-final{display:none}
+.comparacio-directa .fletxes-passos .juga-final:not([hidden]){display:inline-flex;align-items:center;justify-content:space-between;gap:32px;height:38px;min-width:132px;padding:0 16px;margin-left:auto;border:1px solid var(--texto);border-radius:22px;background:var(--texto);color:var(--fondo);font:500 15px/1 Jost,sans-serif;text-decoration:none;pointer-events:auto}
+.comparacio-directa .fletxes-passos .juga-final:hover{background:var(--secundario);color:var(--texto)}
 @media(max-width:650px){
  .comparacio-directa .passos-lectura button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
  .comparacio-directa[data-step="4"] .jocs-opcions{display:none}
- .comparacio-directa .fletxes-passos .juga-mobil:not([hidden]){display:inline-flex;align-items:center;justify-content:space-between;gap:40px;padding:10px 18px;min-height:44px;background:var(--texto);color:var(--fondo);font-size:16px;text-decoration:none;pointer-events:auto;order:2;margin-left:auto}
+ .comparacio-directa .fletxes-passos .juga-final:not([hidden]){display:inline-flex;align-items:center;justify-content:space-between;gap:40px;padding:10px 18px;min-height:44px;background:var(--texto);color:var(--fondo);font-size:16px;text-decoration:none;pointer-events:auto;order:2;margin-left:auto}
  .comparacio-directa .fletxes-passos #pas-anterior{order:0}
  .comparacio-directa .fletxes-passos .ajuda-navegacio{order:1}
  .comparacio-directa .fletxes-passos #pas-seguent{order:3}
