@@ -1,6 +1,6 @@
 # Log de sesiones — Efecte Dominó
 
-Registro histórico del proyecto. Las rutas y los estados de las entradas antiguas corresponden a su fecha. Para el estado vigente, consultar primero ../README.md y después las últimas entradas de este archivo.
+Registro histórico del proyecto. Las rutas y los estados de las entradas antiguas corresponden a su fecha. Para el estado vigente, consultar primero CONTEXT.md y después las últimas entradas de este archivo.
 
 ## Plantilla por sesión
 ### AAAA-MM-DD — Título
@@ -1070,3 +1070,7 @@ Unificat l’accés al joc en el peu de navegació del punt 5, al costat d’Ant
 
 ### 2026-12-14 · Publicació del botó Juga al peu
 Ana autoritza publicar el botó Juga únic al peu del punt 5. Verificada l’alineació de centres amb Anterior en escriptori i l’absència de l’enllaç duplicat; també comprovat el recorregut mòbil. README i fitxes actualitzats.
+
+
+### 2026-12-15 · Documents d’entrega a l’arrel
+Ana demana que LOG.md, CONTEXT.md, SOUL.md i INSTRUCTIONS.md siguin visibles directament a GitHub. Moguts LOG i SOUL des de docs, recuperats CONTEXT i INSTRUCTIONS a partir del README i dels criteris vigents. README convertit en índex; actualitzats els enllaços de les fitxes i el procediment de continuïtat. Eliminades les còpies antigues de docs. Publicació autoritzada per aquesta petició.

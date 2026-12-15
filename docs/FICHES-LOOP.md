@@ -1,6 +1,6 @@
 # Fitxes del loop — Efecte Dominó
 
-**Autora:** Ana Gahete Aguilar. **Versió documentada:** web local actual, revisada el 12/12/2026; proposta nova pendent de valoració i sense publicar. Iteracions del redisseny: del 9 al 12 de desembre.
+**Autora:** Ana Gahete Aguilar. **Versió documentada:** web vigent publicat, amb actualitzacions fins al 14/12/2026; documentació reorganitzada el 15/12/2026. Iteracions del redisseny: del 9 al 12 de desembre.
 
 Aquest document substitueix les dues fitxes de novembre, que descrivien una portada i una explicació retirades. Les fitxes anteriors continuen disponibles a l’historial de GitHub. Les pantalles inicials ara segueixen una transició horitzontal; els cinc punts de l’experiència avancen amb botons, no amb scroll. Per això les fitxes s’organitzen per pantalla o interacció, i no anomenen scroll vertical allò que ja no ho és.
 
@@ -117,7 +117,7 @@ Aquestes proves no equivalen a una avaluació amb participants ni a una revisió
 3. Recollir problemes, ajustar una decisió concreta i repetir la prova; anotar qui revisa i què s’ha comprovat sense inventar dades.
 4. Fer revisió manual d’accessibilitat, dispositius físics i llegibilitat abans de presentar el conjunt com a validat amb públic.
 
-El propòsit es recull a [SOUL](SOUL.md), l’estat vigent a [README](../README.md) i el registre de canvis a [LOG](LOG.md).
+El propòsit es recull a [SOUL](../SOUL.md), l’estat vigent a [README](../README.md) i el registre de canvis a [LOG](../LOG.md).
 
 ## Nova volta del loop — Adaptació mòbil, 12/12/2026
 
