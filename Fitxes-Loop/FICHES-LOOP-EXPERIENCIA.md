@@ -9,7 +9,7 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 ## 01 / Entrada: peces de dominó i vent
 
-- **Pantalla i evidència:** `index.html`, `.escena`; `js/script.js` i `css/style.css`.
+- **Pantalla i evidència:** `html/index.html`, `.escena`; `js/script.js` i `css/style.css`.
 - **Objectiu:** introduir la idea d’una primera peça que inicia una cadena de canvis.
 - **Proposta:** fila de peces rectangulars negres. Una ràfega les fa caure i impulsa el pas horitzontal a la pantalla del títol.
 - **Observacions:** Ana descarta el personatge esquiador, demana una sola ràfega i insisteix en la continuïtat del moviment després de l’última peça. No vol un efecte de rebot ni que el títol sembli aparèixer al mateix lloc.
@@ -19,17 +19,17 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 ## 02 / Portada: títol i figura personal
 
-- **Pantalla i evidència:** `index.html#el-meu-proces`; `js/retrat.js`, `js/script.js`, `css/style.css` i `css/theme.css`.
+- **Pantalla i evidència:** `html/index.html#el-meu-proces`; `js/retrat.js`, `js/script.js`, `css/style.css` i `css/theme.css`.
 - **Objectiu:** presentar el projecte i donar accés a l’experiència des de la figura d’Ana.
 - **Proposta:** «Efecte Dominó» a l’esquerra i figura de píxels a la dreta. Subtítol: «Una operació pot ser la primera peça d’una cadena de canvis.»
 - **Observacions:** Ana demana títol més gran, figura més petita, subtítol alineat amb el títol i cama dreta amb fèrula en vermell. El zoom només ha d’activar-se damunt la silueta.
 - **Ajustos:** Anton condensada i Jost lleugera; fons crema; ombra al terra; detecció del píxel visible per al microzoom i el clic. La revisió actual conserva el focus real a la figura i el microzoom; Ana demana retirar el CTA explícit, el botó de pausa i l’aura vermella en escriptori i mòbil. La figura conserva el moviment de píxels i la rotació de portada.
-- **Prova i resultat:** càrrega del títol, subtítol, fonts i figura en escriptori i mòbil. L’enllaç va a `experiencia.html`. La reorganització dels fitxers es contrasta amb els estils i dimensions previs.
+- **Prova i resultat:** càrrega del títol, subtítol, fonts i figura en escriptori i mòbil. L’enllaç va a `html/experiencia.html`. La reorganització dels fitxers es contrasta amb els estils i dimensions previs.
 - **Aprenentatge i següent volta:** la figura dona continuïtat a l’origen personal. Comprovar si el públic identifica que és un accés clicable i revisar-lo manualment amb teclat i dispositius tàctils.
 
 ## 03 / Preparar-me: triar què portes
 
-- **Pantalla i evidència:** `experiencia.html#comencem`; `js/experiencia.js`, `js/retrat.js` i `css/experiencia.css`.
+- **Pantalla i evidència:** `html/experiencia.html#comencem`; `js/experiencia.js`, `js/retrat.js` i `css/experiencia.css`.
 - **Objectiu:** fer visible que transportar objectes condiciona les mans disponibles.
 - **Proposta:** comparar Normalitat i Lesió simultàniament. Sis opcions: bossa, motxilla, mòbil, got, caixa i paraigua; les claus van sempre a la butxaca.
 - **Observacions:** Ana demana conseqüències reals de la selecció, objectes amb contorns més clars, una sola crossa, menys text repetit i que els objectes no se superposin.
@@ -39,7 +39,7 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 ## 04 / Escales: dos ritmes, tres graons
 
-- **Pantalla i evidència:** `experiencia.html#recorregut`; `js/experiencia.js` i `css/experiencia.css`.
+- **Pantalla i evidència:** `html/experiencia.html#recorregut`; `js/experiencia.js` i `css/experiencia.css`.
 - **Objectiu:** mostrar que el mateix tram pot requerir més coordinació, atenció i temps.
 - **Proposta:** un clic inicia dos emplenaments sobre tres graons: Normalitat en 3 segons i Lesió en 12 segons dins la simulació.
 - **Observacions:** Ana demana graons junts, números alineats i llegibles, comptadors que sumin durant l’emplenament, un botó més petit i una composició estable. El text ha d’explicar l’esforç, no repetir els temps ni anomenar les condicions pel color.
@@ -49,7 +49,7 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 ## 05 / Porta: coordinar suport, pom i pas
 
-- **Pantalla i evidència:** `experiencia.html#canvi`; `js/experiencia.js` i `css/experiencia.css`.
+- **Pantalla i evidència:** `html/experiencia.html#canvi`; `js/experiencia.js` i `css/experiencia.css`.
 - **Objectiu:** representar la dificultat de travessar una porta quan cal mantenir un suport i gestionar la càrrega.
 - **Proposta:** primer clic compartit. Normalitat pot completar l’obertura en una acció; Lesió requereix tres passos. Portar objectes pot exigir deixar les mans lliures o demanar ajuda.
 - **Observacions:** Ana assenyala que les portes eren massa petites, tapaven objectes i que un únic missatge no permetia entendre l’avanç de cada condició. La nova volta afegeix el recompte al botó, la nota de desbloqueig i el pas de la figura a través de la porta. També demana que el botó no canviï de lloc.
@@ -59,7 +59,7 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 ## 06 / Canvis: revelar sis cartes
 
-- **Pantalla i evidència:** `experiencia.html#invisible`; `js/experiencia.js` i `css/experiencia.css`.
+- **Pantalla i evidència:** `html/experiencia.html#invisible`; `js/experiencia.js` i `css/experiencia.css`.
 - **Objectiu:** relacionar les accions anteriors amb preparació, autonomia, temps i esforç que no sempre es veuen.
 - **Proposta:** sis cartes grogues amb fitxes de dominó que es giren per descobrir un missatge.
 - **Observacions:** Ana rebutja una revelació massa senzilla, demana més de tres cartes, punts de dominó coherents amb el número, alçada constant i absència de scroll innecessari. No vol els missatges també a la dreta ni un botó de barrejar.
@@ -69,11 +69,11 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 ## 07 / Empatitza: passar de la descoberta al joc
 
-- **Pantalla i evidència:** `experiencia.html#empatitza`; `js/experiencia.js` i `css/experiencia.css`.
+- **Pantalla i evidència:** `html/experiencia.html#empatitza`; `js/experiencia.js` i `css/experiencia.css`.
 - **Objectiu:** connectar la comparació quotidiana amb la participació al minijoc.
 - **Proposta:** «El repte és el mateix. Les condicions, no.», «Empatitza jugant!» i una sola acció principal.
 - **Observacions:** Ana demana que el botó digui només «Juga», que porti al nivell sense lesió i que el subtítol es mantingui.
-- **Ajustos:** una única entrada a `joc.html?mode=normalitat`. Fletxa de retorn, sense una fletxa següent que repeteixi l’acció.
+- **Ajustos:** una única entrada a `html/joc.html?mode=normalitat`. Fletxa de retorn, sense una fletxa següent que repeteixi l’acció.
 - **Prova i resultat:** l’apartat s’assoleix en completar els quatre punts previs; l’enllaç de joc conserva mode=normalitat i el subtítol continua visible en les dues amplades.
 - **Aprenentatge i següent volta:** una acció principal redueix l’ambigüitat. Comprovar si la transició explica prou bé que ara comença una mecànica diferent.
 

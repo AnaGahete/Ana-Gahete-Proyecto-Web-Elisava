@@ -10,16 +10,16 @@ Pregunta de projecte: **Com podem fer visible l’esforç que s’amaga darrere 
 
 | Pantalla | Funcionament vigent |
 | --- | --- |
-| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura, accessible amb teclat. El retrat gira i fa un batec suau; amb el cursor sobre el cos o focus de teclat, el batec deixa pas al microzoom. Es respecta moviment reduït. |
-| [Sortir de casa](experiencia.html) | Comparació simultània Normalitat / Lesió, amb una crossa i cinc punts. L’avanç es fa amb botons i requereix completar la interacció de cada punt. |
+| [Entrada i portada](html/index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura, accessible amb teclat. El retrat gira i fa un batec suau; amb el cursor sobre el cos o focus de teclat, el batec deixa pas al microzoom. Es respecta moviment reduït. |
+| [Sortir de casa](html/experiencia.html) | Comparació simultània Normalitat / Lesió, amb una crossa i cinc punts. L’avanç es fa amb botons i requereix completar la interacció de cada punt. |
 | Preparar-me | Sis objectes seleccionables, claus obligatòries a la butxaca i conseqüències sobre les mans lliures. Els objectes apareixen amb les figures. |
 | Escales | Un clic inicia l’emplenament dels tres graons i els comptadors: 3 segons i 12 segons dins la simulació. |
 | Porta | Acció inicial compartida; la recuperació requereix coordinar tres passos. Progrés al botó i a les barres; nota al costat de la fletxa bloquejada. Les figures travessen la porta en completar el procés. |
 | Canvis | Sis cartes reversibles amb punts de dominó. Cada carta descoberta deixa una marca vermella sobre la figura. Cal descobrir-les totes per continuar. |
 | Empatitza | Resum de mans lliures, temps de les escales, intents de porta i cartes descobertes, seguit de «Juga» al nivell sense lesió. |
-| [Joc sense lesió](joc.html?mode=normalitat) | Carrer, Parc, Esport i Vida activa. Pràctica prèvia amb dos obstacles sense temps ni intents registrats. Moviment automàtic, salt, pausa, reinici i punts de control. En acabar, accés a jugar amb lesió. |
-| [Joc amb lesió](joc.html?mode=lesio) | Hospital, Casa, Rehabilitació i Gimnàs adaptat. Mateixes posicions i mides de tots els obstacles, buits i graons. Canvien l’estètica, la velocitat, el salt i la resposta immediata al botó. |
-| Comparació | Disponible després de completar tots dos nivells. Taula i barres de temps i intents, progrés i reflexió final. «Inici» porta a index.html; «Torna a jugar» al nivell sense lesió. |
+| [Joc sense lesió](html/joc.html?mode=normalitat) | Carrer, Parc, Esport i Vida activa. Pràctica prèvia amb dos obstacles sense temps ni intents registrats. Moviment automàtic, salt, pausa, reinici i punts de control. En acabar, accés a jugar amb lesió. |
+| [Joc amb lesió](html/joc.html?mode=lesio) | Hospital, Casa, Rehabilitació i Gimnàs adaptat. Mateixes posicions i mides de tots els obstacles, buits i graons. Canvien l’estètica, la velocitat, el salt i la resposta immediata al botó. |
+| Comparació | Disponible després de completar tots dos nivells. Taula i barres de temps i intents, progrés i reflexió final. «Inici» porta a html/index.html; «Torna a jugar» al nivell sense lesió. |
 
 Els resultats es desen només al navegador amb localStorage. El temps de joc acumula els intents fallits i exclou les pauses. Si l’emmagatzematge no està disponible, no s’ha d’interrompre la partida.
 
@@ -40,9 +40,11 @@ El dominó és una metàfora de connexions possibles. No confondre correlació i
 ## Estructura del repositori
 
 ```text
-index.html             Entrada i portada
-experiencia.html       Recorregut interactiu
-joc.html               Dos nivells i comparació
+index.html             Accés compatible que redirigeix a html/index.html
+html/                  Pàgines completes del web
+html/index.html        Entrada i portada
+html/experiencia.html  Recorregut interactiu
+html/joc.html          Dos nivells i comparació
 README.md              Presentació i accés a la documentació
 CONTEXT.md             Context i estat vigent
 INSTRUCTIONS.md        Criteris i procediment de treball
@@ -55,7 +57,7 @@ Fitxes-Loop/                  Fitxes del loop
 .agents/               Procediment de continuïtat del projecte
 ```
 
-Els controladors de les tres pàgines es mantenen separats perquè cadascun gestiona interaccions diferents. La figura i el seu model estan unificats a `js/retrat.js`, compartit entre portada i experiència. No cal instal·lar paquets ni fer una compilació: el web és estàtic. Obrir `index.html` o servir la carpeta amb un servidor estàtic; publicar a GitHub Pages des de la carpeta arrel de main si aquesta és la configuració del repositori.
+Els controladors de les tres pàgines es mantenen separats perquè cadascun gestiona interaccions diferents. La figura i el seu model estan unificats a `js/retrat.js`, compartit entre portada i experiència. No cal instal·lar paquets ni fer una compilació: el web és estàtic. Obrir `html/index.html` o servir la carpeta amb un servidor estàtic; publicar a GitHub Pages des de la carpeta arrel de main si aquesta és la configuració del repositori.
 
 
 ## Adaptació mòbil

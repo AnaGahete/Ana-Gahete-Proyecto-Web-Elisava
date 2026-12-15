@@ -9,7 +9,7 @@ La revisió inclou càrrega, controls, modes, punts de control, desbloqueig de c
 
 ## 08 / Joc: Abans de la lesió
 
-- **Pantalla i evidència:** `joc.html?mode=normalitat`; `js/joc.js` i `css/joc.css`.
+- **Pantalla i evidència:** `html/joc.html?mode=normalitat`; `js/joc.js` i `css/joc.css`.
 - **Objectiu:** presentar el primer recorregut i generar les dades d’una partida.
 - **Proposta:** moviment automàtic i salt amb espai, fletxa amunt, toc o botó. Quatre escenaris: Carrer, Parc, Esport i Vida activa.
 - **Observacions:** Ana demana que tot càpiga a la pantalla, més varietat d’escenaris i obstacles, menys color de fons i la barra d’etapes dins el joc. En acabar, l’acció ha de ser jugar amb lesió.
@@ -19,7 +19,7 @@ La revisió inclou càrrega, controls, modes, punts de control, desbloqueig de c
 
 ## 09 / Joc: Durant la recuperació
 
-- **Pantalla i evidència:** `joc.html?mode=lesio`; `js/joc.js` i `css/joc.css`.
+- **Pantalla i evidència:** `html/joc.html?mode=lesio`; `js/joc.js` i `css/joc.css`.
 - **Objectiu:** oferir una segona experiència amb unes condicions de moviment diferents.
 - **Proposta:** Hospital, Casa, Rehabilitació i Gimnàs adaptat. Menys velocitat i capacitat de salt, resposta immediata al botó i exactament la mateixa geometria que a Normalitat.
 - **Observacions:** Ana vol que el nivell es diferenciï visualment del primer i que els espais tinguin una identitat recognoscible. No vol un altre botó de Lesió a la part inferior que repeteixi la capçalera.
@@ -29,7 +29,7 @@ La revisió inclou càrrega, controls, modes, punts de control, desbloqueig de c
 
 ## 10 / Comparació i reflexió final
 
-- **Pantalla i evidència:** `joc.html?mode=lesio&view=comparacio`, `#resultats`; `js/joc.js` i `css/joc.css`.
+- **Pantalla i evidència:** `html/joc.html?mode=lesio&view=comparacio`, `#resultats`; `js/joc.js` i `css/joc.css`.
 - **Objectiu:** donar sentit als resultats i connectar-los amb l’empatia envers una recuperació.
 - **Proposta:** taula de temps, intents i progrés de les darreres partides completades; missatge «El repte és el mateix. Les condicions, no.»
 - **Observacions:** Ana demana retirar dos paràgrafs explicatius i afegir la intencionalitat del joc. «Torna a jugar» ha de portar al nivell sense lesió i «Inici» a l’experiència.

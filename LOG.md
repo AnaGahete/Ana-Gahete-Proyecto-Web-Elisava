@@ -1111,3 +1111,7 @@ Dividit FICHES-LOOP.md en dos documents: Portada i experiència (01–07) i Jocs
 
 ### 2026-12-15 · Carpeta Fitxes-Loop
 Ana demana reanomenar la carpeta de fitxes com a Fitxes-Loop. Moguts els dos documents des de docs i actualitzats els enllaços vigents.
+
+
+### 2026-12-15 · Pàgines a la carpeta html
+Ana demana agrupar els HTML a html/. Mogudes les tres pàgines completes, ajustades les rutes de CSS, scripts i favicon i actualitzada la documentació. A l’arrel només queden redireccions mínimes per conservar l’entrada de GitHub Pages i els enllaços antics, mantenint consultes i fragments.
