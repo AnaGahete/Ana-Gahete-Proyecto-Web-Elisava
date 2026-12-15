@@ -24,7 +24,7 @@ Criteris vigents per treballar en aquest repositori. Revisats el 15 de desembre 
 
 
 ## Continuïtat i publicació
-Llegir [CONTEXT.md](CONTEXT.md), [SOUL.md](SOUL.md) i les darreres entrades de [LOG.md](LOG.md) abans de reprendre el projecte. Consultar [les fitxes del loop](docs/FICHES-LOOP.md) per entendre les pantalles.
+Llegir [CONTEXT.md](CONTEXT.md), [SOUL.md](SOUL.md) i les darreres entrades de [LOG.md](LOG.md) abans de reprendre el projecte. Consultar [les fitxes de portada i experiència](docs/FICHES-LOOP-EXPERIENCIA.md) i [les fitxes dels jocs i la comparació](docs/FICHES-LOOP-JOC.md) per entendre les pantalles.
 
 Respectar les decisions confirmades per Ana i les seves indicacions de treball local. Publicar només quan ho demani explícitament per a la versió corresponent; una publicació anterior no autoritza automàticament canvis futurs. No utilitzar força ni substituir l’historial de GitHub.
 

@@ -1074,3 +1074,36 @@ Ana autoritza publicar el botó Juga únic al peu del punt 5. Verificada l’ali
 
 ### 2026-12-15 · Documents d’entrega a l’arrel
 Ana demana que LOG.md, CONTEXT.md, SOUL.md i INSTRUCTIONS.md siguin visibles directament a GitHub. Moguts LOG i SOUL des de docs, recuperats CONTEXT i INSTRUCTIONS a partir del README i dels criteris vigents. README convertit en índex; actualitzats els enllaços de les fitxes i el procediment de continuïtat. Eliminades les còpies antigues de docs. Publicació autoritzada per aquesta petició.
+
+
+## Arxiu d’iteracions traslladat de FICHES-LOOP.md
+
+Aquests apunts són històrics. Les decisions posteriors prevalen quan una proposta es va retirar o modificar.
+
+## Nova volta del loop — Adaptació mòbil, 12/12/2026
+
+- **Observació d’Ana:** la versió mòbil no resulta satisfactòria, tot i les comprovacions prèvies de càrrega. La revisió mostra massa espai buit a la portada, subtítol diminut i un comparador que ocupa gairebé tota la pantalla abans dels controls.
+- **Proposta:** composició pròpia per a mòbil, conservant fonts, paleta, contingut i mecàniques.
+- **Ajustos:** portada vertical amb figura centrada i accés visible; passos al capdamunt; comparador compacte; zona d’accions amb desplaçament intern quan cal, sense saltar de punt; cartes en dues columnes; botons tàctils més còmodes i comparació final desplaçable. Les escales prioritzen botó, comptadors i graons en el mateix camp visual. També es revisa l’orientació horitzontal.
+- **Prova:** emulació tàctil amb viewport de 320 × 667, 390 × 844, 430 × 932 i 844 × 390. Cap desbordament horitzontal de pàgina en les pantalles provades. Flux complet a 390 px: seleccionar motxilla, esperar l’emplenament de les escales, obrir les portes en tres passos i girar les sis cartes; desbloqueig correcte. Joc: inici, salt, pausa i bloqueig de comparació fins a disposar dels dos resultats. Resultats de mostra només al perfil de prova. Revisió visual de portada, escales, portes, cartes, joc i comparació; revisió d’escriptori a 1388 × 781.
+- **Resultat:** contingut i controls llegibles en les composicions revisades; figures visibles també en horitzontal. Aquesta comprovació d’emulació no substitueix dispositius físics ni proves amb públic.
+- **Següent iteració:** valoració d’Ana des del seu telèfon i proves amb participants abans de considerar validada l’experiència mòbil.
+
+## Nova volta del loop — Prioritats de coherència, 12/12/2026 (només local)
+
+- **Observació:** Ana detecta que els obstacles més fàcils de Lesió i l’aprenentatge del primer nivell contradiuen la formulació literal del repte. També demana resoldre descobriment d’accions, accessibilitat i solapaments.
+- **Proposta aplicada:** una geometria compartida, Lesió a mitja velocitat amb salt més curt i retard de 120 ms; pràctica prèvia sense registre; gràfics amb dades reals, sense forçar els intents. CTA, pausa, focus i metadades; cinc passos coherents; porta amb progrés i nota, cartes amb marques i resum final dels quatre punts.
+- **Prova física:** nivells complets sense fallades amb el motor real en una còpia temporal: 25,37 s i 50,72 s. Geometria comparada exactament; pràctica de dos obstacles plana, sense temps ni intents afegits als resultats. Entrada retardada entre 116,7 i 125 ms amb pas de 8,33 ms.
+- **Prova d’interfície:** flux complet a 1388 × 900 i 375 × 812 amb càrrega que bloqueja la porta, resolució, 3 passos, 6 cartes i resum. Comprovats pausa/represa, moviment reduït i Tab fins a CTA, pausa i figura. Captures amb temps i intents d’exemple separats de les dades de l’usuari; també es comprova que un recompte de Lesió inferior es representa sense manipular-lo.
+- **Resultat:** els 19 canvis queden implementats en local; la valoració visual d’Ana i les proves amb participants continuen pendents. No s’ha fet commit ni push. La versió publicada de GitHub es manté com estava.
+
+## Nova volta del loop — Resposta immediata i claredat visual (només local)
+
+- **Observacions:** Ana troba massa difícil el retard del salt i no vol l’expressió «Joc normal». Demana plural al peu de Preparar-me, crossa al lateral, graons sense requadre, marques més visibles i recorregut dret separat de la capçalera.
+- **Ajustos:** salt immediat en tots dos modes amb la velocitat i el salt curt conservats; Espai inicia, repeteix o reprèn el joc. Primer mode «Joc sense lesió». Crossa lateral en la capa del darrere; marques DOM de 30 px (25 px en mòbil) que no s’encongeixen amb el dibuix. Recorregut desplaçat 12 px avall i números de graó sense requadre.
+- **Proves:** partides completes amb el motor real després de retirar el retard: 25,37 s i 50,72 s, sense fallar. Tecla Espai comprovada per iniciar, saltar i reprendre en els dos modes; l’impuls vertical és immediat abans del pas de física. Comprovació visual a 1388 × 781 i 375 × 812: sis marques visibles amb mida mínima, números sense fons ni vora i nodes per sota de la capçalera.
+- **Resultat:** canvis locals pendents de valoració. Cap publicació a GitHub.
+
+
+### 2026-12-15 · Separació de les fitxes segons el retorn docent
+Dividit FICHES-LOOP.md en dos documents: Portada i experiència (01–07) i Jocs i comparació (08–10). El registre d’iteracions es conserva aquí en lloc de carregar les fitxes amb un segon historial. CONTEXT.md i INSTRUCTIONS.md ja tenen funcions separades a l’arrel. Actualitzats els enllaços; reorganització documental autoritzada per publicar per Ana el 15/12/2026.

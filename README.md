@@ -18,7 +18,7 @@ Els quatre documents es troben directament a la carpeta arrel:
 | [SOUL.md](SOUL.md) | Propòsit, valors, to i manera de col·laborar amb Ana. |
 | [INSTRUCTIONS.md](INSTRUCTIONS.md) | Criteris visuals, procediment de treball, comprovacions i publicació. |
 
-Documentació complementària: [fitxes del loop](docs/FICHES-LOOP.md).
+Documentació complementària: [fitxes de portada i experiència](docs/FICHES-LOOP-EXPERIENCIA.md) i [fitxes dels jocs i la comparació](docs/FICHES-LOOP-JOC.md).
 
 ## Obrir el projecte
 

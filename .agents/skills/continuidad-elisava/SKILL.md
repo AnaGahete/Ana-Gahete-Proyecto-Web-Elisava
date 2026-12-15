@@ -10,7 +10,7 @@ description: Procedimiento para iniciar, continuar y cerrar sesiones del reposit
 
 ## Inicio
 1. Acceder a la versión actual del repositorio si la conexión GitHub está disponible.
-2. Leer `README.md`, `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md` y las últimas entradas de `LOG.md`. Consultar `docs/FICHES-LOOP.md` para las pantallas trabajadas.
+2. Leer `README.md`, `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md` y las últimas entradas de `LOG.md`. Consultar `docs/FICHES-LOOP-EXPERIENCIA.md` y `docs/FICHES-LOOP-JOC.md` para las pantallas trabajadas.
 3. Revisar los archivos de código relevantes para la tarea.
 4. Resumir estado, decisiones vigentes y pendientes.
 5. Si falta información o acceso, explicar la limitación.
