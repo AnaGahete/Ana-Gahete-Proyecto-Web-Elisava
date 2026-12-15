@@ -51,7 +51,7 @@ LOG.md                 Registre històric
 css/                   Estils de cada pàgina i tema compartit
 js/                    Controladors i figura compartida
 assets/                Anton, Jost, les llicències i el favicon SVG
-docs/                  Fitxes del loop
+Fitxes-Loop/                  Fitxes del loop
 .agents/               Procediment de continuïtat del projecte
 ```
 

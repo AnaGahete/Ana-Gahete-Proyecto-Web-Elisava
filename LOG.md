@@ -1107,3 +1107,7 @@ Aquests apunts són històrics. Les decisions posteriors prevalen quan una propo
 
 ### 2026-12-15 · Separació de les fitxes segons el retorn docent
 Dividit FICHES-LOOP.md en dos documents: Portada i experiència (01–07) i Jocs i comparació (08–10). El registre d’iteracions es conserva aquí en lloc de carregar les fitxes amb un segon historial. CONTEXT.md i INSTRUCTIONS.md ja tenen funcions separades a l’arrel. Actualitzats els enllaços; reorganització documental autoritzada per publicar per Ana el 15/12/2026.
+
+
+### 2026-12-15 · Carpeta Fitxes-Loop
+Ana demana reanomenar la carpeta de fitxes com a Fitxes-Loop. Moguts els dos documents des de docs i actualitzats els enllaços vigents.
