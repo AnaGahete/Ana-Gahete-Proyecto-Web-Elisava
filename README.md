@@ -22,12 +22,11 @@ Documentació complementària: [fitxes de portada i experiència](Fitxes-Loop/FI
 
 ## Obrir el projecte
 
-El web és estàtic. Obrir `html/index.html` o servir la carpeta amb un servidor estàtic; no cal instal·lar paquets ni fer una compilació.
+El web és estàtic. Obrir `index.html` o servir la carpeta amb un servidor estàtic; no cal instal·lar paquets ni fer una compilació.
 
-- `html/index.html`: dominó inicial i portada amb retrat interactiu.
-- `html/experiencia.html`: recorregut de cinc punts amb comparació Normalitat / Lesió.
-- `html/joc.html`: pràctica, dos modes del joc i comparació final.
+- `index.html`: dominó inicial i portada amb retrat interactiu.
+- `experiencia.html`: recorregut de cinc punts amb comparació Normalitat / Lesió.
+- `joc.html`: pràctica, dos modes del joc i comparació final.
 
 La versió actual està adaptada a escriptori i mòbil. Les versions anteriors es conserven a l’historial de GitHub. Documentació reorganitzada el 15 de desembre de 2026.
 
-Les pàgines completes són dins de `html/`. Els tres HTML mínims de l’arrel només redirigeixen a aquesta carpeta, preservant l’enllaç principal i els enllaços antics amb el mode de joc i els fragments. No contenen còpies de les pàgines.

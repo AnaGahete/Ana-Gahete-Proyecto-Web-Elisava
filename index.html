@@ -1,2 +1,32 @@
-<!doctype html>
-<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Efecte Dominó</title><script>location.replace('html/index.html'+location.search+location.hash);</script><noscript><meta http-equiv="refresh" content="0;url=html/index.html"></noscript></head><body><a href="html/index.html">Obrir Efecte Dominó</a></body></html>
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F3F0EA">
+  <title>Efecte Dominó</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Una operació pot iniciar una cadena de canvis. Descobreix Efecte Dominó, una experiència interactiva sobre mobilitat, autonomia i recuperació."><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head>
+<body>
+  <main>
+  <section class="escena" role="button" tabindex="0" aria-label="Prem per anar directament a la segona pantalla. Una fila de peces negres ocupa tot l’ample de la pantalla. Una ràfega de vent les fa caure en cadena i les peces es recol·loquen per formar el títol del projecte.">
+
+    <canvas id="vent" aria-hidden="true"></canvas>
+    <div class="fila" aria-hidden="true"><div class="entrada-peces" id="peces"></div></div>
+  </section>
+  <section class="retrat-seccio" id="el-meu-proces" tabindex="-1" aria-label="El meu procés">
+    <header class="titol-final" id="titol-final">
+      <h1>Efecte Dominó</h1>
+      <p>Una operació pot ser la primera peça d’una cadena de canvis.</p>
+    </header>
+    <canvas id="transformacio" aria-hidden="true"></canvas>
+    <a id="retrat-enllac" inert href="experiencia.html" aria-label="Obre la pàgina de la meva experiència">
+    <canvas id="retrat-canvas" width="600" height="800" role="img" aria-label="Figura d’Ana amb la cama dreta amb fèrula destacada en vermell, amb el rostre simplificat i girant en tres dimensions."></canvas>
+    </a>
+  </section>
+  </main>
+  <script src="js/script.js" defer></script>
+  <script src="js/retrat.js" defer></script>
+</body>
+</html>

@@ -1115,3 +1115,7 @@ Ana demana reanomenar la carpeta de fitxes com a Fitxes-Loop. Moguts els dos doc
 
 ### 2026-12-15 · Pàgines a la carpeta html
 Ana demana agrupar els HTML a html/. Mogudes les tres pàgines completes, ajustades les rutes de CSS, scripts i favicon i actualitzada la documentació. A l’arrel només queden redireccions mínimes per conservar l’entrada de GitHub Pages i els enllaços antics, mantenint consultes i fragments.
+
+
+### 2026-12-15 · Desfeta la carpeta html
+A petició d’Ana, revertida l’agrupació dels HTML: les tres pàgines completes tornen a l’arrel i s’elimina la carpeta html amb les redireccions anteriors. Restaurades les rutes dels recursos i la documentació.
