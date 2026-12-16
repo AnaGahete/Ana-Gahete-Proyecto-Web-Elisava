@@ -46,3 +46,14 @@ La revisió inclou càrrega, controls, modes, punts de control, desbloqueig de c
 
 El propòsit es recull a [SOUL](../SOUL.md), l’estat vigent a [CONTEXT](../CONTEXT.md) i el registre de canvis a [LOG](../LOG.md).
 
+
+
+## Iteració confirmada · Joc ampli i àudio (16/12/2026)
+
+- **Observació:** la professora proposa donar més protagonisme al joc i agrupar els marcadors; Ana concreta la posició dels controls i els marges.
+- **Ajust final:** títol en majúscules fora del marc, marcador dins a dalt a la dreta i Pausa al peu amb Saltar i Reiniciar. Marc, títol i controls alineats amb els marges de la capçalera.
+- **Pràctica:** fons propi amb quadrícula, marques grogues i guies de salt; només efecte sonor de salt, sense música ni xoc.
+- **Àudio:** salt arcade, efecte de xoc i dues melodies originals diferents, de volum baix; la de Lesió també és dinàmica. La música s’atura fora de la partida activa.
+- **Decisió visual:** prova del retrat 3D petit descartada per Ana; es conserva el personatge original. Física i col·lisions conservades.
+- **Comprovacions:** distribució revisada en dues amplades d’escriptori i dues de mòbil en la iteració de joc ampli. Revisió del codi d’àudio i dels estats. L’escolta real i la prova en dispositius físics continuen pendents.
+- **Publicació:** Ana autoritza publicar el conjunt el 16/12/2026. Següent volta: valorar comprensió, dificultat i àudio amb persones usuàries.

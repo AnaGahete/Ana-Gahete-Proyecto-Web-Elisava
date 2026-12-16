@@ -1,6 +1,6 @@
 # INSTRUCTIONS · Efecte Dominó
 
-Criteris vigents per treballar en aquest repositori. Revisats el 15 de desembre de 2026.
+Criteris vigents per treballar en aquest repositori. Revisats el 16 de desembre de 2026.
 
 ## Identitat visual i criteris
 
@@ -37,3 +37,6 @@ Comprovar els canvis en escriptori i mòbil quan afectin la distribució. Revisa
 
 ## Organització dels documents
 Els quatre fitxers exigits per l’entrega es mantenen a la vista a la carpeta arrel: LOG.md, CONTEXT.md, SOUL.md i INSTRUCTIONS.md. Evitar-ne còpies duplicades en altres carpetes. Les versions anteriors es conserven a l’historial de GitHub.
+
+## Decisions confirmades del 16/12/2026
+Conservar el personatge original del joc, el salt immediat i les dues melodies diferenciades; la pràctica només té efecte de salt. Música només durant la partida activa. Mantenir Pausa amb Saltar i Reiniciar al peu i el marc alineat amb la capçalera. La benvinguda del recorregut es recorda independentment de les dades de joc.

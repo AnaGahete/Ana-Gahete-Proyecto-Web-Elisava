@@ -1,6 +1,11 @@
 (() => {
  'use strict';
  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const welcome=$('#benvinguda-recorregut'),welcomeKey='efecte-domino-recorregut-benvinguda-v1';
+ let welcomeSeen=false;try{welcomeSeen=localStorage.getItem(welcomeKey)==='vist';}catch{}
+ if(!welcomeSeen){welcome.showModal();welcome.addEventListener('cancel',event=>event.preventDefault());}
+ $('#comencar-recorregut').addEventListener('click',()=>{try{localStorage.setItem(welcomeKey,'vist');}catch{}welcome.close();$('#titol-relat').setAttribute('tabindex','-1');$('#titol-relat').focus({preventScroll:true});});
+
  const steps=all('.pas[data-step]'),names=['Preparar-me','Escales','Porta','Canvis','Empatitza'],modes=['normalitat','lesio'];
  const inventory=new Set(['claus']),counts={normalitat:0,lesio:0},doors={normalitat:false,lesio:false},doorAttempts={normalitat:0,lesio:0};
  const loads={claus:{label:'Claus',hands:0},bossa:{label:'Bossa',hands:1},motxilla:{label:'Motxilla',hands:0},mobil:{label:'Mòbil',hands:1},got:{label:'Got',hands:1},caixa:{label:'Caixa',hands:2},paraigua:{label:'Paraigua',hands:1}};
@@ -54,14 +59,14 @@
  function stairTick(now){for(const mode of modes){stairProgress[mode]=Math.min(1,(now-stairStart)/(mode==='normalitat'?3000:12000));counts[mode]=Math.min(3,Math.floor(stairProgress[mode]*3+1e-8));}if(stairProgress.lesio>=1){stairRunning=false;render();}else{paintStairs();renderNavigation();}if(stairRunning)stairFrame=requestAnimationFrame(stairTick);}
  function renderNavigation(){
   const unlocked=lastUnlocked(),done=completedSteps();all('[data-go-step],[data-stop]').forEach(button=>{const target=Number(button.dataset.goStep??button.dataset.stop);button.disabled=target>unlocked;button.setAttribute('aria-disabled',String(button.disabled));button.classList.toggle('is-complete',Boolean(done[target]));});
-  $('#juga-final').hidden=step!==4;$('#pas-anterior').hidden=step===0;$('#pas-seguent').hidden=step===4;$('#pas-seguent').disabled=step>=unlocked;$('#pas-seguent').setAttribute('aria-disabled',String(step>=unlocked));
+  $('#juga-final').hidden=step!==4;if(step===4)requestAnimationFrame(()=>{$('.fletxes-passos').style.setProperty('--ample-juga',$('#juga-final').getBoundingClientRect().width+'px');});$('#pas-anterior').hidden=step===0;$('#pas-seguent').hidden=step===4;$('#pas-seguent').disabled=step>=unlocked;$('#pas-seguent').setAttribute('aria-disabled',String(step>=unlocked));
   const messages=['Tria què vols portar. Pots escollir diversos objectes.','Completa els dos ritmes per continuar.',handLoad()&&!help&&tried?'Allibera les mans o demana ajuda.':`Completa els passos amb crosses (${doorPhase}/3).`,'Descobreix les sis cartes per continuar.'];
   const note=$('#estat-navegacio'),locked=step<4&&!done[step];note.hidden=!locked;note.textContent=locked?messages[step]:'';$('#pas-seguent').title=locked?messages[step]:'Següent';$('.fletxes-passos').dataset.locked=String(locked);
  }
  function renderSummary(){
-  const holder=$('#resum-recorregut'),table=document.createElement('table'),caption=document.createElement('caption');caption.textContent='El teu recorregut, en dues condicions';table.append(caption);
+  const holder=$('#resum-recorregut'),table=document.createElement('table');table.setAttribute('aria-label','Resum del recorregut en les dues condicions');
   const head=document.createElement('thead'),row=document.createElement('tr');for(const text of ['Acció','Normalitat','Lesió']){const th=document.createElement('th');th.scope='col';th.textContent=text;row.append(th);}head.append(row);table.append(head);
-  const body=document.createElement('tbody');const data=[['Mans lliures en preparar-te',hands('normalitat',preparedLoad)+' / 2',hands('lesio',preparedLoad)+' / 2'],['Temps a les escales',(stairProgress.normalitat*3).toFixed(1).replace('.',',')+' s',(stairProgress.lesio*12).toFixed(1).replace('.',',')+' s'],['Intents a la porta',String(doorAttempts.normalitat),String(doorAttempts.lesio)],['Cartes descobertes','—',discovered+' / 6']];
+  const body=document.createElement('tbody');const data=[['Mans lliures en preparar-te',hands('normalitat',preparedLoad)+' / 2',hands('lesio',preparedLoad)+' / 2'],['Temps a les escales',(stairProgress.normalitat*3).toFixed(1).replace('.',',')+' s',(stairProgress.lesio*12).toFixed(1).replace('.',',')+' s'],['Intents a la porta',String(doorAttempts.normalitat),String(doorAttempts.lesio)]];
   for(const values of data){const tr=document.createElement('tr');values.forEach((value,i)=>{const cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';cell.textContent=value;tr.append(cell);});body.append(tr);}table.append(body);holder.replaceChildren(table);
  }
  function resetDoor(){doors.normalitat=doors.lesio=false;tried=help=false;doorPhase=0;}

@@ -86,3 +86,15 @@ Cada fitxa descriu objectiu, proposta, observacions, ajustos, comprovacions i se
 
 El propòsit es recull a [SOUL](../SOUL.md), l’estat vigent a [CONTEXT](../CONTEXT.md) i el registre de canvis a [LOG](../LOG.md).
 
+
+
+## Iteració confirmada · Accessos de portada (16/12/2026)
+Ana demana dos bocadillos al costat del 3D: Recorregut i Joc. Proposta implementada amb dos enllaços explícits, visibles un cop entra la figura, mantenint també l’accés des del cos. Comprovada la visibilitat i la mida tàctil en escriptori i mòbil. Publicació autoritzada per Ana el 16/12/2026.
+
+## Iteració confirmada · Benvinguda i claredat del recorregut (16/12/2026)
+
+- **Observacions:** explicar què es veurà abans del primer accés, unificar els títols i simplificar el resum final.
+- **Ajustos:** diàleg inicial en català amb una única acció per començar, recordat al navegador; no es repeteix després de jugar. Navegació «Recorregut», sense lema central. Títols uniformes i menys separació al punt 2.
+- **Tancament:** taula de tres dades (mans, temps i porta), sense peu ni fila de cartes; «Empatitza jugant!» centrat damunt de «Juga» al peu dret.
+- **Comprovació:** revisió del record persistent independent del joc i de l’accés amb diàleg modal i retorn de focus. Pendents revisió amb tecnologies d’assistència i dispositius físics.
+- **Decisió:** canvis autoritzats per publicar el 16/12/2026; no es recupera l’aura de mans lliures descartada.

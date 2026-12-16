@@ -1119,3 +1119,132 @@ Ana demana agrupar els HTML a html/. Mogudes les tres pàgines completes, ajusta
 
 ### 2026-12-15 · Desfeta la carpeta html
 A petició d’Ana, revertida l’agrupació dels HTML: les tres pàgines completes tornen a l’arrel i s’elimina la carpeta html amb les redireccions anteriors. Restaurades les rutes dels recursos i la documentació.
+
+
+### 2026-12-16 · Aura amb zero mans lliures (local)
+Afegida una aura vermella al voltant de cada retrat de Preparar-me quan el recompte propi arriba a 0 mans lliures. Es calcula independentment en Normalitat i Lesió i es retira en recuperar disponibilitat o canviar de punt. Efecte sobre la silueta de píxels, sense parpelleig. Pendent de publicació.
+
+
+### 2026-12-16 · Retirada de l’aura (local)
+Ana descarta l’aura vermella amb zero mans lliures. Eliminats l’estat visual, els estils i la menció al context; figures restaurades sense aura. La prova no s’havia publicat a GitHub.
+
+
+### 2026-12-16 · Cabecera sense lema (local)
+Retirat «Una acció · dues realitats» de la cabecera d’Interacció a petició d’Ana. Logo i navegació conservats. Sense publicar.
+
+
+### 2026-12-16 · Títol de Preparar-me (local)
+Canviat «Sortir de casa.» per «Surts de casa. Què t’endús?», amb afirmació i pregunta com al punt Escales. Sense publicar.
+
+
+### 2026-12-16 · Preparar-me sense scroll (local)
+Ajustats el títol amb pregunta i els espais dels objectes en escriptori de poca alçada. En mòbil el títol es disposa en una sola línia quan hi cap. Es conserven els objectes, les explicacions i les fletxes al peu. Sense publicar.
+
+
+### 2026-12-16 · Títols uniformes (local)
+Unificats mida i interlineat dels cinc títols de l’experiència amb Escales com a referència: clamp(30px,3vw,40px) / 1,08 en escriptori i 28px / 1,04 en mòbil. Retirades les excepcions recents de Preparar-me i el canvi de mida segons l’alçada del contingut. Sense publicar.
+
+
+### 2026-12-16 · Text d’instrucció d’Escales retirat (local)
+Eliminada la frase «Prem Comparar els ritmes i observa com baixen totes dues» del punt 2, conservant l’explicació i el botó. Sense publicar.
+
+
+### 2026-12-16 · Separació del títol d’Escales (local)
+Reduït a 8 px el marge sota el títol del punt 2 i retirat el marge superior del recuadre explicatiu en escriptori. Sense publicar.
+
+
+### 2026-12-16 · Resum sense recompte de cartes (local)
+Retirada la fila Cartes descobertes de la taula d’Empatitza, conservant mans lliures, temps de les escales i intents de la porta. El recompte del punt Canvis i el desbloqueig es mantenen. Sense publicar.
+
+
+### 2026-12-16 · Ordre del tancament d’Empatitza (local)
+Moguda la taula del resum per damunt del text Empatitza jugant, mantenint Juga al peu. Sense publicar.
+
+
+### 2026-12-16 · Taula sense subtítol (local)
+Retirat el caption visible El teu recorregut, en dues condicions; taula amb nom accessible conservat. Sense publicar.
+
+
+### 2026-12-16 · Invitació al joc al peu (local)
+Mogut Empatitza jugant a l’extrem inferior dret de la columna, just damunt de Juga, visible només al punt 5. Retirat del bloc de la taula. Sense publicar.
+
+
+### 2026-12-16 · Posició de la invitació al joc (local)
+Elevat 12 px addicionals el text Empatitza jugant, alineat al marge dret del botó Juga. Sense publicar.
+
+
+### 2026-12-16 · Invitació centrada sobre Juga (local)
+Centrat Empatitza jugant respecte de l’amplada real del botó, mantenint la separació vertical de 20 px. Sense publicar.
+
+
+### 2026-12-16 · Proposta de joc immersiu (local)
+Arran del comentari docent, l’escenari ocupa tota l’àrea sota la cabecera. Títol i marcador superposats: temps, intents, progrés i pausa agrupats en un panell superior dret en escriptori; en mòbil, panell sota el títol. Controls a la part inferior de l’escenari. La comparació conserva la seva distribució. Comprovats marc a amplada completa, controls visibles i inici de partida a 1388×781, 1228×710, 390×844 i 375×667. Sense canvis de física. Només local, pendent de valoració.
+
+
+### 2026-12-16 · Controls externs al marc del joc (local)
+Ana precisa la proposta immersiva: títol i Pausa fora del marc, a la franja superior; instruccions de teclat, Saltar i Reiniciar fora del marc al peu. Només temps, intents i progrés queden superposats dins del joc a dalt a la dreta. Substituïdes les regles de la proposta anterior. Verificats límits i funcionament de pausa en dos formats d’escriptori i dos de mòbil. Sense publicar.
+
+
+### 2026-12-16 · Títols de joc en majúscules (local)
+Aplicat el tractament en majúscules als títols principals dels dos modes i de la pràctica, coherent amb Interacció. Sense publicar.
+
+
+### 2026-12-16 · Escenari propi per a la pràctica (local)
+Substituït el carrer de fons de la pràctica per una retícula neutra de zona d’entrenament, amb dues guies de salt discontínues numerades i marques grogues al terra. El primer nivell conserva la seva decoració. Sense canvis en geometria, física ni registre de temps. Sense publicar.
+
+
+### 2026-12-16 · Nom de navegació: Recorregut (local)
+Ana escull Recorregut per substituir Interacció a les cabeceres de l’experiència i dels jocs. Destins i marcatge actiu conservats. Sense publicar.
+
+
+### 2026-12-16 · Bocadillos de navegació a la portada (local)
+Afegits dos bocadillos al costat del retrat: Recorregut i Joc, amb accés directe a experiencia.html i al joc sense lesió. Es mostren en acabar l’entrada del retrat, amb focus de teclat i estats hover. Distribució adaptada a mòbil; el gir, el batec i el microzoom es conserven. Comprovats els límits dels dos accessos a 1388×781, 1228×710, 375×667 i 390×844. Sense publicar.
+
+
+### 2026-12-16 · Bocadillos sense fletxes (local)
+Retirades les fletxes interiors dels accessos Recorregut i Joc de la portada. Sense publicar.
+
+
+### 2026-12-16 · Distància simètrica dels bocadillos (local)
+Posició de Joc calculada a partir de la vora interior de Recorregut, prenent com a eix el centre del retrat. Distància de Recorregut conservada; reajust amb fonts i canvi de mida. Sense publicar.
+
+
+### 2026-12-16 · Bocadillo Joc més separat (local)
+Desplaçat Joc 20 px cap a la dreta, conservant Recorregut. Sense publicar.
+
+
+### 2026-12-16 · Bocadillo Recorregut més proper (local)
+Acostat Recorregut 12 px al retrat sense modificar la posició de Joc. Sense publicar.
+
+
+### 2026-12-16 · Marges del joc alineats amb la cabecera (local)
+Títol i contingut exterior inferior dels jocs amb el mateix marge lateral que la cabecera: 4vw en escriptori i 16px en mòbil. Sense publicar.
+
+### 2026-12-16 · Pausa als controls inferiors
+- Es mou el botó Pausa al costat de Saltar i Reiniciar, tant en escriptori com en mòbil. Es manté el mateix control de pausa del joc. Canvi local.
+
+### 2026-12-16 · So de salt
+- So breu i suau en cada salt real, als dos modes i a la pràctica, amb teclat o toc. Àudio generat localment sense fitxers externs; no sona en prémer mentre el personatge ja és a l’aire. Canvi local.
+
+### 2026-12-16 · Àudio arcade del joc
+- Salt amb to ascendent de videojoc clàssic, melodia original discreta i efecte greu diferent en fallar. La música només sona durant la partida i s’atura en pausa, en fallar, en acabar o en ocultar la pestanya. Sense recursos externs. Canvi local.
+
+### 2026-12-16 · Marc del joc alineat amb la capçalera
+- El marc del joc deixa el mateix marge lateral que la capçalera i els textos: 4vw en escriptori i 16px en mòbil. Es manté l’alçada disponible i els controls a fora. Canvi local.
+
+### 2026-12-16 · Música diferenciada per mode
+- Melodia àgil sense lesió i una altra més pausada durant la recuperació, amb notes i baixos diferents. A la pràctica només queda l’efecte de salt, sense música ni efecte de xoc. Canvi local.
+
+### 2026-12-16 · Prova del retrat com a personatge
+- El joc utilitza el mateix retrat 3D pixelat, en petit, amb cama vermella al mode lesió. Es conserva la física per poder valorar la prova visual. Melodia de lesió més dinàmica, amb més notes i ritme més àgil. Canvi local.
+
+### 2026-12-16 · Retorn al personatge original del joc
+- Es desfà la prova del retrat 3D petit i es recupera el personatge original, groc sense lesió i vermell amb lesió. Es mantenen la música i els efectes de so. Canvi local.
+
+### 2026-12-16 · Benvinguda al recorregut
+- Pantalla introductòria en català abans del primer accés al recorregut, tant des de portada com des del joc. Explica les accions i com avançar. En començar es recorda en aquest navegador i no es repeteix en tornar del joc. Diàleg accessible amb focus al recorregut en continuar. Canvi local.
+
+### 2026-12-16 · Preparació de la publicació autoritzada
+- Actualitzats README, CONTEXT, INSTRUCTIONS i les dues fitxes del loop; SOUL revisat, sense canvis de propòsit. Es manté el registre històric.
+- Comprovació en navegador: sintaxi dels quatre controladors, benvinguda al primer accés i omissió posterior, inici i pausa dels dos modes correctes. L’escolta real de l’àudio i la revisió en telèfon físic continuen pendents.
+- Publicació sol·licitada explícitament per Ana; sense còpies antigues ni recursos temporals al web.

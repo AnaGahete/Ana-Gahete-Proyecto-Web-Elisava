@@ -295,3 +295,15 @@
   }
   sync();
 })();
+
+
+// Mateixa separació dels dos bocadillos respecte del centre del retrat.
+(() => {
+ const group=document.querySelector('.retrat-grup');
+ const reference=document.querySelector('.bocadillo-recorregut');
+ if(!group||!reference)return;
+ const align=()=>group.style.setProperty('--bocadillo-vora-interior',(reference.offsetLeft+reference.offsetWidth)+'px');
+ document.fonts.ready.then(align);
+ window.addEventListener('resize',align);
+ align();
+})();

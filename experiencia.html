@@ -11,10 +11,19 @@
 <body data-condition="comparacio" class="comparacio-directa">
   <header class="capcalera">
     <a class="marca" href="index.html" aria-label="Torna a Efecte Dominó">EFECTE DOMINÓ<span class="marca-punt" aria-hidden="true"></span></a>
-    <span class="comparacio-lema">UNA ACCIÓ · DUES REALITATS</span>
-    <nav class="modes-capcalera" aria-label="Tria l’experiència"><a href="experiencia.html" aria-current="page">Interacció</a><a href="joc.html?mode=normalitat">Joc</a></nav>
+    <nav class="modes-capcalera" aria-label="Tria l’experiència"><a href="experiencia.html" aria-current="page">Recorregut</a><a href="joc.html?mode=normalitat">Joc</a></nav>
     <div class="barra-lectura" aria-hidden="true"><span id="barra-lectura-activa"></span></div>
   </header>
+  <dialog id="benvinguda-recorregut" aria-labelledby="benvinguda-titol">
+    <div class="benvinguda-contingut">
+      <p class="benvinguda-etiqueta">ABANS DE COMENÇAR</p>
+      <h1 id="benvinguda-titol">Un gest quotidià.<br>Dues maneres de viure’l.</h1>
+      <p>Què canvia quan surts de casa durant una recuperació? En aquest recorregut compararàs les mateixes accions amb i sense lesió.</p>
+      <p>Tria què t’endús, compara el ritme a les escales, obre una porta i gira les cartes per descobrir l’esforç que sovint no es veu. Prem els elements de cada pas i avança amb la fletxa inferior.</p>
+      <p>Al final trobaràs un resum de les teves decisions i podràs continuar amb el joc.</p>
+      <button id="comencar-recorregut" type="button">Comença el recorregut <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
   <main id="el-meu-proces" class="retrat-preparat">
     <div class="historia">
       <div class="relat">
@@ -27,7 +36,7 @@
         </nav>
         <section class="pas pas-portada" id="comencem" data-step="0" aria-labelledby="titol-relat">
           <p class="sobre-titol">01 / PREPARAR-ME</p>
-          <h1 id="titol-relat">Sortir de casa.</h1>
+          <h1 id="titol-relat">Surts de casa.<br> Què t’endús?</h1>
           <p class="entradeta"><span class="instruccio-objectes-completa">Prem els objectes que t’enduries. Torna a prémer per treure’ls.</span><span class="instruccio-objectes-mobil">Tria els objectes que t’enduries.</span></p>
           <p id="inventari-resposta" class="resposta-accio" aria-live="polite">Prem un objecte per afegir-lo. La teva tria t’acompanya durant el recorregut.</p>
           <div class="objectes-tria" role="group" aria-label="Tria què portes">
@@ -44,7 +53,6 @@
         <section class="pas" id="recorregut" data-step="1" aria-labelledby="titol-primer">
           <p class="sobre-titol">02 / LES ESCALES</p>
           <h2 id="titol-primer">Tres graons.<br> Com els baixes?</h2>
-          <p class="instruccio-curta">Prem «Comparar els ritmes» i observa com baixen totes dues.</p>
           <p id="escales-resposta" class="resposta-accio" aria-live="polite">El mateix tram, dues condicions. Observa les dues respostes alhora.</p>
           <p class="escales-explicacio-mobil">Amb crosses cal coordinar el suport, l’equilibri i cada passa.<span class="mobil-detall-extra"> Sense lesió, el moviment pot ser continu; amb la crossa, cal assegurar el suport abans de continuar.</span></p>
           <div class="temps-comparats" aria-label="Temps il·lustratius de la simulació"><div><span>Normalitat</span><strong id="temps-normalitat">0 s</strong><small>Ritme continu</small></div><div><span>Lesió</span><strong id="temps-lesio">0 s</strong><small id="temps-suport">Amb crosses</small></div></div>
@@ -75,10 +83,10 @@
           <p class="sobre-titol">05 / EMPATITZA</p>
           <div class="jocs-finals">
             <h2 id="titol-empatitza">El repte és el mateix.<br>Les condicions, no.</h2>
-            <p>Empatitza jugant!</p><div id="resum-recorregut" class="resum-recorregut" aria-label="Resum del teu recorregut"></div>
+            <div id="resum-recorregut" class="resum-recorregut" aria-label="Resum del teu recorregut"></div>
           </div>
         </section>
-        <nav class="fletxes-passos" aria-label="Avança o torna enrere"><button id="pas-anterior" type="button" aria-label="Anterior" title="Anterior"><span aria-hidden="true">←</span><span class="fletxa-etiqueta">Anterior</span></button><span id="estat-navegacio" class="ajuda-navegacio" aria-live="polite"></span><button id="pas-seguent" type="button" aria-label="Següent" title="Següent"><span aria-hidden="true">→</span><span class="fletxa-etiqueta">Següent</span></button><a id="juga-final" class="juga-final" href="joc.html?mode=normalitat" hidden>Juga <span aria-hidden="true">→</span></a></nav>
+        <nav class="fletxes-passos" aria-label="Avança o torna enrere"><button id="pas-anterior" type="button" aria-label="Anterior" title="Anterior"><span aria-hidden="true">←</span><span class="fletxa-etiqueta">Anterior</span></button><span id="estat-navegacio" class="ajuda-navegacio" aria-live="polite"></span><button id="pas-seguent" type="button" aria-label="Següent" title="Següent"><span aria-hidden="true">→</span><span class="fletxa-etiqueta">Següent</span></button><p id="crida-juga">Empatitza jugant!</p><a id="juga-final" class="juga-final" href="joc.html?mode=normalitat" hidden>Juga <span aria-hidden="true">→</span></a></nav>
 
       </div>
       <aside class="escena-relat" aria-label="La figura i el recorregut de sortir de casa">

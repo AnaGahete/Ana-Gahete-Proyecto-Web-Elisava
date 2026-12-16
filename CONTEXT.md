@@ -1,6 +1,6 @@
 # CONTEXT · Efecte Dominó
 
-Context vigent del projecte d’Ana Gahete Aguilar. Revisat el 15 de desembre de 2026.
+Context vigent del projecte d’Ana Gahete Aguilar. Revisat el 16 de desembre de 2026.
 
 Efecte Dominó parteix d’una operació de genoll per fer visible com pot canviar l’autonomia quotidiana. Combina una portada animada, cinc interaccions i dos modes d’un joc de plataformes.
 
@@ -10,13 +10,13 @@ Pregunta de projecte: **Com podem fer visible l’esforç que s’amaga darrere 
 
 | Pantalla | Funcionament vigent |
 | --- | --- |
-| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura, accessible amb teclat. El retrat gira i fa un batec suau; amb el cursor sobre el cos o focus de teclat, el batec deixa pas al microzoom. Es respecta moviment reduït. |
+| [Entrada i portada](index.html) | Una ràfega fa caure peces negres. La transició horitzontal porta al títol, que es forma amb les peces, i a la figura de píxels. Un clic a la introducció permet avançar-la. Accés des de la figura i dos bocadillos, «Recorregut» i «Joc», accessibles amb teclat. El retrat gira i fa un batec suau; amb el cursor sobre el cos o focus de teclat, el batec deixa pas al microzoom. Es respecta moviment reduït. |
 | [Sortir de casa](experiencia.html) | Comparació simultània Normalitat / Lesió, amb una crossa i cinc punts. L’avanç es fa amb botons i requereix completar la interacció de cada punt. |
 | Preparar-me | Sis objectes seleccionables, claus obligatòries a la butxaca i conseqüències sobre les mans lliures. Els objectes apareixen amb les figures. |
 | Escales | Un clic inicia l’emplenament dels tres graons i els comptadors: 3 segons i 12 segons dins la simulació. |
 | Porta | Acció inicial compartida; la recuperació requereix coordinar tres passos. Progrés al botó i a les barres; nota al costat de la fletxa bloquejada. Les figures travessen la porta en completar el procés. |
 | Canvis | Sis cartes reversibles amb punts de dominó. Cada carta descoberta deixa una marca vermella sobre la figura. Cal descobrir-les totes per continuar. |
-| Empatitza | Resum de mans lliures, temps de les escales, intents de porta i cartes descobertes, seguit de «Juga» al nivell sense lesió. |
+| Empatitza | Resum de mans lliures, temps de les escales i intents de porta. «Empatitza jugant!» queda centrat sobre «Juga», al peu dret, cap al nivell sense lesió. |
 | [Joc sense lesió](joc.html?mode=normalitat) | Carrer, Parc, Esport i Vida activa. Pràctica prèvia amb dos obstacles sense temps ni intents registrats. Moviment automàtic, salt, pausa, reinici i punts de control. En acabar, accés a jugar amb lesió. |
 | [Joc amb lesió](joc.html?mode=lesio) | Hospital, Casa, Rehabilitació i Gimnàs adaptat. Mateixes posicions i mides de tots els obstacles, buits i graons. Canvien l’estètica, la velocitat, el salt i la resposta immediata al botó. |
 | Comparació | Disponible després de completar tots dos nivells. Taula i barres de temps i intents, progrés i reflexió final. «Inici» porta a index.html; «Torna a jugar» al nivell sense lesió. |
@@ -101,3 +101,12 @@ Les fletxes mòbils es mantenen al peu; el contingut aprofita l’alçada lliure
 ### Accés al joc des d’Empatitza
 El punt 5 utilitza un únic botó «Juga →» al peu de navegació, alineat amb «Anterior», tant en escriptori com en mòbil. El text es manté desplegat. Eliminat l’accés duplicat sota el resum. Ajust autoritzat per publicar el 14/12/2026.
 
+
+## Versió autoritzada del 16/12/2026
+
+- Navegació «Recorregut» i «Joc», sense el lema central de la capçalera. Títols del recorregut amb la mateixa mida i interlineat; Preparar-me combina afirmació i pregunta. Escales perd la instrucció duplicada i aproxima el requadre al títol.
+- Benvinguda en català abans del primer accés al recorregut, tant des de portada com des del joc. «Comença el recorregut» desa `efecte-domino-recorregut-benvinguda-v1` a localStorage; les visites posteriors ometen la benvinguda. Aquest record és independent del reinici dels resultats del joc.
+- Joc ampli amb el marc alineat als marges de la capçalera (4vw en escriptori, 16px en mòbil). Títol en majúscules a fora; temps, intents i percentatge a dins, a dalt a la dreta; Pausa, Saltar i Reiniciar a fora, al peu.
+- Pràctica amb quadrícula, marques grogues i guies de salt pròpies. Personatge original groc/vermell conservat; descartada la prova amb el retrat 3D petit.
+- Àudio generat amb Web Audio: salt arcade, xoc diferenciat i dues melodies originals diferents, dinàmiques i de volum baix. La pràctica només té so de salt. Música aturada en pausa, fallada, finalització i pestanya oculta. Sense fitxers ni serveis d’àudio externs.
+- Ana autoritza publicar el conjunt de canvis i la documentació el 16/12/2026. Les proves visuals i auditives en dispositius físics continuen pendents.

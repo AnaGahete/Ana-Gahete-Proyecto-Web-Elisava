@@ -28,5 +28,5 @@ El web és estàtic. Obrir `index.html` o servir la carpeta amb un servidor est�
 - `experiencia.html`: recorregut de cinc punts amb comparació Normalitat / Lesió.
 - `joc.html`: pràctica, dos modes del joc i comparació final.
 
-La versió actual està adaptada a escriptori i mòbil. Les versions anteriors es conserven a l’historial de GitHub. Documentació reorganitzada el 15 de desembre de 2026.
+La versió actual està adaptada a escriptori i mòbil. Les versions anteriors es conserven a l’historial de GitHub. Versió actualitzada el 16 de desembre de 2026: accessos a Recorregut i Joc des de la portada, benvinguda al primer accés, joc ampli i àudio arcade diferenciat.
 

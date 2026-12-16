@@ -36,12 +36,26 @@
  const time=t=>{const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');return String(m).padStart(2,'0')+':'+s;};
  function hud(){$('#nivell').textContent=practicing?'PRÀCTICA SENSE TEMPS':injured?'NIVELL 2 · DURANT LA RECUPERACIÓ':'NIVELL 1 · ABANS DE LA LESIÓ';$('#titol-joc').textContent=practicing?'Aprèn els controls':'Abans de la lesió';if(injured)$('#titol-joc').textContent='Durant la recuperació';const percent=Math.min(100,Math.floor((x-60)/(length-60)*100));$('#temps').textContent=practicing?'Sense temps':time(elapsed);$('#intents').textContent=practicing?'—':attempts;$('#percentatge').textContent=percent+' %';$('#progres').style.width=percent+'%';$('#escenari').textContent=`0${stage+1} · ${stages[stage]}`;document.querySelectorAll('[data-stage]').forEach((el,i)=>{el.classList.toggle('activa',i===stage);el.classList.toggle('feta',i<stage);if(i===stage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});canvas.dataset.state=state;canvas.dataset.practice=String(practicing);if(practicing)document.querySelector('[data-stage="0"]').textContent='Pràctica · 2 obstacles';else document.querySelectorAll('[data-stage]').forEach((el,i)=>el.textContent=`0${i+1} · ${stages[i]}`);}
  function overlay(title,text,button,label='EL REPTE ÉS EL MATEIX'){$('#missatge-titol').textContent=title;$('#missatge-text').textContent=text;$('#accio').textContent=button;$('#missatge-etiqueta').textContent=label;$('#capa').hidden=false;$('#condicions').hidden=state!=='ready'||practicing;$('#avis-joc').textContent=title+' '+text;}
- function setState(next){state=next;$('#pausa').disabled=!['playing','paused'].includes(state);$('#saltar').disabled=state!=='playing';$('#pausa').textContent=state==='paused'?'Continuar ▶':'Pausa Ⅱ';hud();}
- function play(){setState('playing');$('#capa').hidden=true;canvas.focus({preventScroll:true});last=performance.now();}
+ function setState(next){state=next;syncMusic();$('#pausa').disabled=!['playing','paused'].includes(state);$('#saltar').disabled=state!=='playing';$('#pausa').textContent=state==='paused'?'Continuar ▶':'Pausa Ⅱ';hud();}
+ function play(){prepareJumpAudio();setState('playing');$('#capa').hidden=true;canvas.focus({preventScroll:true});last=performance.now();}
  function reset(){document.body.classList.remove('mostra-resultats');requestAnimationFrame(resize);x=60;y=422;vy=0;grounded=true;coyote=.08;buffer=0;elapsed=0;attempts=1;checkpoint=0;stage=0;$('#resultats').hidden=true;setState('ready');overlay(practicing?'Prova abans de començar.':'Cada salt compta.',practicing?'Un tram pla, dos obstacles i cap cronòmetre. Prem espai, ↑ o toca el joc per saltar. Pots repetir-lo sense sumar intents.':injured?'El mateix repte, amb menys velocitat i un salt més curt. Prem espai, ↑ o toca el joc per saltar.':'Avances automàticament. Salta amb espai, ↑ o tocant el joc.',practicing?'Fer la pràctica →':'Començar →',practicing?'PRÀCTICA SENSE TEMPS':'UN RECORREGUT, DUES CONDICIONS');}
  function pause(){if(state==='playing'){setState('paused');overlay('Al teu ritme.','El temps s’ha aturat. Continua quan vulguis.','Continuar →','PARTIDA EN PAUSA');}else if(state==='paused')play();}
- function jump(){if(state!=='playing')return;buffer=.13;if(grounded||coyote>0){vy=-config.jump;grounded=false;coyote=0;buffer=0;}}
- function fail(){setState('dead');if(practicing){overlay('Torna-ho a provar.','Aquesta és la pràctica: sense temps ni intents al resultat.','Repetir la pràctica →','PRÀCTICA');return;}overlay('Un altre intent.','Tornes a l’inici d’aquest escenari. El temps de joc i els intents s’acumulen per mostrar tot el recorregut.','Tornar-ho a provar →','PUNT DE CONTROL · '+stages[checkpoint].toUpperCase());}
+ // Àudio arcade original: efectes destacats i melodia de fons suau.
+ let jumpAudio,musicTimer=null,musicBeat=0;
+ const musicVoices=new Set();
+ function prepareJumpAudio(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!jumpAudio)jumpAudio=new Audio();if(jumpAudio.state==='suspended')jumpAudio.resume().then(syncMusic).catch(()=>{});else syncMusic();}catch{}}
+ function tone(freq,end,duration,volume,type='square',music=false){try{if(!jumpAudio||jumpAudio.state!=='running')return;const now=jumpAudio.currentTime,osc=jumpAudio.createOscillator(),gain=jumpAudio.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,now);if(end!==freq)osc.frequency.exponentialRampToValueAtTime(end,now+duration*.85);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(jumpAudio.destination);if(music)musicVoices.add(osc);osc.onended=()=>{musicVoices.delete(osc);osc.disconnect();gain.disconnect();};osc.start(now);osc.stop(now+duration+.01);}catch{}}
+ function jumpSound(){tone(180,1050,.19,.055);}
+ function crashSound(){tone(170,45,.28,.085,'sawtooth');tone(95,32,.32,.055,'triangle');}
+ function stopMusic(){clearInterval(musicTimer);musicTimer=null;for(const osc of musicVoices){try{osc.stop();}catch{}}musicVoices.clear();}
+ function syncMusic(){if(state!=='playing'||practicing||document.hidden||!jumpAudio||jumpAudio.state!=='running'){stopMusic();return;}if(musicTimer!==null)return;const melody=injured?[69,72,76,0,74,72,71,67,64,67,69,72,71,0,67,71,65,69,72,0,74,72,69,67,64,67,71,74,76,74,71,0]:[72,0,76,79,76,0,74,72,69,0,72,76,74,0,71,67,65,0,69,72,71,0,67,69,67,0,71,74,72,0,67,0];const tick=()=>{const beat=musicBeat++%melody.length,note=melody[beat];if(note)tone(440*2**((note-69)/12),440*2**((note-69)/12),.12,.012,'square',true);if(beat%4===0){const bass=(injured?[45,40,41,40]:[48,45,41,43])[Math.floor(beat/8)];tone(440*2**((bass-69)/12),440*2**((bass-69)/12),.25,.025,'triangle',true);}};tick();musicTimer=setInterval(tick,injured?175:190);}
+ document.addEventListener('visibilitychange',syncMusic);
+ window.addEventListener('pagehide',stopMusic);
+ function takeOff(){vy=-config.jump;grounded=false;coyote=0;buffer=0;jumpSound();}
+ function jump(){if(state!=='playing')return;prepareJumpAudio();buffer=.13;if(grounded||coyote>0)takeOff();}
+ document.addEventListener('pointerdown',prepareJumpAudio,{once:true});
+ document.addEventListener('keydown',prepareJumpAudio,{once:true});
+ function fail(){setState('dead');if(!practicing)crashSound();if(practicing){overlay('Torna-ho a provar.','Aquesta és la pràctica: sense temps ni intents al resultat.','Repetir la pràctica →','PRÀCTICA');return;}overlay('Un altre intent.','Tornes a l’inici d’aquest escenari. El temps de joc i els intents s’acumulen per mostrar tot el recorregut.','Tornar-ho a provar →','PUNT DE CONTROL · '+stages[checkpoint].toUpperCase());}
  function retry(){if(!practicing)attempts++;x=checkpoint*1600+60;y=422;vy=0;grounded=true;coyote=.08;buffer=0;stage=checkpoint;play();}
  const completed=key=>{const r=results[key];return Boolean(r&&Number.isFinite(r.seconds)&&r.seconds>=0&&Number.isInteger(r.attempts)&&r.attempts>=1&&r.progress===100);};
  const bothCompleted=()=>completed('normalitat')&&completed('lesio');
@@ -65,7 +79,7 @@
  }
  function renderCharts(){const holder=$('#grafics-comparacio');holder.replaceChildren();if(!bothCompleted())return;for(const [key,title,unit] of [['seconds','Temps de joc','s'],['attempts','Intents','']]){const group=document.createElement('section'),heading=document.createElement('h3');heading.textContent=title;group.append(heading);const max=Math.max(results.normalitat[key],results.lesio[key],1);for(const type of ['normalitat','lesio']){const row=document.createElement('div');row.className='barra-resultat '+type;const label=document.createElement('span');label.textContent=type==='lesio'?'Lesió':'Normalitat';const track=document.createElement('span');track.className='barra-pista';const bar=document.createElement('span');bar.style.width=(results[type][key]/max*100)+'%';track.append(bar);const value=document.createElement('strong');value.textContent=key==='seconds'?results[type][key].toFixed(1).replace('.',',')+' '+unit:String(results[type][key]);row.append(label,track,value);group.append(row);}holder.append(group);}}
  // Passos petits eviten travessar plataformes o obstacles entre fotogrames.
- function update(dt){if(state!=='playing')return;if(!practicing)elapsed+=dt;buffer=Math.max(0,buffer-dt);coyote=grounded?.08:Math.max(0,coyote-dt);if(buffer>0&&coyote>0){vy=-config.jump;grounded=false;coyote=0;buffer=0;}
+ function update(dt){if(state!=='playing')return;if(!practicing)elapsed+=dt;buffer=Math.max(0,buffer-dt);coyote=grounded?.08:Math.max(0,coyote-dt);if(buffer>0&&coyote>0)takeOff();
   const oldBottom=y+config.radius;x+=config.speed*dt;vy+=config.gravity*dt;y+=vy*dt;grounded=false;
   for(const p of terrain){if(x+config.radius*.65>p.a&&x-config.radius*.65<p.b&&oldBottom<=p.h+1&&y+config.radius>=p.h&&vy>=0){y=p.h-config.radius;vy=0;grounded=true;break;}}
   for(const obstacle of spikes){
@@ -132,9 +146,16 @@
    bike(150,390);rect(1400,425,200,15,colors.black);line(1550,425,1520,290,colors.black,5);rect(1480,265,80,40,colors.gray);
   }
   ctx.restore();}
- function draw(){ctx.fillStyle=injured?colors.gray:colors.cream;ctx.fillRect(0,0,W,600);const cam=Math.max(0,x-Math.min(220,W*.25));ctx.save();ctx.translate(-((x-stage*1600)*.18),0);decor(stages[stage],0);decor(stages[stage],1600);ctx.restore();
-  ctx.save();ctx.translate(-cam,0);for(const p of terrain){if(p.b<cam||p.a>cam+W)continue;const fill=injured?colors.cream:(p.stage===1?colors.yellow:colors.gray);rect(p.a,p.h,p.b-p.a,600-p.h,fill);line(p.a,p.h+9,p.b,p.h+9,colors.cream,5);
-   if(!injured&&p.stage===2){for(let h=475;h<600;h+=38)line(p.a,h,p.b,h,colors.red,4);}else if(p.stage===0){for(let at=p.a;at<p.b;at+=100)line(at,p.h+18,at,600,colors.cream,1);}else if(p.stage===1){for(let at=p.a+12;at<p.b;at+=45)line(at,p.h+22,at+16,p.h+27,colors.black,1);}}
+ function practiceDecor(cam){
+  ctx.save();ctx.globalAlpha=.55;
+  for(let a=-(cam*.12%64);a<W;a+=64)line(a,0,a,440,colors.gray,1);
+  for(let b=56;b<440;b+=64)line(0,b,W,b,colors.gray,1);
+  ctx.restore();ctx.save();ctx.translate(-cam,0);
+  spikes.forEach((o,i)=>{const a=o.x+o.w/2;ctx.save();ctx.setLineDash([6,7]);ctx.strokeStyle=colors.black;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a-90,428);ctx.quadraticCurveTo(a,290,a+90,428);ctx.stroke();ctx.restore();circle(a,312,17,colors.yellow);ctx.fillStyle=colors.black;ctx.font='500 14px Jost,sans-serif';ctx.textAlign='center';ctx.fillText(String(i+1).padStart(2,'0'),a,317);ctx.textAlign='start';});ctx.restore();
+ }
+ function draw(){ctx.fillStyle=injured?colors.gray:colors.cream;ctx.fillRect(0,0,W,600);const cam=Math.max(0,x-Math.min(220,W*.25));if(practicing)practiceDecor(cam);else{ctx.save();ctx.translate(-((x-stage*1600)*.18),0);decor(stages[stage],0);decor(stages[stage],1600);ctx.restore();}
+  ctx.save();ctx.translate(-cam,0);for(const p of terrain){if(p.b<cam||p.a>cam+W)continue;const fill=practicing?colors.cream:injured?colors.cream:(p.stage===1?colors.yellow:colors.gray);rect(p.a,p.h,p.b-p.a,600-p.h,fill);line(p.a,p.h+9,p.b,p.h+9,colors.cream,5);
+   if(practicing){for(let at=p.a;at<p.b;at+=48)rect(at,p.h+16,24,5,colors.yellow,null);}else if(!injured&&p.stage===2){for(let h=475;h<600;h+=38)line(p.a,h,p.b,h,colors.red,4);}else if(p.stage===0){for(let at=p.a;at<p.b;at+=100)line(at,p.h+18,at,600,colors.cream,1);}else if(p.stage===1){for(let at=p.a+12;at<p.b;at+=45)line(at,p.h+22,at+16,p.h+27,colors.black,1);}}
   for(const o of spikes){if(o.x<cam-60||o.x>cam+W)continue;
    if(o.kind==='roller'){circle(o.x+o.w/2,440-o.h/2,o.h/2,colors.red);circle(o.x+o.w/2,440-o.h/2,4,colors.cream);}
    else if(o.kind==='log'){rect(o.x,440-o.h,o.w,o.h,colors.red);line(o.x+4,440-o.h/2,o.x+o.w-4,440-o.h/2,colors.cream);}
